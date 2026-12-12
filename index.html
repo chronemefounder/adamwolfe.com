@@ -10,12 +10,12 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://adamwolfe.com/" />
-  <meta property="og:title" content="Adam Wolfe" />
+  <meta property="og:title" content="Adam Wolfe, JD MBA" />
   <meta property="og:description" content="Building the neuro-symbolic AI for medicine." />
   <meta property="og:image" content="https://adamwolfe.com/chroneme.JPG" />
 
   <!-- Minimal Monogram Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F4F0' font-family='Georgia, serif' font-size='26' font-weight='500'%3EAW%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2318181B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F6' font-family='Georgia, serif' font-size='26' font-weight='500'%3EAW%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,26 +29,13 @@
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             serif: ['Newsreader', 'Georgia', 'serif'],
-          },
-          colors: {
-            obsidian: {
-              DEFAULT: '#0B0B0A',
-              surface: '#121211',
-              border: '#222220',
-              muted: '#8E8D87'
-            },
-            alabaster: {
-              DEFAULT: '#F7F6F2',
-              surface: '#EFECE6',
-              border: '#DFDDD6',
-              muted: '#6E6D68'
-            }
           }
         }
       }
     }
   </script>
   <script>
+    // Apply saved theme preference before page render to avoid flash
     (function() {
       const savedTheme = localStorage.getItem('theme');
       if (savedTheme === 'light') {
@@ -59,660 +46,636 @@
     })();
   </script>
   <style>
-    :root {
-      --bg-primary: #F7F6F2;
-      --bg-elevated: #EFECE6;
-      --text-primary: #141413;
-      --text-secondary: #575652;
-      --text-muted: #85847F;
-      --border-subtle: rgba(20, 20, 19, 0.1);
-      --accent-highlight: rgba(20, 20, 19, 0.06);
-    }
-    html.dark {
-      --bg-primary: #0B0B0A;
-      --bg-elevated: #141413;
-      --text-primary: #F5F4F0;
-      --text-secondary: #A8A7A1;
-      --text-muted: #6E6D68;
-      --border-subtle: rgba(245, 244, 240, 0.1);
-      --accent-highlight: rgba(245, 244, 240, 0.07);
-    }
     body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      transition: background-color 0.25s ease, color 0.25s ease;
+      background-color: #FAF9F5;
+      color: #1A1A19;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .editorial-border {
-      border-color: var(--border-subtle);
-    }
-    .entity-pill {
-      background-color: var(--accent-highlight);
-      padding: 0.1rem 0.42rem;
-      border-radius: 0.25rem;
-      font-weight: 500;
-      color: var(--text-primary);
+    html.dark body {
+      background-color: #111110;
+      color: #E6E5E0;
     }
     .essay-row:hover .essay-title {
       text-decoration: underline;
       text-underline-offset: 4px;
     }
-    @keyframes wordReveal {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-        filter: blur(3px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-      }
+
+    /* =========================================================
+       3D ARCHITECTURAL VAULT & TUNNEL SCROLL STAGE
+    ========================================================= */
+    #vault-scroll-track {
+      position: relative;
+      height: 320vh;
     }
-    .reveal-word {
-      display: inline-block;
-      opacity: 0;
-      animation: wordReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    #vault-sticky-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+      background-color: #0B0B0A;
+    }
+    html:not(.dark) #vault-sticky-stage {
+      background-color: #F2F0EA;
+    }
+
+    /* Tunnel Depth Rings */
+    .tunnel-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .tunnel-frame {
+      width: min(74vw, 820px);
+      height: min(56vh, 520px);
+      border-radius: 16px;
+      border: 1px solid rgba(230, 229, 224, 0.14);
+      box-shadow:
+        0 0 80px rgba(0, 0, 0, 0.75) inset,
+        0 0 40px rgba(255, 255, 255, 0.03);
+      background: radial-gradient(circle at center, rgba(255,255,255,0.025) 0%, rgba(11,11,10,0.88) 100%);
+    }
+    html:not(.dark) .tunnel-frame {
+      border: 1px solid rgba(26, 26, 25, 0.14);
+      box-shadow:
+        0 0 70px rgba(26, 26, 25, 0.08) inset,
+        0 0 30px rgba(255, 255, 255, 0.4);
+      background: radial-gradient(circle at center, rgba(255,255,255,0.5) 0%, rgba(235,232,223,0.92) 100%);
+    }
+
+    /* Twin Vault Doors */
+    .vault-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.2%;
+      z-index: 20;
+      will-change: transform, opacity;
+      background: linear-gradient(145deg, #171715 0%, #0D0D0C 100%);
+      border-color: rgba(230, 229, 224, 0.16);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+    html:not(.dark) .vault-door {
+      background: linear-gradient(145deg, #FAF9F5 0%, #EAE7DF 100%);
+      border-color: rgba(26, 26, 25, 0.14);
+      box-shadow: 0 25px 60px rgba(26, 26, 25, 0.15);
+    }
+    #vault-door-left {
+      left: 0;
+      border-right-width: 1px;
+      transform-origin: left center;
+    }
+    #vault-door-right {
+      right: 0;
+      border-left-width: 1px;
+      transform-origin: right center;
+    }
+
+    /* Subtle architectural grid lines on vault doors */
+    .vault-door::before {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(230, 229, 224, 0.07);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    html:not(.dark) .vault-door::before {
+      border-color: rgba(26, 26, 25, 0.08);
+    }
+
+    /* Center Precision Lock Dial */
+    #vault-dial-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #vault-scroll-track {
+        display: none !important;
+      }
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-stone-300 dark:selection:bg-stone-800">
+<body class="font-sans antialiased selection:bg-stone-300 dark:selection:bg-stone-700">
 
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-stone-900 focus:text-white focus:rounded-md">
-    Skip to content
-  </a>
+  <!-- =========================================================
+       OPTION 1: 3D ARCHITECTURAL VAULT-TO-TUNNEL SCROLL INTRO
+  ========================================================= -->
+  <div id="vault-scroll-track" aria-hidden="true">
+    <div id="vault-sticky-stage">
 
-  <!-- Top Navigation -->
-  <header class="max-w-5xl mx-auto px-6 pt-8 pb-6 flex items-center justify-between text-sm">
-    <a href="#" aria-label="Adam Wolfe, home" class="tracking-tight text-stone-900 dark:text-[#F5F4F0] text-base">
-      <span class="font-normal text-stone-600 dark:text-[#A8A7A1]">Adam</span><b class="font-semibold">Wolfe</b>
-    </a>
-
-    <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-stone-600 dark:text-[#A8A7A1]">
-      <a href="#about" class="hover:text-stone-950 dark:hover:text-white transition">About</a>
-      <a href="#writing" class="hover:text-stone-950 dark:hover:text-white transition">Writing</a>
-      <a href="#photographs" class="hover:text-stone-950 dark:hover:text-white transition">Photographs</a>
-      <a href="#work" class="hover:text-stone-950 dark:hover:text-white transition">Work</a>
-      <a href="#contact" class="hover:text-stone-950 dark:hover:text-white transition">Contact</a>
-    </nav>
-
-    <div class="flex items-center gap-3 text-xs">
-      <button onclick="toggleTheme()" id="header-theme-toggle" aria-label="Toggle theme" class="px-2.5 py-1 rounded-full border editorial-border text-stone-600 dark:text-[#A8A7A1] hover:text-stone-950 dark:hover:text-white transition">
-        Light mode
-      </button>
-      <span class="text-stone-400 dark:text-[#6E6D68] hidden sm:inline">EN</span>
-      <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#0B0B0A] font-medium hover:opacity-90 transition">
-        Contact
-      </a>
-    </div>
-  </header>
-
-  <main id="main" class="max-w-5xl mx-auto px-6 pb-24">
-
-    <!-- Hero Section: Responsive Dual-Video + Cinematic Overlay -->
-    <section class="pt-4 pb-16 border-b editorial-border">
-      <div class="relative overflow-hidden rounded-2xl border editorial-border bg-[#121211] shadow-2xl">
-        
-        <!-- Desktop Widescreen Hero Video (talking1.mp4) -->
-        <div class="hidden sm:block relative">
-          <video 
-            id="hero-video-wide"
-            src="talking1.mp4" 
-            autoplay 
-            loop 
-            muted 
-            playsinline 
-            preload="auto"
-            class="w-full aspect-[16/9] object-cover opacity-90"
-          ></video>
-        </div>
-
-        <!-- Mobile Portrait Hero Video (talking2.mp4) -->
-        <div class="block sm:hidden relative">
-          <video 
-            id="hero-video-tall"
-            src="talking2.mp4" 
-            autoplay 
-            loop 
-            muted 
-            playsinline 
-            preload="auto"
-            class="w-full aspect-[9/14] object-cover opacity-90"
-          ></video>
-        </div>
-
-        <!-- Subtle bottom gradient for editorial legibility -->
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/90 via-[#0B0B0A]/25 to-transparent"></div>
-
-        <!-- Overlaid Identity & Animated Tagline -->
-        <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <div class="flex items-baseline gap-2.5">
-              <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-[#F5F4F0]">
-                <span class="font-normal text-[#D6D5CE]">Adam</span>Wolfe
-              </h1>
-              <span class="text-xs sm:text-sm uppercase tracking-widest text-[#A8A7A1] font-medium">JD MBA</span>
-            </div>
-            <p aria-label="Building the neuro-symbolic AI for medicine." class="font-serif text-xl sm:text-3xl text-[#F5F4F0] mt-2">
-              <span class="reveal-word" style="animation-delay: 0.08s">Building</span>
-              <span class="reveal-word" style="animation-delay: 0.16s">the</span>
-              <span class="reveal-word" style="animation-delay: 0.24s">neuro-symbolic</span>
-              <span class="reveal-word" style="animation-delay: 0.32s">AI</span>
-              <span class="reveal-word" style="animation-delay: 0.40s">for</span>
-              <span class="reveal-word" style="animation-delay: 0.48s">medicine.</span>
-            </p>
-          </div>
-
-          <!-- Audio Unmute Toggle -->
-          <div class="flex items-center gap-2 self-start sm:self-end">
-            <button 
-              onclick="toggleHeroAudio()" 
-              aria-label="Toggle hero video audio"
-              class="px-3.5 py-1.5 rounded-full bg-black/70 hover:bg-black/90 text-[#F5F4F0] border border-white/15 text-xs backdrop-blur-md transition flex items-center gap-1.5"
-            >
-              <span id="hero-mute-dot" class="w-1.5 h-1.5 rounded-full bg-stone-400"></span>
-              <span id="hero-mute-label">Unmute audio</span>
-            </button>
-          </div>
-        </div>
+      <!-- Ambient Core Glow inside the Tunnel -->
+      <div id="tunnel-core-glow" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="w-[46vw] h-[46vw] max-w-[540px] max-h-[540px] rounded-full bg-stone-200/10 dark:bg-stone-100/5 blur-3xl"></div>
       </div>
-    </section>
 
-    <!-- About (Lead Statement + Side-by-Side Story & Photo Pairs + Editorial Grids) -->
-    <section id="about" class="py-16 border-b editorial-border">
-      <h2 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#6E6D68] mb-6">About</h2>
+      <!-- 6 Nested Tunnel Frames (Fly-Through Depth Corridor) -->
+      <div id="tunnel-container" class="absolute inset-0 z-10 pointer-events-none">
+        <div class="tunnel-layer" data-depth="0"><div class="tunnel-frame"></div></div>
+        <div class="tunnel-layer" data-depth="1"><div class="tunnel-frame"></div></div>
+        <div class="tunnel-layer" data-depth="2"><div class="tunnel-frame"></div></div>
+        <div class="tunnel-layer" data-depth="3"><div class="tunnel-frame"></div></div>
+        <div class="tunnel-layer" data-depth="4"><div class="tunnel-frame"></div></div>
+        <div class="tunnel-layer" data-depth="5"><div class="tunnel-frame"></div></div>
+      </div>
 
-      <!-- Lead Statement -->
-      <div class="max-w-3xl mb-14">
-        <p class="font-serif text-2xl sm:text-3xl leading-[1.45] text-stone-900 dark:text-[#F5F4F0]">
-          I have spent my career building the architecture, governance, and teams that let complex organizations operate at massive scale without losing sight of what matters.
+      <!-- Twin Architectural Vault Doors -->
+      <div id="vault-door-left" class="vault-door"></div>
+      <div id="vault-door-right" class="vault-door"></div>
+
+      <!-- Center Locking Ring & Monogram -->
+      <div id="vault-dial-wrap">
+        <div id="vault-dial" class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-stone-400/30 dark:border-stone-500/30 flex items-center justify-center bg-[#0B0B0A]/90 dark:bg-[#0B0B0A]/90 shadow-2xl backdrop-blur-md">
+          <!-- Outer Tick Ring -->
+          <svg class="absolute inset-0 w-full h-full text-stone-400/50" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 9" />
+            <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.5" />
+            <line x1="100" y1="6" x2="100" y2="18" stroke="currentColor" stroke-width="2" />
+            <line x1="100" y1="182" x2="100" y2="194" stroke="currentColor" stroke-width="2" />
+            <line x1="6" y1="100" x2="18" y2="100" stroke="currentColor" stroke-width="2" />
+            <line x1="182" y1="100" x2="194" y2="100" stroke="currentColor" stroke-width="2" />
+          </svg>
+          <!-- Inner Monogram -->
+          <div id="vault-monogram" class="text-center">
+            <span class="font-serif text-2xl sm:text-3xl tracking-widest text-stone-100">AW</span>
+            <div class="text-[9px] uppercase tracking-[0.28em] text-stone-400 mt-1">Vault</div>
+          </div>
+        </div>
+
+        <p id="vault-prompt" class="mt-7 text-[11px] uppercase tracking-[0.25em] text-stone-500 dark:text-stone-400 transition-opacity duration-300">
+          Scroll to unlock &darr;
         </p>
       </div>
 
-      <!-- 1. Chroneme Discussion + Photo 1 (Side-by-Side Split on Desktop) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-16">
-        <div class="lg:col-span-6 space-y-5 text-[16.5px] leading-[1.8] text-stone-700 dark:text-[#C8C7C0]">
-          <p>
-            Every chapter of my career has come down to the same truth: high-stakes systems fail when complexity outpaces clarity. <a href="https://chroneme.com" target="_blank" rel="noopener" class="text-stone-950 dark:text-[#F5F4F0] underline decoration-stone-400 underline-offset-4 hover:decoration-stone-900 dark:hover:decoration-white font-medium">Chroneme</a> applies that lesson where the stakes are highest. I am building it as Co-Founder and CEO alongside <a href="https://www.zohaibakhtar.com" target="_blank" rel="noopener" class="text-stone-950 dark:text-[#F5F4F0] underline decoration-stone-400 underline-offset-4 hover:decoration-stone-900 dark:hover:decoration-white font-medium">Zohaib Akhtar</a>, whom I met while earning my MBA at <span class="entity-pill">Northwestern Kellogg</span>.
-          </p>
-          <p>
-            Chroneme is an advanced clinical intelligence system powered by <span class="entity-pill">neuro-symbolic AI</span>. Unlike black-box models that guess from patterns alone, it pairs deep learning with explicit clinical logic—so it notices early signals in a patient the way a great physician does, and shows its reasoning at every step. Across 124,000 patient encounters and active oncology early-detection trials, we are proving that clinical AI can be both extraordinarily capable and completely transparent.
-          </p>
-        </div>
+      <!-- Subtle Skip Intro Control -->
+      <button
+        type="button"
+        onclick="skipVaultIntro()"
+        class="fixed bottom-6 right-6 z-40 px-3.5 py-1.5 rounded-full text-[11px] tracking-wide bg-stone-900/80 dark:bg-stone-100/10 hover:bg-stone-900 dark:hover:bg-stone-100/20 text-stone-200 border border-stone-700/70 backdrop-blur-md transition"
+      >
+        Enter Site &darr;
+      </button>
 
-        <figure id="photo-chroneme" class="lg:col-span-6">
-          <div class="overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-            <img 
-              src="chroneme.JPG" 
-              alt="Adam Wolfe and Zohaib Akhtar at Chroneme" 
-              data-gallery="true"
-              data-caption="With Zohaib Akhtar, my co-founder at Chroneme — building neuro-symbolic clinical intelligence."
-              data-location="Chroneme"
-              onclick="openLightboxBySrc(this.src)"
-              class="w-full h-80 sm:h-96 object-cover cursor-zoom-in hover:scale-[1.015] transition duration-300"
-              onerror="document.getElementById('photo-chroneme').style.display='none'"
-            />
-          </div>
-          <figcaption class="text-xs text-stone-500 dark:text-[#8E8D87] mt-3 flex items-center justify-between">
-            <span class="font-medium text-stone-700 dark:text-[#C8C7C0]">Chroneme</span>
-            <span>With Zohaib Akhtar, my co-founder</span>
-          </figcaption>
-        </figure>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN SITE CONTENT (REVEALS DIRECTLY INTO IDENTITY + TALKING1)
+  ========================================================= -->
+  <div id="site-content">
+    <!-- Top Navigation (Wider Layout) -->
+    <header id="site-top" class="max-w-4xl mx-auto px-6 pt-8 pb-6 flex items-center justify-between text-sm">
+      <a href="#site-top" class="font-medium tracking-tight text-stone-900 dark:text-stone-100">
+        Adam<span class="font-normal text-stone-500 dark:text-stone-400">Wolfe</span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-6 text-stone-600 dark:text-stone-400">
+        <a href="#about" class="hover:text-stone-900 dark:hover:text-stone-100 transition">About</a>
+        <a href="#writing" class="hover:text-stone-900 dark:hover:text-stone-100 transition">Writing</a>
+        <a href="#work" class="hover:text-stone-900 dark:hover:text-stone-100 transition">Work</a>
+        <a href="#contact" class="hover:text-stone-900 dark:hover:text-stone-100 transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-4 text-xs text-stone-500 dark:text-stone-400">
+        <button onclick="toggleTheme()" id="header-theme-toggle" aria-label="Toggle theme" class="hover:text-stone-900 dark:hover:text-stone-100 transition">
+          Light mode
+        </button>
+        <span>EN</span>
+        <a href="#contact" class="sm:hidden hover:text-stone-900 dark:hover:text-stone-100">Contact</a>
       </div>
+    </header>
 
-      <!-- 2. Marissa & Life Outside Work Discussion + Photo 2 (Side-by-Side Split on Desktop) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-16">
-        <div class="lg:col-span-6 space-y-5 text-[16.5px] leading-[1.8] text-stone-700 dark:text-[#C8C7C0]">
-          <p>
-            Alongside Chroneme, I co-founded <span class="entity-pill">EASE Compliance Advisors</span>, co-own <span class="entity-pill">Teton Group</span>, and advise founders through <span class="entity-pill">Court Vision</span>.
-          </p>
-          <p>
-            Outside work, I live in Birmingham, Michigan with my wife of 23 years, Marissa, and our three children. When I’m not working, I’m usually training for the next HYROX race, logging early-morning miles, or out on the golf course.
-          </p>
-        </div>
+    <main class="max-w-4xl mx-auto px-6 pb-24">
 
-        <figure id="photo-family" class="lg:col-span-6">
-          <div class="overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-            <img 
-              src="family.jpeg" 
-              alt="Adam Wolfe with his wife Marissa" 
-              loading="lazy"
-              data-gallery="true"
-              data-caption="With my wife of 23 years, Marissa, in Michigan."
-              data-location="Birmingham, Michigan"
-              onclick="openLightboxBySrc(this.src)"
-              class="w-full h-80 sm:h-96 object-cover cursor-zoom-in hover:scale-[1.015] transition duration-300"
-              onerror="document.getElementById('photo-family').style.display='none'"
-            />
-          </div>
-          <figcaption class="text-xs text-stone-500 dark:text-[#8E8D87] mt-3 flex items-center justify-between">
-            <span class="font-medium text-stone-700 dark:text-[#C8C7C0]">Michigan</span>
-            <span>With my wife, Marissa</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <!-- 3. UWM & Career Discussion + 4-Photo Editorial Grid -->
-      <div class="mb-16">
-        <div class="max-w-3xl space-y-5 text-[16.5px] leading-[1.8] text-stone-700 dark:text-[#C8C7C0] mb-8">
-          <p>
-            Before founding Chroneme, I served as Executive Vice President, Chief Legal &amp; Administrative Officer, and Board Secretary at <span class="entity-pill">United Wholesale Mortgage</span>—helping take the business from private hyper-growth to the nation’s largest mortgage lender and a landmark public listing on the New York Stock Exchange. Earlier in my career, I solved operational problems across technology portfolio companies at <span class="entity-pill">Rock Ventures</span> and practiced enterprise law at <span class="entity-pill">Troutman Pepper</span>.
+      <!-- Identity Header + Active Widescreen Hero Video (talking1.mp4) -->
+      <section id="hero-section" class="pt-10 pb-14 border-b border-stone-200/90 dark:border-stone-800">
+        <div class="flex flex-col gap-1">
+          <h1 class="text-3xl sm:text-4xl font-medium tracking-tight text-stone-900 dark:text-stone-100">
+            Adam Wolfe <span class="text-sm font-normal text-stone-500 dark:text-stone-400 ml-1">JD MBA</span>
+          </h1>
+          <p class="font-serif text-2xl sm:text-3xl text-stone-700 dark:text-stone-300 mt-2">
+            Building the neuro-symbolic AI for medicine.
           </p>
         </div>
 
-        <figure id="photo-uwm">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
-            <div class="sm:col-span-6 overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-              <img 
-                src="UWM1.webp" 
-                alt="Adam Wolfe, Mateen Cleaves, Mat Ishbia, and Charlie Bell at the Spartan table at United Wholesale Mortgage" 
-                loading="lazy"
-                data-gallery="true"
-                data-caption="With 2000 MSU National Championship teammates Mateen Cleaves, Mat Ishbia, and Charlie Bell at the Spartan conference table at United Wholesale Mortgage."
-                data-location="United Wholesale Mortgage"
-                onclick="openLightboxBySrc(this.src)"
-                class="w-full h-64 sm:h-72 object-cover object-center cursor-zoom-in hover:scale-[1.02] transition duration-300"
-                onerror="this.parentElement.style.display='none'"
-              />
-            </div>
-            <div class="sm:col-span-6 overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-              <img 
-                src="UWM4.webp" 
-                alt="Charlie Bell, Mateen Cleaves, Mat Ishbia, and Adam Wolfe overlooking the basketball court at UWM" 
-                loading="lazy"
-                data-gallery="true"
-                data-caption="Charlie Bell, Mateen Cleaves, Mat Ishbia, and Adam Wolfe overlooking the full-size basketball court inside the UWM campus."
-                data-location="United Wholesale Mortgage"
-                onclick="openLightboxBySrc(this.src)"
-                class="w-full h-64 sm:h-72 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
-                onerror="this.parentElement.style.display='none'"
-              />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-            <div class="sm:col-span-7 overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-              <img 
-                src="UWM2.webp" 
-                alt="Adam Wolfe, Mateen Cleaves, Mat Ishbia, and Charlie Bell sharing a laugh at UWM" 
-                loading="lazy"
-                data-gallery="true"
-                data-caption="Sharing a laugh at UWM with lifelong Spartan teammates Mateen Cleaves, Mat Ishbia, and Charlie Bell."
-                data-location="United Wholesale Mortgage"
-                onclick="openLightboxBySrc(this.src)"
-                class="w-full h-60 sm:h-64 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
-                onerror="this.parentElement.style.display='none'"
-              />
-            </div>
-            <div class="sm:col-span-5 overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-              <img 
-                src="UWM3.webp" 
-                alt="Adam Wolfe, Mateen Cleaves, and Mat Ishbia at United Wholesale Mortgage" 
-                loading="lazy"
-                data-gallery="true"
-                data-caption="With Mateen Cleaves and Mat Ishbia during our years scaling United Wholesale Mortgage."
-                data-location="United Wholesale Mortgage"
-                onclick="openLightboxBySrc(this.src)"
-                class="w-full h-60 sm:h-64 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
-                onerror="this.parentElement.style.display='none'"
-              />
-            </div>
-          </div>
-
-          <figcaption class="text-xs text-stone-500 dark:text-[#8E8D87] mt-3 flex items-center justify-between">
-            <span class="font-medium text-stone-700 dark:text-[#C8C7C0]">United Wholesale Mortgage</span>
-            <span>With 2000 MSU teammates Mat Ishbia, Mateen Cleaves, and Charlie Bell</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <!-- 4. MSU Discussion + 5-Photo Editorial Grid -->
-      <div>
-        <div class="max-w-3xl space-y-5 text-[16.5px] leading-[1.8] text-stone-700 dark:text-[#C8C7C0] mb-8">
-          <p>
-            That discipline started early. At <span class="entity-pill">Michigan State University</span>, where I earned my undergraduate and law degrees, playing basketball for Tom Izzo and winning the 2000 NCAA National Championship taught me what daily championship habits actually look like when the pressure is real.
-          </p>
-        </div>
-
-        <figure id="photo-msu">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
-            <div class="sm:col-span-7 overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-              <img 
-                src="Champs5.JPG" 
-                alt="Coach Tom Izzo and the 2000 Michigan State Spartans hoisting the NCAA National Championship trophy" 
-                loading="lazy"
-                data-gallery="true"
-                data-caption="Hoisting the 2000 NCAA National Championship trophy with Coach Tom Izzo and the Michigan State Spartans."
-                data-location="2000 NCAA National Championship"
-                onclick="openLightboxBySrc(this.src)"
-                class="w-full h-64 sm:h-80 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
-                onerror="this.parentElement.style.display='none'"
-              />
-            </div>
-            <div class="sm:col-span-5 overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-              <img 
-                src="Champs3.jpeg" 
-                alt="Michigan State Spartans celebrating on the court at the 2000 NCAA National Championship" 
-                loading="lazy"
-                data-gallery="true"
-                data-caption="Celebrating on the court in Indianapolis after winning the 2000 National Title."
-                data-location="Indianapolis, 2000"
-                onclick="openLightboxBySrc(this.src)"
-                class="w-full h-64 sm:h-80 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
-                onerror="this.parentElement.style.display='none'"
-              />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-              <img 
-                src="Champs2.jpg" 
-                alt="Adam Wolfe holding the 2000 NCAA National Championship trophy" 
-                loading="lazy"
-                data-gallery="true"
-                data-caption="Holding the 2000 NCAA National Championship trophy after cutting down the nets."
-                data-location="Michigan State Basketball"
-                onclick="openLightboxBySrc(this.src)"
-                class="w-full h-52 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
-                onerror="this.parentElement.style.display='none'"
-              />
-            </div>
-            <div class="overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-              <img 
-                src="Champs%201.JPG" 
-                alt="2000 Michigan State Basketball team celebrating with the National Championship trophy in the locker room" 
-                loading="lazy"
-                data-gallery="true"
-                data-caption="In the locker room with the 2000 Michigan State Championship team."
-                data-location="Michigan State Basketball"
-                onclick="openLightboxBySrc(this.src)"
-                class="w-full h-52 object-cover object-center cursor-zoom-in hover:scale-[1.02] transition duration-300"
-                onerror="this.parentElement.style.display='none'"
-              />
-            </div>
-            <div class="overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-              <img 
-                src="Champs4.JPG" 
-                alt="Michigan State teammates celebrating in the locker room after winning the 2000 National Title" 
-                loading="lazy"
-                data-gallery="true"
-                data-caption="Post-game locker room celebration after capturing the 2000 National Championship."
-                data-location="Michigan State Basketball"
-                onclick="openLightboxBySrc(this.src)"
-                class="w-full h-52 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
-                onerror="this.parentElement.style.display='none'"
-              />
-            </div>
-          </div>
-
-          <figcaption class="text-xs text-stone-500 dark:text-[#8E8D87] mt-3 flex items-center justify-between">
-            <span class="font-medium text-stone-700 dark:text-[#C8C7C0]">Michigan State University</span>
-            <span>2000 NCAA National Champions under Coach Tom Izzo</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Writing (All 21 Essays & LinkedIn Posts Built Directly Into This File) -->
-    <section id="writing" class="py-16 border-b editorial-border">
-      <div class="flex items-baseline justify-between mb-6">
-        <h2 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#6E6D68]">Writing</h2>
-        <a href="https://www.linkedin.com/in/wolfevision" target="_blank" rel="noopener" class="text-xs text-stone-500 dark:text-[#8E8D87] hover:text-stone-950 dark:hover:text-white transition">
-          Follow on LinkedIn &nearr;
-        </a>
-      </div>
-
-      <!-- Topic Pills -->
-      <div class="flex flex-wrap gap-2 mb-8 text-xs">
-        <button onclick="filterPosts('all')" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#0B0B0A] font-medium transition">
-          Everything <span id="count-all" class="opacity-60 ml-1">21</span>
-        </button>
-        <button onclick="filterPosts('ai')" data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-full bg-stone-200/70 dark:bg-[#181816] text-stone-700 dark:text-[#A8A7A1] hover:text-stone-950 dark:hover:text-white transition">
-          Clinical AI <span id="count-ai" class="opacity-60 ml-1">7</span>
-        </button>
-        <button onclick="filterPosts('chroneme')" data-filter="chroneme" class="filter-btn px-3.5 py-1.5 rounded-full bg-stone-200/70 dark:bg-[#181816] text-stone-700 dark:text-[#A8A7A1] hover:text-stone-950 dark:hover:text-white transition">
-          Building Chroneme <span id="count-chroneme" class="opacity-60 ml-1">6</span>
-        </button>
-        <button onclick="filterPosts('leadership')" data-filter="leadership" class="filter-btn px-3.5 py-1.5 rounded-full bg-stone-200/70 dark:bg-[#181816] text-stone-700 dark:text-[#A8A7A1] hover:text-stone-950 dark:hover:text-white transition">
-          Scale &amp; Governance <span id="count-leadership" class="opacity-60 ml-1">8</span>
-        </button>
-      </div>
-
-      <!-- Dynamic Posts List -->
-      <ol id="posts-list" class="divide-y editorial-border"></ol>
-
-      <!-- Show All / Show Less Toggle -->
-      <div id="posts-more-wrapper" class="mt-6 pt-2">
-        <button 
-          id="posts-more-btn" 
-          onclick="toggleShowAllPosts()" 
-          class="text-xs font-medium text-stone-600 dark:text-[#A8A7A1] hover:text-stone-950 dark:hover:text-white underline underline-offset-4 transition"
-        >
-          Show all 21 posts &darr;
-        </button>
-      </div>
-
-      <!-- From Chroneme Sub-list -->
-      <div class="mt-10 pt-8 border-t editorial-border">
-        <h3 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#6E6D68] mb-4">From Chroneme</h3>
-        <div class="space-y-3 text-sm max-w-xl">
-          <a href="https://chroneme.com/platform" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
-            <span class="text-stone-800 dark:text-[#E6E5E0] group-hover:underline underline-offset-4">Why Medicine Needs Neuro-symbolic AI &nearr;</span>
-            <span class="text-xs text-stone-400 dark:text-[#6E6D68]">Oct 2026</span>
-          </a>
-          <a href="https://chroneme.com/evidence" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
-            <span class="text-stone-800 dark:text-[#E6E5E0] group-hover:underline underline-offset-4">The Evidence: Validated Against the Hardest Data in Medicine &nearr;</span>
-            <span class="text-xs text-stone-400 dark:text-[#6E6D68]">Apr 2026</span>
-          </a>
-          <a href="https://www.zohaibakhtar.com/post/adam-wolfe-chroneme" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
-            <span class="text-stone-800 dark:text-[#E6E5E0] group-hover:underline underline-offset-4">Adam Wolfe @ Chroneme &nearr;</span>
-            <span class="text-xs text-stone-400 dark:text-[#6E6D68]">Aug 2026</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Photographs Section -->
-    <section id="photographs" class="py-16 border-b editorial-border">
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <h2 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#6E6D68]">Photographs</h2>
-          <p class="text-sm text-stone-500 dark:text-[#8E8D87] mt-1">Moments from Chroneme, United Wholesale Mortgage, Michigan State, and home. Click any photograph for the story.</p>
-        </div>
-        <button onclick="openLightboxByIndex(0)" class="text-xs px-3 py-1.5 rounded-full border editorial-border text-stone-600 dark:text-[#A8A7A1] hover:text-stone-950 dark:hover:text-white transition hidden sm:inline-block">
-          Open gallery &rarr;
-        </button>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <button onclick="openLightboxBySrc('chroneme.JPG')" class="group text-left overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-          <img src="chroneme.JPG" alt="With Zohaib Akhtar at Chroneme" loading="lazy" class="w-full h-44 object-cover group-hover:scale-105 transition duration-300" />
-          <div class="p-3">
-            <p class="text-xs font-medium text-stone-900 dark:text-[#F5F4F0] truncate">Building Chroneme</p>
-            <p class="text-[11px] text-stone-500 dark:text-[#8E8D87] truncate mt-0.5">With Zohaib Akhtar</p>
-          </div>
-        </button>
-
-        <button onclick="openLightboxBySrc('family.jpeg')" class="group text-left overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-          <img src="family.jpeg" alt="With my wife Marissa" loading="lazy" class="w-full h-44 object-cover group-hover:scale-105 transition duration-300" />
-          <div class="p-3">
-            <p class="text-xs font-medium text-stone-900 dark:text-[#F5F4F0] truncate">With Marissa</p>
-            <p class="text-[11px] text-stone-500 dark:text-[#8E8D87] truncate mt-0.5">Birmingham, Michigan</p>
-          </div>
-        </button>
-
-        <button onclick="openLightboxBySrc('UWM1.webp')" class="group text-left overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-          <img src="UWM1.webp" alt="Spartans at UWM" loading="lazy" class="w-full h-44 object-cover group-hover:scale-105 transition duration-300" />
-          <div class="p-3">
-            <p class="text-xs font-medium text-stone-900 dark:text-[#F5F4F0] truncate">Spartans at UWM</p>
-            <p class="text-[11px] text-stone-500 dark:text-[#8E8D87] truncate mt-0.5">Ishbia, Cleaves &amp; Bell</p>
-          </div>
-        </button>
-
-        <button onclick="openLightboxBySrc('Champs5.JPG')" class="group text-left overflow-hidden rounded-xl border editorial-border bg-stone-100 dark:bg-[#141413]">
-          <img src="Champs5.JPG" alt="2000 NCAA National Champions" loading="lazy" class="w-full h-44 object-cover object-top group-hover:scale-105 transition duration-300" />
-          <div class="p-3">
-            <p class="text-xs font-medium text-stone-900 dark:text-[#F5F4F0] truncate">2000 National Title</p>
-            <p class="text-[11px] text-stone-500 dark:text-[#8E8D87] truncate mt-0.5">Coach Tom Izzo &amp; MSU</p>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- Work · 01 of 04 + Vertical Feature Video (talking2.mp4) -->
-    <section id="work" class="py-16 border-b editorial-border">
-      <h2 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#6E6D68] mb-8">Work</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-        <div class="md:col-span-7 space-y-9">
-          <div class="group">
-            <div class="text-xs text-stone-400 dark:text-[#6E6D68] mb-1">Work · 01 of 04 · Co-Founder &amp; CEO</div>
-            <h3 class="font-serif text-xl text-stone-900 dark:text-[#F5F4F0]">
-              <a href="https://chroneme.com" target="_blank" rel="noopener" class="hover:underline underline-offset-4">Chroneme, Inc. — Continuous clinical intelligence</a>
-            </h3>
-            <p class="text-sm text-stone-600 dark:text-[#A8A7A1] mt-1.5 leading-relaxed">
-              Building neuro-symbolic AI that combines deep pattern recognition with explicit medical logic, validated across 124,000 patient encounters and active health-system oncology collaborations.
-            </p>
-          </div>
-
-          <div class="group">
-            <div class="text-xs text-stone-400 dark:text-[#6E6D68] mb-1">Work · 02 of 04 · EVP, Chief Legal &amp; Administrative Officer</div>
-            <h3 class="font-serif text-xl text-stone-900 dark:text-[#F5F4F0]">
-              United Wholesale Mortgage (NYSE: UWMC) — Hyper-growth to public scale
-            </h3>
-            <p class="text-sm text-stone-600 dark:text-[#A8A7A1] mt-1.5 leading-relaxed">
-              Led legal, governance, board administration, and operating subsidiaries through the company’s ascent to the #1 mortgage lender in the United States and its record-setting NYSE public listing.
-            </p>
-          </div>
-
-          <div class="group">
-            <div class="text-xs text-stone-400 dark:text-[#6E6D68] mb-1">Work · 03 of 04 · Co-Founder &amp; Co-Owner</div>
-            <h3 class="font-serif text-xl text-stone-900 dark:text-[#F5F4F0]">
-              EASE Compliance Advisors, Teton Group &amp; Court Vision
-            </h3>
-            <p class="text-sm text-stone-600 dark:text-[#A8A7A1] mt-1.5 leading-relaxed">
-              Co-founded EASE from inception as an independent regulatory compliance firm; co-own Teton Group with partner Timothy Pfund; and back disciplined operators through Court Vision.
-            </p>
-          </div>
-
-          <div class="group">
-            <div class="text-xs text-stone-400 dark:text-[#6E6D68] mb-1">Work · 04 of 04 · Foundation</div>
-            <h3 class="font-serif text-xl text-stone-900 dark:text-[#F5F4F0]">
-              Rock Ventures, Troutman Pepper, Kellogg &amp; Michigan State
-            </h3>
-            <p class="text-sm text-stone-600 dark:text-[#A8A7A1] mt-1.5 leading-relaxed">
-              Executive problem solving across Rock Ventures portfolio companies (StockX, Bedrock, JACK Entertainment), corporate practice at Troutman Pepper, MBA at Northwestern Kellogg, JD and BA at Michigan State University, and 2000 NCAA National Champion under Coach Tom Izzo.
-            </p>
-          </div>
-        </div>
-
-        <!-- Secondary Vertical Video: talking2.mp4 (9:16 Portrait) -->
-        <figure id="video-work" class="md:col-span-5">
-          <div class="relative overflow-hidden rounded-2xl border editorial-border bg-[#121211] max-w-xs mx-auto md:max-w-none shadow-lg">
+        <!-- Hero Video: talking1.mp4 (16:9 Landscape) -->
+        <figure id="video-hero" class="mt-8">
+          <div class="relative overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900 shadow-lg">
             <video 
-              id="work-video-player"
-              src="talking2.mp4" 
+              id="hero-video-player"
+              src="talking1.mp4" 
               autoplay 
               loop 
               muted 
               playsinline 
-              preload="metadata"
-              class="w-full aspect-[9/16] object-cover"
-              onerror="document.getElementById('video-work').style.display='none'"
+              preload="auto"
+              class="w-full aspect-video object-cover"
+              onerror="document.getElementById('video-hero').style.display='none'"
             ></video>
             <button 
-              onclick="toggleVideoMute('work-video-player', 'work-mute-label')" 
+              onclick="toggleVideoMute('hero-video-player', 'hero-mute-label')" 
               aria-label="Toggle audio"
-              class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/70 hover:bg-black/90 text-[#F5F4F0] border border-white/15 text-xs backdrop-blur-md transition flex items-center gap-1.5"
+              class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/65 hover:bg-black/80 text-stone-100 text-[11px] backdrop-blur-sm transition flex items-center gap-1.5"
             >
-              <span id="work-mute-label">Unmute</span>
+              <span id="hero-mute-label">Unmute</span>
             </button>
           </div>
-          <figcaption class="text-xs text-stone-500 dark:text-[#8E8D87] mt-3 flex items-center justify-between max-w-xs mx-auto md:max-w-none">
-            <span class="font-medium text-stone-700 dark:text-[#C8C7C0]">In the Classroom</span>
-            <span>On leadership &amp; execution</span>
+          <figcaption class="text-xs text-stone-500 dark:text-stone-400 mt-3 flex items-center justify-between">
+            <span>Speaking on clinical intelligence, architecture, and high-stakes governance</span>
+            <span class="text-stone-400 dark:text-stone-500">Executive Seminar</span>
           </figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
 
-    <!-- Contact & Footer -->
-    <footer id="contact" class="pt-14 text-sm text-stone-600 dark:text-[#A8A7A1]">
-      <div class="grid sm:grid-cols-3 gap-8 pb-12 border-b editorial-border">
-        <div>
-          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#6E6D68] mb-3">Contact</p>
-          <a href="mailto:adam@chroneme.com" class="text-stone-900 dark:text-[#F5F4F0] font-medium hover:underline underline-offset-4 block mb-1">Get in touch &rarr;</a>
-          <p class="text-xs text-stone-500 dark:text-[#8E8D87]">Birmingham, Michigan</p>
+      <!-- About (First-Person Narrative + Inline Photos) -->
+      <section id="about" class="py-14 border-b border-stone-200/90 dark:border-stone-800">
+        <h2 class="text-xs uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-6">About</h2>
+        
+        <div class="space-y-6 text-[17px] leading-[1.8] text-stone-800 dark:text-stone-200 font-normal max-w-3xl">
+          <!-- 1. Chroneme Discussion -->
+          <p>
+            I have spent my career building the architecture, governance, and teams that let complex organizations operate at massive scale without losing sight of what matters. Every chapter of my career has come down to the same truth: high-stakes systems fail when complexity outpaces clarity. <a href="https://chroneme.com" target="_blank" rel="noopener" class="underline decoration-stone-400 underline-offset-4 hover:decoration-stone-900 dark:hover:decoration-stone-100">Chroneme</a> applies that lesson where the stakes are highest. I am building it as Co-Founder and CEO alongside <a href="https://www.zohaibakhtar.com" target="_blank" rel="noopener" class="underline decoration-stone-400 underline-offset-4 hover:decoration-stone-900 dark:hover:decoration-stone-100">Zohaib Akhtar</a>, whom I met while earning my MBA at Northwestern’s Kellogg School of Management.
+          </p>
+          <p>
+            Chroneme is an advanced clinical intelligence system powered by neuro-symbolic AI. Unlike black-box models that guess from patterns alone, it pairs deep learning with explicit clinical logic—so it notices early signals in a patient the way a great physician does, and shows its reasoning at every step. Across 124,000 patient encounters and active oncology early-detection trials, we are proving that clinical AI can be both extraordinarily capable and completely transparent.
+          </p>
+
+          <!-- Photo 1: Chroneme (chroneme.JPG) -->
+          <figure id="photo-chroneme" class="my-10 pt-2">
+            <img 
+              src="chroneme.JPG" 
+              alt="Adam Wolfe and Zohaib Akhtar at Chroneme" 
+              onclick="openLightbox(this.src, this.alt)"
+              class="w-full rounded-lg object-cover max-h-[500px] border border-stone-200/80 dark:border-stone-800 cursor-zoom-in"
+              onerror="document.getElementById('photo-chroneme').style.display='none'"
+            />
+            <figcaption class="text-xs text-stone-500 dark:text-stone-400 mt-3 flex items-center justify-between">
+              <span>With Zohaib Akhtar, my co-founder</span>
+              <span class="text-stone-400 dark:text-stone-500">Chroneme</span>
+            </figcaption>
+          </figure>
+
+          <!-- 2. Marissa & Life Outside Work Discussion -->
+          <p>
+            Alongside Chroneme, I co-founded EASE Compliance Advisors, co-own Teton Group, and advise founders through Court Vision. Outside work, I live in Birmingham, Michigan with my wife of 23 years, Marissa, and our three children. When I’m not working, I’m usually training for the next HYROX race, logging early-morning miles, or out on the golf course.
+          </p>
+
+          <!-- Photo 2: With Marissa (family.jpeg) -->
+          <figure id="photo-family" class="my-10 pt-2">
+            <img 
+              src="family.jpeg" 
+              alt="Adam Wolfe with his wife Marissa" 
+              loading="lazy"
+              onclick="openLightbox(this.src, this.alt)"
+              class="w-full rounded-lg object-cover max-h-[500px] border border-stone-200/80 dark:border-stone-800 cursor-zoom-in"
+              onerror="document.getElementById('photo-family').style.display='none'"
+            />
+            <figcaption class="text-xs text-stone-500 dark:text-stone-400 mt-3 flex items-center justify-between">
+              <span>With my wife, Marissa</span>
+              <span class="text-stone-400 dark:text-stone-500">Michigan</span>
+            </figcaption>
+          </figure>
+
+          <!-- 3. UWM & Career Discussion -->
+          <p>
+            Before founding Chroneme, I served as Executive Vice President, Chief Legal &amp; Administrative Officer, and Board Secretary at United Wholesale Mortgage—helping take the business from private hyper-growth to the nation’s largest mortgage lender and a landmark public listing on the New York Stock Exchange. Earlier in my career, I solved operational problems across technology portfolio companies at Rock Ventures and practiced enterprise law at Troutman Pepper.
+          </p>
+
+          <!-- Photo 3: 4-Photo Editorial Grid: United Wholesale Mortgage with MSU Teammates -->
+          <figure id="photo-uwm" class="my-10 pt-2">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
+              <div class="sm:col-span-6 overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900">
+                <img 
+                  src="UWM1.webp" 
+                  alt="Adam Wolfe, Mateen Cleaves, Mat Ishbia, and Charlie Bell at the Spartan table at United Wholesale Mortgage" 
+                  loading="lazy"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="w-full h-64 sm:h-72 object-cover object-center cursor-zoom-in hover:scale-[1.02] transition duration-300"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+              <div class="sm:col-span-6 overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900">
+                <img 
+                  src="UWM4.webp" 
+                  alt="Charlie Bell, Mateen Cleaves, Mat Ishbia, and Adam Wolfe overlooking the basketball court at UWM" 
+                  loading="lazy"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="w-full h-64 sm:h-72 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-7 overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900">
+                <img 
+                  src="UWM2.webp" 
+                  alt="Adam Wolfe, Mateen Cleaves, Mat Ishbia, and Charlie Bell sharing a laugh at UWM" 
+                  loading="lazy"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="w-full h-60 sm:h-64 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+              <div class="sm:col-span-5 overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900">
+                <img 
+                  src="UWM3.webp" 
+                  alt="Adam Wolfe, Mateen Cleaves, and Mat Ishbia at United Wholesale Mortgage" 
+                  loading="lazy"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="w-full h-60 sm:h-64 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+            </div>
+
+            <figcaption class="text-xs text-stone-500 dark:text-stone-400 mt-3 flex items-center justify-between">
+              <span>With 2000 MSU teammates Mat Ishbia, Mateen Cleaves, and Charlie Bell</span>
+              <span class="text-stone-400 dark:text-stone-500">United Wholesale Mortgage</span>
+            </figcaption>
+          </figure>
+
+          <!-- 4. MSU Discussion -->
+          <p>
+            That discipline started early. At Michigan State University, where I earned my undergraduate and law degrees, playing basketball for Tom Izzo and winning the 2000 NCAA National Championship taught me what daily championship habits actually look like when the pressure is real.
+          </p>
+
+          <!-- Photo 4: 5-Photo Editorial Grid: 2000 MSU National Championship -->
+          <figure id="photo-msu" class="my-10 pt-2">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
+              <div class="sm:col-span-7 overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900">
+                <img 
+                  src="Champs5.JPG" 
+                  alt="Coach Tom Izzo and the 2000 Michigan State Spartans hoisting the NCAA National Championship trophy" 
+                  loading="lazy"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="w-full h-64 sm:h-80 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+              <div class="sm:col-span-5 overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900">
+                <img 
+                  src="Champs3.jpeg" 
+                  alt="Michigan State Spartans celebrating on the court at the 2000 NCAA National Championship" 
+                  loading="lazy"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="w-full h-64 sm:h-80 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900">
+                <img 
+                  src="Champs2.jpg" 
+                  alt="Adam Wolfe holding the 2000 NCAA National Championship trophy" 
+                  loading="lazy"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="w-full h-52 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+              <div class="overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900">
+                <img 
+                  src="Champs%201.JPG" 
+                  alt="2000 Michigan State Basketball team celebrating with the National Championship trophy in the locker room" 
+                  loading="lazy"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="w-full h-52 object-cover object-center cursor-zoom-in hover:scale-[1.02] transition duration-300"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+              <div class="overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900">
+                <img 
+                  src="Champs4.JPG" 
+                  alt="Michigan State teammates celebrating in the locker room after winning the 2000 National Title" 
+                  loading="lazy"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="w-full h-52 object-cover object-top cursor-zoom-in hover:scale-[1.02] transition duration-300"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+            </div>
+
+            <figcaption class="text-xs text-stone-500 dark:text-stone-400 mt-3 flex items-center justify-between">
+              <span>2000 NCAA National Champions under Coach Tom Izzo</span>
+              <span class="text-stone-400 dark:text-stone-500">Michigan State University</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Writing & Notes (Synced with LinkedIn Posts) -->
+      <section id="writing" class="py-14 border-b border-stone-200/90 dark:border-stone-800">
+        <div class="flex items-baseline justify-between mb-6">
+          <h2 class="text-xs uppercase tracking-widest text-stone-400 dark:text-stone-500">Writing &amp; Notes</h2>
+          <a href="https://www.linkedin.com/in/wolfevision" target="_blank" rel="noopener" class="text-xs text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition">
+            Follow on LinkedIn &nearr;
+          </a>
         </div>
 
-        <div>
-          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#6E6D68] mb-3">This Site</p>
-          <ul class="space-y-1.5">
-            <li><a href="#about" class="hover:text-stone-900 dark:hover:text-white">About</a></li>
-            <li><a href="#writing" class="hover:text-stone-900 dark:hover:text-white">Writing</a></li>
-            <li><a href="#photographs" class="hover:text-stone-900 dark:hover:text-white">Photographs</a></li>
-            <li><a href="#work" class="hover:text-stone-900 dark:hover:text-white">Work</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#6E6D68] mb-3">Follow &amp; Links</p>
-          <ul class="space-y-1.5">
-            <li><a href="https://chroneme.com" target="_blank" rel="noopener" class="hover:text-stone-900 dark:hover:text-white">Chroneme</a></li>
-            <li><a href="https://www.zohaibakhtar.com" target="_blank" rel="noopener" class="hover:text-stone-900 dark:hover:text-white">Zohaib Akhtar</a></li>
-            <li><a href="https://www.linkedin.com/in/wolfevision" target="_blank" rel="noopener" class="hover:text-stone-900 dark:hover:text-white">LinkedIn</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400 dark:text-[#6E6D68]">
-        <div class="flex items-center gap-4">
-          <span>English</span>
-          <button onclick="toggleTheme()" id="theme-toggle" class="hover:text-stone-800 dark:hover:text-stone-200 underline underline-offset-4">
-            Light mode
+        <!-- Topic Pills (Counts auto-calculated on render) -->
+        <div class="flex flex-wrap gap-2 mb-8 text-xs">
+          <button onclick="filterPosts('all')" data-filter="all" class="filter-btn px-3 py-1 rounded-full bg-stone-900 text-stone-100 dark:bg-stone-100 dark:text-stone-900 transition">
+            Everything <span id="count-all" class="opacity-60 ml-0.5">21</span>
+          </button>
+          <button onclick="filterPosts('ai')" data-filter="ai" class="filter-btn px-3 py-1 rounded-full bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-300/70 transition">
+            Clinical AI <span id="count-ai" class="opacity-60 ml-0.5">5</span>
+          </button>
+          <button onclick="filterPosts('chroneme')" data-filter="chroneme" class="filter-btn px-3 py-1 rounded-full bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-300/70 transition">
+            Building Chroneme <span id="count-chroneme" class="opacity-60 ml-0.5">5</span>
+          </button>
+          <button onclick="filterPosts('leadership')" data-filter="leadership" class="filter-btn px-3 py-1 rounded-full bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-300/70 transition">
+            Scale &amp; Governance <span id="count-leadership" class="opacity-60 ml-0.5">11</span>
           </button>
         </div>
-        <div>
-          &copy; 2026 Adam Wolfe. Some rights reserved.
+
+        <!-- Dynamic Posts List -->
+        <div id="posts-list" class="divide-y divide-stone-200/70 dark:divide-stone-800/80"></div>
+
+        <!-- Show All / Show Less Toggle -->
+        <div id="posts-more-wrapper" class="mt-6 pt-2">
+          <button 
+            id="posts-more-btn" 
+            onclick="toggleShowAllPosts()" 
+            class="text-xs font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 underline underline-offset-4 transition"
+          >
+            Show all 21 posts &darr;
+          </button>
         </div>
-      </div>
-    </footer>
 
-  </main>
-
-  <!-- Story-Driven Gallery Lightbox Modal -->
-  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-[#0B0B0A]/95 p-4 sm:p-8 backdrop-blur-md">
-    <div class="max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
-      <div class="w-full flex items-center justify-between text-xs text-[#A8A7A1] mb-3 px-1">
-        <span id="lightbox-location" class="uppercase tracking-widest text-[#8E8D87]"></span>
-        <div class="flex items-center gap-4">
-          <span id="lightbox-counter" class="text-[#6E6D68]"></span>
-          <button onclick="closeLightbox()" class="text-[#F5F4F0] hover:opacity-75 text-sm">Close &times;</button>
+        <!-- From Chroneme Sub-list -->
+        <div class="mt-12 pt-8 border-t border-stone-200/60 dark:border-stone-800/60">
+          <h3 class="text-xs uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-4">From Chroneme</h3>
+          <div class="space-y-3 text-sm max-w-xl">
+            <a href="https://chroneme.com/platform" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
+              <span class="text-stone-800 dark:text-stone-200 group-hover:underline underline-offset-4">Why Medicine Needs Neuro-symbolic AI &nearr;</span>
+              <span class="text-xs text-stone-400">Oct 2026</span>
+            </a>
+            <a href="https://chroneme.com/evidence" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
+              <span class="text-stone-800 dark:text-stone-200 group-hover:underline underline-offset-4">The Evidence: Validated Against the Hardest Data in Medicine &nearr;</span>
+              <span class="text-xs text-stone-400">Apr 2026</span>
+            </a>
+            <a href="https://www.zohaibakhtar.com/post/adam-wolfe-chroneme" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
+              <span class="text-stone-800 dark:text-stone-200 group-hover:underline underline-offset-4">Why Zohaib and I Are Building Chroneme &nearr;</span>
+              <span class="text-xs text-stone-400">Aug 2026</span>
+            </a>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="relative w-full flex items-center justify-center">
-        <button onclick="stepLightbox(-1)" aria-label="Previous photo" class="absolute left-2 sm:-left-12 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs backdrop-blur-sm transition">&larr;</button>
-        <img id="lightbox-img" src="" alt="" class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-2xl border border-white/10" />
-        <button onclick="stepLightbox(1)" aria-label="Next photo" class="absolute right-2 sm:-right-12 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs backdrop-blur-sm transition">&rarr;</button>
-      </div>
+      <!-- Work · 01 of 04 + Vertical Video (talking2.mp4) -->
+      <section id="work" class="py-14 border-b border-stone-200/90 dark:border-stone-800">
+        <h2 class="text-xs uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-8">Work</h2>
 
-      <p id="lightbox-caption" class="mt-4 text-sm text-[#D6D5CE] text-center max-w-2xl leading-relaxed font-serif"></p>
-    </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+          <!-- 4 Career Pillars -->
+          <div class="md:col-span-7 space-y-8">
+            <div class="group">
+              <div class="text-xs text-stone-400 dark:text-stone-500 mb-1">Work · 01 of 04 · Co-Founder &amp; CEO</div>
+              <h3 class="font-serif text-xl text-stone-900 dark:text-stone-100">
+                <a href="https://chroneme.com" target="_blank" rel="noopener" class="hover:underline underline-offset-4">Chroneme, Inc. — Continuous clinical intelligence</a>
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mt-1.5 leading-relaxed">
+                Building neuro-symbolic AI that combines deep pattern recognition with explicit medical logic, validated across 124,000 patient encounters and active health-system oncology collaborations.
+              </p>
+            </div>
+
+            <div class="group">
+              <div class="text-xs text-stone-400 dark:text-stone-500 mb-1">Work · 02 of 04 · EVP, Chief Legal &amp; Administrative Officer</div>
+              <h3 class="font-serif text-xl text-stone-900 dark:text-stone-100">
+                United Wholesale Mortgage (NYSE: UWMC) — Hyper-growth to public scale
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mt-1.5 leading-relaxed">
+                Led legal, governance, board administration, and operating subsidiaries through the company’s ascent to the #1 mortgage lender in the United States and its record-setting NYSE public listing.
+              </p>
+            </div>
+
+            <div class="group">
+              <div class="text-xs text-stone-400 dark:text-stone-500 mb-1">Work · 03 of 04 · Co-Founder &amp; Co-Owner</div>
+              <h3 class="font-serif text-xl text-stone-900 dark:text-stone-100">
+                EASE Compliance Advisors, Teton Group &amp; Court Vision
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mt-1.5 leading-relaxed">
+                Co-founded EASE from inception as an independent regulatory compliance firm; co-own Teton Group with partner Timothy Pfund; and back disciplined operators through Court Vision.
+              </p>
+            </div>
+
+            <div class="group">
+              <div class="text-xs text-stone-400 dark:text-stone-500 mb-1">Work · 04 of 04 · Foundation</div>
+              <h3 class="font-serif text-xl text-stone-900 dark:text-stone-100">
+                Rock Ventures, Troutman Pepper, Kellogg &amp; Michigan State
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mt-1.5 leading-relaxed">
+                Executive problem solving across Rock Ventures portfolio companies (StockX, Bedrock, JACK Entertainment), corporate practice at Troutman Pepper, MBA at Northwestern Kellogg, JD and BA at Michigan State University, and 2000 NCAA National Champion under Coach Tom Izzo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Secondary Vertical Video: talking2.mp4 (9:16 Portrait) -->
+          <figure id="video-work" class="md:col-span-5">
+            <div class="relative overflow-hidden rounded-lg border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900 max-w-xs mx-auto md:max-w-none">
+              <video 
+                id="work-video-player"
+                src="talking2.mp4" 
+                autoplay 
+                loop 
+                muted 
+                playsinline 
+                preload="metadata"
+                class="w-full aspect-[9/16] object-cover"
+                onerror="document.getElementById('video-work').style.display='none'"
+              ></video>
+              <button 
+                onclick="toggleVideoMute('work-video-player', 'work-mute-label')" 
+                aria-label="Toggle audio"
+                class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/65 hover:bg-black/80 text-stone-100 text-[11px] backdrop-blur-sm transition flex items-center gap-1.5"
+              >
+                <span id="work-mute-label">Unmute</span>
+              </button>
+            </div>
+            <figcaption class="text-xs text-stone-500 dark:text-stone-400 mt-3 flex items-center justify-between max-w-xs mx-auto md:max-w-none">
+              <span>On leadership &amp; execution</span>
+              <span class="text-stone-400 dark:text-stone-500">In the Classroom</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Contact & Footer -->
+      <footer id="contact" class="pt-14 text-sm text-stone-600 dark:text-stone-400">
+        <div class="grid sm:grid-cols-3 gap-8 pb-12 border-b border-stone-200/80 dark:border-stone-800">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-3">Contact</p>
+            <a href="mailto:adam@chroneme.com" class="text-stone-900 dark:text-stone-100 hover:underline underline-offset-4 block mb-1">Get in touch &rarr;</a>
+            <p class="text-xs text-stone-500">Birmingham, Michigan</p>
+          </div>
+
+          <div>
+            <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-3">This Site</p>
+            <ul class="space-y-1.5">
+              <li><a href="#about" class="hover:text-stone-900 dark:hover:text-stone-100">About</a></li>
+              <li><a href="#writing" class="hover:text-stone-900 dark:hover:text-stone-100">Writing</a></li>
+              <li><a href="#work" class="hover:text-stone-900 dark:hover:text-stone-100">Work</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-3">Follow &amp; Links</p>
+            <ul class="space-y-1.5">
+              <li><a href="https://chroneme.com" target="_blank" rel="noopener" class="hover:text-stone-900 dark:hover:text-stone-100">Chroneme</a></li>
+              <li><a href="https://www.zohaibakhtar.com" target="_blank" rel="noopener" class="hover:text-stone-900 dark:hover:text-stone-100">Zohaib Akhtar</a></li>
+              <li><a href="https://www.linkedin.com/in/wolfevision" target="_blank" rel="noopener" class="hover:text-stone-900 dark:hover:text-stone-100">LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400 dark:text-stone-500">
+          <div class="flex items-center gap-4">
+            <span>English</span>
+            <button onclick="toggleTheme()" id="theme-toggle" class="hover:text-stone-800 dark:hover:text-stone-200 underline underline-offset-4">
+              Light mode
+            </button>
+          </div>
+          <div>
+            &copy; 2026 Adam Wolfe. Some rights reserved.
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Minimalist Photo Lightbox -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 sm:p-8 cursor-zoom-out">
+    <img id="lightbox-img" src="" alt="" class="max-h-[90vh] max-w-[92vw] rounded-lg object-contain shadow-2xl border border-stone-800" />
   </div>
 
   <!-- Minimalist Essay Reader Modal -->
-  <div id="essay-modal" onclick="closeEssayModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B0B0A]/80 p-4 sm:p-6 backdrop-blur-sm">
-    <div class="bg-[#F7F6F2] dark:bg-[#141413] text-stone-800 dark:text-[#E6E5E0] max-w-2xl w-full rounded-2xl p-6 sm:p-10 border editorial-border shadow-2xl max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between text-xs text-stone-400 dark:text-[#8E8D87] mb-4">
+  <div id="essay-modal" onclick="closeEssayModal(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 sm:p-6">
+    <div class="bg-[#FAF9F5] dark:bg-[#161615] text-stone-800 dark:text-stone-200 max-w-2xl w-full rounded-xl p-6 sm:p-10 border border-stone-200 dark:border-stone-800 shadow-2xl max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between text-xs text-stone-400 dark:text-stone-500 mb-4">
         <span id="essay-modal-meta"></span>
-        <button onclick="closeEssayModal()" class="text-stone-500 hover:text-stone-900 dark:hover:text-white">Close &times;</button>
+        <button onclick="closeEssayModal()" class="text-stone-500 hover:text-stone-900 dark:hover:text-stone-100">Close &times;</button>
       </div>
-      <h3 id="essay-modal-title" class="font-serif text-2xl sm:text-3xl text-stone-900 dark:text-[#F5F4F0] mb-5"></h3>
-      <img id="essay-modal-image" src="" alt="" class="hidden w-full max-h-96 object-cover rounded-xl border editorial-border mb-6" onerror="this.classList.add('hidden')" />
-      <div id="essay-modal-body" class="space-y-4 text-base leading-relaxed text-stone-700 dark:text-[#C8C7C0]"></div>
-      <div id="essay-modal-footer" class="mt-8 pt-5 border-t editorial-border flex items-center justify-between text-xs">
-        <a id="essay-modal-link" href="#" target="_blank" rel="noopener" class="text-stone-900 dark:text-[#F5F4F0] font-medium hover:underline underline-offset-4">
+      <h3 id="essay-modal-title" class="font-serif text-2xl sm:text-3xl text-stone-900 dark:text-stone-100 mb-5"></h3>
+      <img id="essay-modal-image" src="" alt="" class="hidden w-full max-h-96 object-cover rounded-lg border border-stone-200/80 dark:border-stone-800 mb-6" onerror="this.classList.add('hidden')" />
+      <div id="essay-modal-body" class="space-y-4 text-base leading-relaxed text-stone-700 dark:text-stone-300"></div>
+      <div id="essay-modal-footer" class="mt-8 pt-5 border-t border-stone-200/80 dark:border-stone-800 flex items-center justify-between text-xs">
+        <a id="essay-modal-link" href="#" target="_blank" rel="noopener" class="text-stone-900 dark:text-stone-100 font-medium hover:underline underline-offset-4">
           View original post &amp; discussion on LinkedIn &nearr;
         </a>
       </div>
@@ -720,221 +683,323 @@
   </div>
 
   <script>
+    /* =========================================================
+       3D VAULT-TO-TUNNEL SCROLL ENGINE
+    ========================================================= */
+    const vaultTrack = document.getElementById('vault-scroll-track');
+    const vaultDialWrap = document.getElementById('vault-dial-wrap');
+    const vaultDial = document.getElementById('vault-dial');
+    const vaultMonogram = document.getElementById('vault-monogram');
+    const vaultPrompt = document.getElementById('vault-prompt');
+    const doorLeft = document.getElementById('vault-door-left');
+    const doorRight = document.getElementById('vault-door-right');
+    const tunnelLayers = document.querySelectorAll('.tunnel-layer');
+    const tunnelGlow = document.getElementById('tunnel-core-glow');
+
+    function clamp(val, min, max) {
+      return Math.min(Math.max(val, min), max);
+    }
+
+    function updateVaultSequence() {
+      if (!vaultTrack) return;
+      const trackHeight = vaultTrack.offsetHeight - window.innerHeight;
+      if (trackHeight <= 0) return;
+
+      const scrollY = window.scrollY;
+      const progress = clamp(scrollY / trackHeight, 0, 1);
+
+      // Phase 1 (0.00 -> 0.25): Precision Dial Rotates & Unlocks
+      const unlockProgress = clamp(progress / 0.25, 0, 1);
+      const dialRotation = unlockProgress * 180;
+      if (vaultDial && vaultMonogram) {
+        vaultDial.style.transform = `rotate(${dialRotation}deg)`;
+        vaultMonogram.style.transform = `rotate(${-dialRotation}deg)`;
+      }
+      if (vaultPrompt) {
+        vaultPrompt.style.opacity = progress > 0.04 ? '0' : '1';
+      }
+
+      // Dial scales out & fades between 0.20 and 0.36
+      const dialExit = clamp((progress - 0.20) / 0.16, 0, 1);
+      if (vaultDialWrap) {
+        vaultDialWrap.style.opacity = String(1 - dialExit);
+        vaultDialWrap.style.transform = `scale(${1 + dialExit * 0.45})`;
+      }
+
+      // Phase 2 (0.22 -> 0.55): Twin Vault Doors Swing & Slide Open
+      const doorProgress = clamp((progress - 0.22) / 0.33, 0, 1);
+      const easedDoor = 1 - Math.pow(1 - doorProgress, 3); // cubic ease-out
+      if (doorLeft && doorRight) {
+        doorLeft.style.transform = `translateX(${-easedDoor * 102}%) rotateY(${easedDoor * 38}deg)`;
+        doorRight.style.transform = `translateX(${easedDoor * 102}%) rotateY(${-easedDoor * 38}deg)`;
+      }
+
+      // Phase 3 (0.30 -> 1.00): Fly-Through 3D Architectural Tunnel
+      const tunnelProgress = clamp((progress - 0.28) / 0.72, 0, 1);
+      const totalLayers = tunnelLayers.length;
+
+      tunnelLayers.forEach((layer, idx) => {
+        // Stagger each frame along the Z axis so they rush past the viewer
+        const layerOffset = (totalLayers - 1 - idx) / totalLayers;
+        const localProgress = clamp((tunnelProgress * 1.45) - (layerOffset * 0.45), 0, 1);
+
+        // Scale from deep distance (0.18) past camera (3.6)
+        const scale = 0.18 + Math.pow(localProgress, 1.85) * 3.5;
+        // Fade in as it approaches, fade out as it passes the lens
+        let opacity = 0;
+        if (localProgress < 0.75) {
+          opacity = clamp(localProgress / 0.35, 0, 1) * 0.95;
+        } else {
+          opacity = clamp((1 - localProgress) / 0.25, 0, 1) * 0.95;
+        }
+
+        layer.style.transform = `scale(${scale.toFixed(4)})`;
+        layer.style.opacity = opacity.toFixed(3);
+      });
+
+      if (tunnelGlow) {
+        const glowScale = 0.6 + tunnelProgress * 1.6;
+        tunnelGlow.style.transform = `scale(${glowScale.toFixed(3)})`;
+      }
+    }
+
+    function skipVaultIntro() {
+      const siteTop = document.getElementById('site-top');
+      if (siteTop) {
+        siteTop.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateVaultSequence();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateVaultSequence);
+    updateVaultSequence();
+
+    /* =========================================================
+       POSTS, LIGHTBOX, THEME & VIDEO CONTROLS
+    ========================================================= */
     const INITIAL_VISIBLE_POSTS = 8;
     let activeCategory = 'all';
     let showAllPosts = false;
 
-    // All 5 site essays + 16 LinkedIn posts built directly into index.html
     let essays = [
       {
         id: '7518054531704868865',
         category: 'leadership',
-        meta: '19 Oct 2026 · Scale & Governance · 2 min',
+        meta: 'Oct 19, 2026 · Scale & Governance · 2 min',
         title: 'Six weeks in a body cast: when life forces you to rewrite the playbook',
         excerpt: 'One ESPN commenter called it “one of the most horrific college basketball injuries of all time.” Yet those six weeks trapped inside a body cast positively changed the trajectory of my entire life.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQHlYlYwGI1PjQ/feedshare-shrink_1280/B56aFV.wY3IIAM-/0/1792443877194?e=1795046400&v=beta&t=OAozITdmvqPMkCXPSAHv7oeMv3rDw231ZX8rfLpTwPw',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_msu-spartans-spartannation-activity-7518054531704868865-z9e3',
-        body: '<p>We all experience life-altering moments. Few have theirs viewed live by millions of people. I’ve never seen a replay of the injury. Only this single photo.</p><p>One ESPN commenter called it “one of the most horrific college basketball injuries of all time.” It cost me my NBA dreams and effectively ended my basketball career.</p><p>Yet, those six weeks trapped inside a body cast positively changed the trajectory of my entire life.</p><p>Marrying my wife of 23 years, becoming a lawyer, and even founding my current health tech venture, I can directly trace back to the dreams and goals hatched in that hospital bed.</p><p>This isn’t just a positive spin. It is the reality of one door closing and being forced to make decisions about what matters in your life. Whether it is an injury, a sudden health crisis, or a personal trial, life eventually forces everyone to face a moment where the old version of you isn’t coming back.</p>'
-      },
-      {
-        id: 'essay-124k',
-        category: 'ai',
-        meta: '18 Oct 2026 · Clinical AI · 6 min',
-        title: 'What 124,000 patient encounters taught us about neuro-symbolic medicine',
-        excerpt: 'Most clinical AI models stall before they reach a second hospital because they memorize hospital workflows instead of reasoning through physiology. Here is what happens when you separate the two.',
-        image: 'chroneme.JPG',
-        linkedinUrl: '',
-        body: '<p>Most clinical AI models stall before they reach a second hospital because they memorize hospital workflows instead of reasoning through physiology. When a pure black-box model trains on electronic health records, it often learns when a lab was ordered rather than why the patient was deteriorating.</p><p>At Chroneme, we separated pattern recognition from explicit clinical logic. Across 124,000 patient encounters, pairing deep learning with transparent symbolic reasoning allowed our system to generalize across care settings while showing clinicians every step of its diagnostic logic.</p>'
+        body: `<p>We all experience life-altering moments. Few have theirs viewed live by millions of people. I’ve never seen a replay of the injury. Only this single photo.</p><p>One ESPN commenter called it “one of the most horrific college basketball injuries of all time.” It cost me my NBA dreams and effectively ended my basketball career.</p><p>Yet, those six weeks trapped inside a body cast positively changed the trajectory of my entire life.</p><p>Marrying my wife of 23 years, becoming a lawyer, and even founding my current health tech venture, I can directly trace back to the dreams and goals hatched in that hospital bed.</p><p>This isn’t just a positive spin. It is the reality of one door closing and being forced to make decisions about what matters in your life.</p><p>Whether it's an injury, a sudden health crisis, a lost path, or a personal trial that completely pulls the rug out from under you, life eventually forces everyone to face a moment where the old version of you isn't coming back.</p><p>What’s the toughest pivot you’ve had to make when life forced you to rewrite the playbook?</p>`
       },
       {
         id: '7516449122057629696',
         category: 'leadership',
-        meta: '15 Oct 2026 · Scale & Governance · 1 min',
+        meta: 'Oct 15, 2026 · Scale & Governance · 1 min',
         title: 'Remembering “The Wizard,” Dr. Lonnie Rosen: investing in the whole person',
         excerpt: 'During my playing days at Michigan State, when I was dealing with a major hamstring injury, Dr. Rosen proved that true mentors invest in the whole person during their toughest moments.',
         image: 'https://media.licdn.com/dms/image/v2/D5605AQE6vAvQwkOnpQ/videocover-high/B56aE_KnW9G4BU-/0/1792061111261?e=1794106800&v=beta&t=BeQox28Q55-L40gnatLb3Wtg1qtFUvnRU3XYcIE1PAQ',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_known-to-many-as-the-wizard-dr-lonnie-activity-7516449122057629696-HjPs',
-        body: '<p>Known to many as "The Wizard," Dr. Lonnie Rosen quietly went about his work on our East Lansing campus, shaping the mental toughness and character of student-athletes and coaches across multiple sports. During my playing days on the basketball team at Michigan State, when I was dealing with a major hamstring injury, Dr. Rosen was instrumental in helping me through it, proving that true mentors invest in the whole person during their toughest moments.</p><p>It was great to see him recognized in this clip from the ESPN Saban documentary. His influence reached far beyond MSU, often without people realizing the true magnitude of his impact.</p>'
+        body: `<p>Known to many as "The Wizard," Dr. Lonnie Rosen quietly went about his work on our East Lansing campus, shaping the mental toughness and character of student-athletes and coaches across multiple sports. During my playing days on the basketball team at Michigan State, when I was dealing with a major hamstring injury, Dr. Rosen was instrumental in helping me through it, proving that true mentors invest in the whole person during their toughest moments.</p><p>It was great to see him recognized in this clip from the ESPN Saban documentary. His influence reached far beyond MSU, often without people realizing the true magnitude of his impact. Thank you, Mike Vorkapich for sharing this video clip and bringing well-deserved recognition to a remarkable man who helped to shape my career.</p>`
       },
       {
         id: '7507799262831792129',
         category: 'ai',
-        meta: '21 Sep 2026 · Clinical AI · 2 min',
+        meta: 'Sep 21, 2026 · Clinical AI · 2 min',
         title: 'Cutting through the AI hype: governance, enterprise strategy, and practical guardrails',
-        excerpt: 'Taking the stage at the Colony Club for the Pellera Midwest Technology Summit in Detroit to discuss why autonomous systems require real governance and practical guardrails.',
+        excerpt: 'Taking the stage at the Pellera Midwest Technology Summit in Detroit to discuss why autonomous systems require real governance and practical guardrails.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQH-_eiPWh-2Ew/feedshare-image-high-res/B56aDEPpFDIUAU-/0/1789998830879?e=1795046400&v=beta&t=DdhdACz-wRKg-e9-ANMyUftO0AmGakBc-ryB_dLFvtw',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_pelleratechsummit-sharktank-aigovernance-activity-7507799262831792129-PgLx',
-        body: '<p>Not every day your warm-up gig is opening for Shark Tank’s Daymond John.</p><p>Had a blast taking the stage at the Colony Club for the Pellera Midwest Technology Summit to discuss the latest in AI. Between recent headlines on rogue AI agents breaking containment and the push to deploy autonomous systems, we cut right through the hype to focus on what matters: governance, enterprise strategy, and practical guardrails.</p>'
+        body: `<p>Not every day your warm-up gig is opening for Shark Tank’s Daymond John.</p><p>Had a blast taking the stage at the Colony Club for the Pellera Midwest Technology Summit to discuss the latest in AI. Between recent headlines on rogue AI agents breaking containment and the push to deploy autonomous systems, we cut right through the hype to focus on what matters: governance, enterprise strategy, and practical guardrails.</p><p>Huge thanks to Emily Martin for steering a sharp, timely panel, Shane Maas for the great perspective, and the Pellera Technologies team for putting on an exceptional summit right here in Detroit.</p>`
       },
       {
         id: '7506100965079470080',
         category: 'leadership',
-        meta: '16 Sep 2026 · Scale & Governance · 2 min',
+        meta: 'Sep 16, 2026 · Scale & Governance · 2 min',
         title: 'Three foundational lessons on culture from 30 years with Spartan Basketball',
         excerpt: 'Organizations aren’t families—they’re environments built around performance. Status should never dictate significance, standards must be universal, and shared values outperform transactional incentives.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQHyhMkbbUZBFg/feedshare-shrink_1280/B56aCsHDT8KcAM-/0/1789593925289?e=1795046400&v=beta&t=AQkYnug5a3OougrAEPRPMKK59KO_NA4fBhsPAzAs1Qs',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_leadership-companyculture-spartanpride-activity-7506100965079470080-JiEm',
-        body: '<p>30 years ago, I visited East Lansing for my first football game as a recruit. Coach Izzo had just taken over for Jud Heathcote, and Tom Crean hosted me for the weekend. On the drive home, I clearly remember telling my parents: "I’m going to be a Spartan." My mind was made up on day one.</p><p>Why? Culture. It didn’t matter if you were a student manager, an athletic trainer, or the star player (like Mateen Cleaves)—your presence mattered, your role carried weight, and you were treated with the exact same level of respect and accountability.</p><p>In business, organizations aren’t families; they’re environments built around performance. Three foundational lessons translate directly to leadership:<br>1. Status should never dictate significance.<br>2. Standards must be universal.<br>3. Shared values outperform transactional incentives.</p>'
+        body: `<p>30 years ago, I visited East Lansing for my first football game as a recruit. Coach Izzo had just taken over for Jud Heathcote, and Tom Crean hosted me for the weekend. Coming from Columbus with zero personal ties to Michigan, I wasn’t sure what to expect. On the drive home, I clearly remember telling my parents: "I’m going to be a Spartan." My mind was made up on day one.</p><p>Why? Culture. It wasn't complicated. It didn't matter if you were a student manager, an athletic trainer, or the star player (like Mateen Cleaves)—your presence mattered, your role carried weight, and you were treated with the exact same level of respect and accountability.</p><p>In business, we often hear that companies are "like a family." The reality is that organizations and teams aren't families, they're environments built around performance. But the foundational lessons from a world-class program translate directly to leadership:</p><p>1. Status should never dictate significance.<br>2. Standards must be universal.<br>3. Shared values outperform transactional incentives.</p><p>It was an absolute honor to be back on campus for MSU Basketball Family Day and even prouder to be part of our Spartan community three decades later. Go Green.</p>`
       },
       {
         id: '7505676589322387456',
         category: 'chroneme',
-        meta: '15 Sep 2026 · Building Chroneme · 1 min',
+        meta: 'Sep 15, 2026 · Building Chroneme · 1 min',
         title: 'The letter every Chroneme team member reads on day one',
         excerpt: 'People still die from problems their own data saw coming hours earlier. We bring the intelligence that alerts in time and shows how to act.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQFDoYFpuUdOQg/feedshare-shrink_1280/B56aCmFFc4JcAM-/0/1789492746624?e=1795046400&v=beta&t=7bJ9rg5hstC9w-IjmTfPKMfJ5U2xqWS9oHHZriYyVNk',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_below-is-the-letter-every-chroneme-team-member-activity-7505676589322387456-1Yxq',
-        body: '<p>Below is the letter every Chroneme team member reads their first day on the team.</p><p>People still die from problems their own data saw coming hours earlier. We bring the intelligence that alerts in time and shows how to act. This letter is the promise we make to the people building it.</p>'
+        body: `<p>Below is the letter every Chroneme team member reads their first day on the team.</p><p>People still die from problems their own data saw coming hours earlier. We bring the intelligence that alerts in time and shows how to act. This letter is the promise we make to the people building it.</p><p>We are actively hiring Clinical Informatics Researchers, Clinical AI Engineers, and Backend/Data Engineers at <a href="https://www.chroneme.com/careers" target="_blank" rel="noopener" class="underline">chroneme.com/careers</a>.</p>`
       },
       {
         id: '7505445685987741696',
         category: 'leadership',
-        meta: '15 Sep 2026 · Scale & Governance · 2 min',
+        meta: 'Sep 15, 2026 · Scale & Governance · 2 min',
         title: '1:32 at HYROX: redlined on the wall balls and two minutes to close',
         excerpt: 'Starting Chroneme wasn’t my only goal in 2026. My wife and I committed to doing a HYROX with a non-negotiable goal of 1:30—and crossed the line at 1:32.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQGm9txQexB0lw/feedshare-image-high-res/B56aCizE7HIsAU-/0/1789437693866?e=1795046400&v=beta&t=cGJa3Fcjl4fcDLFaMThRrGvmYi03BdUvGzfgBZP8NMU',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_starting-chroneme-wasnt-my-only-goal-in-activity-7505445685987741696-EEUp',
-        body: '<p>Starting Chroneme wasn’t my only goal in 2026. My wife and I committed to doing a Hyrox: eight 1-kilometer runs, each followed by a brutal functional station.</p><p>We set a hard, non-negotiable goal of 1:30 and crossed the line at 1:32. By the time we hit the 100 wall balls at the end, I was on the verge of blacking out. I’m proud we finished, but coming up two minutes short doesn’t sit well—already back in the gym putting in the work to close the gap.</p>'
-      },
-      {
-        id: 'essay-auditability',
-        category: 'leadership',
-        meta: '14 Sep 2026 · Scale & Governance · 4 min',
-        title: 'Why regulated industries don’t have an AI problem—they have an auditability problem',
-        excerpt: 'Reflections on why healthcare and financial institutions cannot deploy systems that cannot explain their own decisions.',
-        image: 'UWM1.webp',
-        linkedinUrl: '',
-        body: '<p>In both financial services and healthcare, high-stakes decisions carry regulatory, legal, and human consequences. Leaders in regulated industries rarely hesitate because they doubt AI capability; they hesitate because black-box predictions cannot be audited when something goes wrong.</p><p>True enterprise scale requires governance built into the architecture itself—systems where every output is traceable to explicit rules and verifiable evidence.</p>'
+        body: `<p>Starting Chroneme wasn’t my only goal in 2026. My wife and I committed to doing a Hyrox.</p><p>For those unfamiliar, it’s a test of hybrid fitness: eight 1-kilometer runs, each followed by a brutal functional station (SkiErg, sled push, sled pull, burpee broad jumps, rowing, farmers carry, weighted walking lunges, and finally, 100 wall balls). We set a hard, non-negotiable goal of 1:30 and crossed the line at 1:32.</p><p>By the time we hit the wall balls at the end, I was on the verge of blacking out. Tunnel vision, redlined heart rate, and an iron test of will just to keep the ball moving to the target.</p><p>I’m proud we finished, but coming up two minutes short doesn't sit well. Already back in the gym putting in the work to close the gap!</p>`
       },
       {
         id: '7503502848513585152',
         category: 'leadership',
-        meta: '09 Sep 2026 · Scale & Governance · 2 min',
+        meta: 'Sep 9, 2026 · Scale & Governance · 2 min',
         title: 'Take the case off and let it get scratched: how we insulate ourselves from risk',
         excerpt: 'Spending $1,200 on aerospace-grade titanium and immediately covering it with a $50 silicone brick is the perfect metaphor for how most people handle risk.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQHNqLyayWxxDg/feedshare-shrink_1280/B56aCHME7oHYAM-/0/1788974485673?e=1795046400&v=beta&t=eCpqXxUb4_7qWarYpxNN3_qW_4YXqM-6FqATfsbc5XQ',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_every-september-today-to-be-exact-millions-activity-7503502848513585152-mbhQ',
-        body: '<p>Every September, millions of people watch teams of world-class materials scientists brag about aerospace-grade titanium and ceramic shields, spend $1,200 on an engineering marvel, and immediately cover it with a $50 silicone cover.</p><p>The case isn’t really there to protect the hardware. It exists to protect your anxiety. In work and in life, we constantly insulate ourselves from tiny, superficial risks. In exchange, we accept permanent, low-grade friction. Take the case off and let it get scratched.</p>'
-      },
-      {
-        id: 'essay-zohaib-link',
-        category: 'chroneme',
-        meta: '25 Aug 2026 · Building Chroneme · 1 min',
-        title: 'Adam Wolfe @ Chroneme ↗',
-        excerpt: 'Closing my chapter at United Wholesale Mortgage to build the clinical intelligence layer medicine has been missing alongside Zohaib Akhtar.',
-        image: 'UWM4.webp',
-        externalUrl: 'https://www.zohaibakhtar.com/post/adam-wolfe-chroneme',
-        body: ''
+        body: `<p>Every September, millions of people tune into Apple's keynote, watch teams of world-class materials scientists brag about aerospace-grade titanium and ceramic shields, and spend $1,200 on an engineering marvel. Then, they immediately cover it with a $50 silicone cover.</p><p>It’s the perfect metaphor for how most people handle risk.</p><p>Most people would rather carry a bulky, rubberized brick every day just to avoid a scuff that doesn't actually stop the phone from doing its job. The case isn't really there to protect the hardware. It exists to protect your anxiety. It’s an insurance policy bought to preserve an asset for whoever might buy it three years down the road at the expense of how you experience it every single day you own it.</p><p>In work and in life, we constantly insulate ourselves from tiny, superficial risks. In exchange, we accept permanent, low-grade friction.</p><p>Take the case off and let it get scratched.</p>`
       },
       {
         id: '7494347263000096769',
         category: 'chroneme',
-        meta: '15 Aug 2026 · Building Chroneme · 1 min',
+        meta: 'Aug 15, 2026 · Building Chroneme · 1 min',
         title: 'Turning 45: walking away from a public company executive role to build Chroneme',
         excerpt: 'Two weeks ago I walked away from a public company executive role to build a health tech company with my co-founder, Zohaib. It has already been one of the most rewarding experiences of my life.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQFbjf1yfKGi0Q/feedshare-shrink_1280/B56aAFFH3wKsAM-/0/1786791624858?e=1795046400&v=beta&t=uvS2hbmd91Y2ilCmbKPMrTqitTNEQbUAdiUAomTg5Tw',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_today-is-my-45th-birthday-i-woke-up-at-5-activity-7494347263000096769-Q4UU',
-        body: '<p>Today is my 45th birthday. I woke up at 5 AM feeling incredibly thankful for all the blessings in my life—mostly for the amazing people in it.</p><p>Two weeks ago I walked away from a public company executive role to build a health tech company with my co-founder, Zohaib. It has already been one of the most personally and professionally rewarding experiences of my life.</p>'
+        body: `<p>Today is my 45th birthday. I woke up at 5 AM feeling incredibly thankful for all the blessings in my life. But mostly for the amazing people in it.</p><p>Two weeks ago I walked away from a public company executive role to build a health tech company with my co-founder, Zohaib. It has already been one of the most personally and professionally rewarding experiences of my life.</p><p>Thank you to everyone who has cheered me on and supported me while I get to live my dreams!!</p>`
       },
       {
         id: '7492553451730763777',
         category: 'leadership',
-        meta: '10 Aug 2026 · Scale & Governance · 1 min',
+        meta: 'Aug 10, 2026 · Scale & Governance · 1 min',
         title: 'Standing next to Muhammad Ali: “What will you do today to be great?”',
         excerpt: 'Almost 25 years ago to the day, I stood next to the greatest. Proof that the greatest aren’t born that way—they decide to be, then work toward it every single day.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQH7q6xZC7x85g/feedshare-shrink_1280/B56Z_rlqVEGUAM-/0/1786363946626?e=1795046400&v=beta&t=WIoyGVdqvZR4oW2UiepQG4xZMgxmsYGSF6zPh163-sw',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_almost-25-years-ago-to-the-day-i-stood-next-activity-7492553451730763777-ZoX8',
-        body: '<p>Almost 25 years ago to the day, I stood next to the greatest. I was a kid playing for Michigan State. I just remember feeling like I was standing next to proof that the greatest aren’t born that way. They decide to be, then work toward it every single day.</p><p>When I was fortunate enough to have my own office, the first thing I did was hang an Ali painting on the wall. It asks me the same question every morning: What will you do today to be great?</p>'
-      },
-      {
-        id: 'essay-pancreatic',
-        category: 'ai',
-        meta: '19 Jul 2026 · Clinical AI · 5 min',
-        title: 'Catching pancreatic cancer before the symptoms arrive',
-        excerpt: 'In oncology, the difference between a treatable stage and a late diagnosis is often hidden in subtle, longitudinal signals months earlier.',
-        image: 'family.jpeg',
-        linkedinUrl: '',
-        body: '<p>In oncology, the difference between a treatable stage and a late diagnosis is often hidden in subtle, longitudinal signals months earlier—slight metabolic shifts, routine lab trends, and clinical notes that no single visit flags in isolation.</p><p>By combining longitudinal pattern detection with structured oncological reasoning, our active early-detection trials aim to surface high-risk patients while intervention can still change the outcome.</p>'
+        body: `<p>Almost 25 years ago to the day, I stood next to the greatest.</p><p>I was a kid playing for Michigan State. I don't remember what I said. I just remember how I felt. Like I was standing next to proof that the greatest aren't born that way. They decide to be, then work toward it every single day.</p><p>When I was fortunate enough to have my own office, the first thing I did was hang an Ali painting on the wall. It's what I look at when I walk in each morning.</p><p>It asks me the same question every time: What will you do today to be great?</p>`
       },
       {
         id: '7466824501331402752',
         category: 'ai',
-        meta: '31 May 2026 · Clinical AI · 1 min',
+        meta: 'May 31, 2026 · Clinical AI · 1 min',
         title: 'Sounding right vs. being right: why language models are not decision models',
         excerpt: 'A decision model has a different objective: minimizing the cost of being wrong. It carries calibrated uncertainty, validates against outcomes, and knows when it doesn’t know.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQEeSj5sYgbpjA/feedshare-image-high-res/B56Z599UUWIEAU-/0/1780229686876?e=1795046400&v=beta&t=GHNuI50rWJ4ako3Gdi1Dy1k7O6xPaxx9-aLavMFYXEs',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_the-biggest-mistake-in-ai-today-is-confusing-activity-7466824501331402752-Da61',
-        body: '<p>The biggest mistake in AI today is confusing a system that SOUNDS right with a system that IS right.</p><p>Claude, ChatGPT, and Gemini are extraordinary language models. But they are not decision models. A decision model has a different objective: minimizing the cost of being wrong. It carries calibrated uncertainty. It can be validated against outcomes. It knows when it doesn’t know.</p><p>In medicine and law, that distinction matters. The gap between sounding right and being right is where people get hurt.</p>'
+        body: `<p>The biggest mistake in AI today is confusing a system that SOUNDS right with a system that IS right.</p><p>Claude, ChatGPT, and Gemini are extraordinary language models. But they are not decision models. A decision model has a different objective: minimizing the cost of being wrong. It carries calibrated uncertainty. It can be validated against outcomes. It knows when it doesn’t know.</p><p>In medicine and law, that distinction matters. The gap between sounding right and being right is where people get hurt.</p>`
+      },
+      {
+        id: '7466462940037103616',
+        category: 'leadership',
+        meta: 'May 30, 2026 · Scale & Governance · 2 min',
+        title: 'Indianapolis, April 2000: an unseen locker room photo and pulling in the same direction',
+        excerpt: 'A cut-down net around Mo Pete’s neck, the trophy in Coach BG’s hands, and a reminder of what Michigan State is capable of when we believe in each other.',
+        image: 'https://media.licdn.com/dms/image/v2/D5622AQEKvWw0BDKK0g/feedshare-image-high-res/B56Z540ezcGgAU-/0/1780143484398?e=1795046400&v=beta&t=1p-UV421HCmwdX3jRAe1pT61TCp9deklCEiDoAw2_VE',
+        linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_michiganstate-spartannation-leadership-activity-7466462940037103616-iWfO',
+        body: `<p>Another rough week of headlines for the university I love. A president on his way out. Another round of stories about the board, the dysfunction, the instability. If you’re a Spartan, you’ve felt it.</p><p>To start flipping the script, I’m dropping a photo Spartan Nation has never seen before. April 2000. A locker room in Indianapolis. A cut-down net around Mo Pete’s neck, the trophy in Coach BG’s hands, and a feeling I’ve spent 25 years trying to describe to anyone who wasn’t in that room. National champions.</p><p>I keep coming back to that locker room this week because it reminds me exactly what Michigan State is capable of when we believe in each other and pull in the SAME direction.</p><p>We’ve been to the mountaintop before. I was lucky enough to stand on it. And I believe completely that we can get back there. Go Green.</p>`
       },
       {
         id: '7465743288256528385',
         category: 'chroneme',
-        meta: '28 May 2026 · Building Chroneme · 1 min',
+        meta: 'May 28, 2026 · Building Chroneme · 1 min',
         title: 'A sensor without interpretation is just noise with a battery',
         excerpt: 'Everyone is racing to put a sensor on your wrist or finger. At Chroneme, we filed the patent for the AI layer that connects, cleans, and interprets it all—tested on the hardest data in medicine.',
         image: 'https://media.licdn.com/dms/image/sync/v2/D4D27AQGzIvuPmmzyGw/articleshare-shrink_1280_800/B4DaDuCR0DHwAY-/0/1790699972013?e=1794106800&v=beta&t=pPHpzuRLy737_i0fvm4B8MX_kSJ8Zvy0FwzrWAAK02Y',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_chroneme-activity-7465743288256528385-qkHI',
-        body: '<p>Everyone is racing to put a sensor on your body. Google, Apple, ŌURA, WHOOP, Garmin, Withings are all fighting for the wrist and the finger. But a sensor without interpretation is just noise with a battery.</p><p>While they fought for market share, at Chroneme we quietly filed the patent for the AI layer that connects, cleans, and interprets it all—and tested it on the hardest data in medicine.</p>'
+        body: `<p>Everyone's racing to put a sensor on your body. Google, Apple, ŌURA, WHOOP, Garmin, Withings are all fighting for the wrist and the finger. But a sensor without interpretation is just noise with a battery.</p><p>While they fought for market share, at Chroneme we quietly filed the patent for the AI layer that connects, cleans, and interprets it all.</p><p>And we tested it on the hardest data in medicine.</p>`
+      },
+      {
+        id: '7463933358071365635',
+        category: 'leadership',
+        meta: 'May 23, 2026 · Scale & Governance · 1 min',
+        title: 'When the power goes out: why a calm mind is about subtraction, not willpower',
+        excerpt: 'We’ve built a world with infinite inputs and no space between them. When the notifications stop and the hum of the house disappears, what’s left is just people.',
+        image: 'https://media.licdn.com/dms/image/v2/D5622AQGM0zGZ7gUCng/feedshare-shrink_1280/B56Z5U30S2GoAM-/0/1779540384441?e=1795046400&v=beta&t=YgcolZRuxIYg4XrabMWcPjIGOvy2jVk9_M1dwcLc6x4',
+        linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_i-was-a-podcast-guest-this-week-and-the-conversation-activity-7463933358071365635-FC3E',
+        body: `<p>I was a podcast guest this week and the conversation drifted somewhere I didn't expect. We were talking about staying calm in a chaotic world. And I told the host about something I've noticed over the years.</p><p>The magic that happens when the power goes out. The phones die. The TV's off. The notifications stop. The hum of the house disappears.</p><p>What's left is just people. A conversation that goes deeper than it would have. A kid who actually looks up. A spouse you really hear.</p><p>We've built a world with infinite inputs and no space between them. A calm mind isn't about willpower. It's about subtraction.</p>`
       },
       {
         id: '7462837202780184576',
         category: 'ai',
-        meta: '20 May 2026 · Clinical AI · 1 min',
+        meta: 'May 20, 2026 · Clinical AI · 1 min',
         title: 'Why AI won’t replace lawyers in 18 months—but lawyers who build with AI will',
-        excerpt: 'To say all white-collar professional tasks will be automated in 18 months misunderstands who writes the regulations. Lawyers who don’t use AI will be replaced by those who do.',
+        excerpt: 'To say all white-collar professional tasks will be automated in 18 months misunderstands who writes the regulations. The real truth: lawyers who don’t use AI will be replaced by those who do.',
         image: 'https://media.licdn.com/dms/image/sync/v2/D4D27AQGMhzgDZnnwlw/articleshare-shrink_1280_800/B4DaFVOyW5JcAY-/0/1792431303063?e=1794106800&v=beta&t=XruwBIqKhtBQ4jT-0CF-IGTWklmnsPR12uXNjjWL8C4',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_microsoft-ai-chief-gives-it-18-monthsfor-activity-7462837202780184576-xI5L',
-        body: '<p>Agreed that lawyers and law firms need to start adapting their practices immediately. But to say that all professional tasks are going to be replaced in the next 18 months is just plain wrong.</p><p>Here is the real truth: lawyers who don’t use AI will be replaced with those that do.</p>'
-      },
-      {
-        id: 'essay-breslin',
-        category: 'chroneme',
-        meta: '10 May 2026 · Building Chroneme · 4 min',
-        title: 'From Breslin Center to the boardroom: what carries over',
-        excerpt: 'On standards, preparation, and why the best teams never confuse activity with execution.',
-        image: 'Champs5.JPG',
-        linkedinUrl: '',
-        body: '<p>Playing for Tom Izzo at Michigan State and winning the 2000 National Championship ingrained a simple standard: championship teams never confuse activity with execution. Under pressure, you do not rise to the occasion—you default to your daily habits and preparation.</p><p>Whether taking United Wholesale Mortgage public on the NYSE or building Chroneme from the ground up, the same discipline applies: clarity of role, relentless preparation, and total accountability to the team.</p>'
+        body: `<p>Mustafa Suleyman, you may understand AI, but you clearly don’t understand lawyers. Who do you think writes all the laws and regulations Microsoft has to follow?</p><p>Agreed that lawyers and law firms need to start adapting their practices immediately. But to say that all professional tasks are going to be replaced in the next 18 months is just plain wrong. I’ll gladly take that bet and give you 1000 to 1 odds.</p><p>Here is the real truth: lawyers who don’t use AI will be replaced with those that do.</p>`
       },
       {
         id: '7455647635438444546',
         category: 'chroneme',
-        meta: '30 Apr 2026 · Building Chroneme · 1 min',
+        meta: 'Apr 30, 2026 · Building Chroneme · 1 min',
         title: 'Why we published our methods and clinical evidence instead of hiding behind a black box',
         excerpt: 'When you test most AI models against the hardest data in medicine, they don’t hold up—so the results stay private. At Chroneme, we chose to show our work.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQFocyUUrClbTA/feedshare-image-high-res/B56Z3fIBKsIUAU-/0/1777564914635?e=1795046400&v=beta&t=NzpYu0LIUp-PFOkzBFIJA49fOPAWzydbJ7PWVoMvRRs',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_we-could-have-kept-our-methods-and-results-activity-7455647635438444546-rMNv',
-        body: '<p>We could have kept our methods and results hidden. Most AI companies do. When you actually test their models against the hardest data in medicine, they don’t hold up—so the results stay private.</p><p>A few weeks ago Zohaib Akhtar and I shared why we built Chroneme. Today, we want to show you what we built and do what most AI companies won’t. Don’t trust us. Go see for yourself.</p>'
+        body: `<p>We could have kept our methods and results hidden. Most AI companies do.</p><p>Here's why. When you actually test their models against the hardest data in medicine, they don't hold up. So the results stay private. And clinicians are asked to trust outputs they can't question.</p><p>A few weeks ago Zohaib Akhtar and I shared why we built Chroneme. Today, we want to show you what we built and do what most AI companies won't.</p><p>Don't trust us. Go see for yourself at <a href="https://www.chroneme.com/platform" target="_blank" rel="noopener" class="underline">chroneme.com/platform</a> and <a href="https://www.chroneme.com/evidence" target="_blank" rel="noopener" class="underline">chroneme.com/evidence</a>.</p>`
       },
       {
         id: '7448324708636450816',
         category: 'chroneme',
-        meta: '10 Apr 2026 · Building Chroneme · 2 min',
+        meta: 'Apr 10, 2026 · Building Chroneme · 2 min',
         title: 'For Luke: why Zohaib Akhtar and I built Chroneme',
         excerpt: 'Luke was our son. He would have been eight this year. Together with Zohaib Akhtar, we built Chroneme so your family story doesn’t have to become mine.',
         image: 'https://media.licdn.com/dms/image/v2/D5622AQFzNdNsWE_Rkg/feedshare-image-high-res/B56Z13D2qmIQAU-/0/1775818992833?e=1795046400&v=beta&t=WK50-11BgMHIynCSyC87ywAu6VOJQW3KswFePlziTJs',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_luke-was-our-son-he-would-have-been-eight-activity-7448324708636450816-z7lb',
-        body: '<p>Luke was our son. He would have been eight this year.</p><p>The late March light peeked through the window as my wife slept for the first time in days. A nurse slowly walked in the room and placed a small package in my hand: a miniature knit cap no larger than a plum, with a card that read, “Teeny Tears. A person’s still a person, no matter how small.”</p><p>We left the hospital that afternoon with an empty baby carrier. I’ve since learned that people grieve differently. Some bury it. Others, like me, need to do something.</p><p>Then I met Zohaib Akhtar, who also refuses to accept that this is how healthcare has to be. Together, we’ve built Chroneme so your family story doesn’t have to become mine.</p>'
+        body: `<p>Luke was our son. He would have been eight this year.</p><p>The late March light peeked through the window as my wife slept for the first time in days. A nurse slowly walked in the room and placed a small package in my hand.</p><p>A miniature knit cap no larger than a plum. With it, was a card that read: “Teeny Tears. A person’s still a person, no matter how small.”</p><p>We left the hospital that afternoon with an empty baby carrier.</p><p>I’ve since learned that people grieve differently. Some bury it. Others, like me, need to do something.</p><p>Then I met Zohaib Akhtar, who also refuses to accept that this is how healthcare has to be.</p><p>Together, we’ve built Chroneme so your family story doesn’t have to become mine.</p>`
+      },
+      {
+        id: '7443650112590909440',
+        category: 'leadership',
+        meta: 'Mar 28, 2026 · Scale & Governance · 2 min',
+        title: 'Why Tom Izzo is still the standard 25 years later',
+        excerpt: '“Tomorrow I’m going to the portal… I’m going right to my frickin’ locker room and I’m going to talk to each and every player right there.” In a world where everyone is out for themselves, he’s still walking down the hall.',
+        image: 'https://media.licdn.com/dms/image/v2/D5622AQEQW15GgBNj0w/feedshare-image-high-res/B56Z00oVgEK4AU-/0/1774704482542?e=1795046400&v=beta&t=DxbmZsluQNjPAGRCILlrbmBbQgSRdZtKm1_vKCG2u5E',
+        linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_michiganstate-izzo-leadership-activity-7443650112590909440-cMbZ',
+        body: `<p>This photo was taken in 2000. I was a freshman at Michigan State. We had just won the National Championship. I had no idea at the time how hard that was to do — or how rarely it happens.</p><p>Last night, I watched this year's team trail UConn by 19 in the Sweet 16. Fight all the way back. Take the lead. Lose 67-63. And I couldn't have been more proud to be a Spartan.</p><p>Because the wins and losses fade. They always do. What stays with you are the lessons about effort, about resilience, about what it means to show up for your teammates.</p><p>Which is why this quote from Izzo this morning hit me so hard: "Tomorrow I'm going to the portal, the only difference is the portal at Michigan State is different than the portal at most places. I'm going right to my frickin' locker room and I'm going to talk to each and every player right there."</p><p>In a world where everyone is out for themselves, he's still walking down the hall. Twenty-five years later and Izzo is still the standard.</p>`
       },
       {
         id: '7440333677412360192',
         category: 'ai',
-        meta: '19 Mar 2026 · Clinical AI · 2 min',
+        meta: 'Mar 19, 2026 · Clinical AI · 2 min',
         title: 'Why ChatGPT Health missed medical emergencies: the structural flaw of black-box models',
         excerpt: 'A Ferrari and a bicycle can both get you to the same destination. But if you don’t understand the route, more power just takes you off course faster.',
         image: 'https://media.licdn.com/dms/image/sync/v2/D4E27AQFO7pCUTHeL-w/articleshare-shrink_1280_800/B4EZyaQ8hYJ0AQ-/0/1772114659742?e=1794106800&v=beta&t=Pf9XaHAxrnnmEsled8aXmKVLZakL3A3Bv-1-KfSgRnQ',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_unbelievably-dangerous-experts-sound-alarm-activity-7440333677412360192-DqUN',
-        body: '<p>OpenAI, here’s your fundamental problem. You’re applying the wrong model. A Ferrari and a bicycle can both get you to the same destination. But if you don’t understand the route, more power just takes you off course faster.</p><p>ChatGPT Health missed medical emergencies—sometimes advising patients to stay home. That’s not just a miss. It’s a consequence of deploying a system where you can’t see how or why a decision was made. The next phase of AI won’t be about more power; it will be about understanding the reasoning and the temporal chain behind the output.</p>'
+        body: `<p>OpenAI, here’s your fundamental problem. You’re applying the wrong model.</p><p>A Ferrari and a bicycle can both get you to the same destination. But if you don’t understand the route, more power just takes you off course faster.</p><p>Under the current OpenAI model, we can’t pull back the curtain and see why each decision was made. And in environments where the reasoning matters more than the answer, that’s a structural constraint.</p><p>ChatGPT Health missed medical emergencies—sometimes advising patients to stay home. That’s not just a miss. It’s a consequence of deploying a system where you can’t see how or why a decision was made.</p><p>The next phase of AI won’t be about more power. It will be about understanding the reasoning, the temporal chain behind the output, and being able to guide it.</p>`
+      },
+      {
+        id: '7436150534379642880',
+        category: 'leadership',
+        meta: 'Mar 7, 2026 · Scale & Governance · 3 min',
+        title: 'NIL, NCAA v. Alston, and the question college sports refuses to ask',
+        excerpt: 'Everyone keeps asking whether NIL is good or bad for college sports. That’s the wrong question. The real question is whether the old system was fundamentally fair and just.',
+        image: '',
+        linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_collegesports-nil-leadership-activity-7436150534379642880-GaBo',
+        body: `<p>I’ve sat on my hands on the NIL issue since 2021. With reports of a potential executive order on NIL, it’s time for my voice to be heard. Candidly, there may not be many people in the country who have seen more sides of this issue than me: former Division I basketball player, NBA prospect whose career ended by injury, leader of one of the first and largest NIL deals, and 18+ years practicing employment law.</p><p>Everyone keeps asking whether NIL is good or bad for college sports. That’s the wrong question. The real question is whether the old system was fundamentally fair and just.</p><p>I’ve sat in locker rooms with teammates who couldn’t afford to buy lunch while thousands of jerseys with their number were being sold in the campus bookstore. Everyone in the ecosystem was making money—universities, conferences, coaches, television networks, apparel companies. Everyone except the athletes. I even received my check from the O’Bannon settlement—a whopping $250.</p><p>For the record, I don’t love what NIL has become. In many ways it’s chaotic and unhealthy for college sports. But if the NCAA had addressed this issue fairly and responsibly years ago, we wouldn’t be in this mess today.</p><p>If the Big Ten and SEC now drive the economics, the media deals, and the future direction of major college sports… what role does the NCAA actually play?</p>`
       },
       {
         id: '7427695419318554626',
         category: 'ai',
-        meta: '12 Feb 2026 · Clinical AI · 2 min',
+        meta: 'Feb 12, 2026 · Clinical AI · 2 min',
         title: 'From $200,000 enterprise software to four minutes with Anthropic',
-        excerpt: 'Three weeks ago an AI vendor pitched us a $200,000 legal redaction tool. Two weeks later, a specialist on my team built what we needed in four minutes.',
-        image: 'UWM2.webp',
+        excerpt: 'Three weeks ago an AI vendor pitched us a $200,000 legal redaction tool. Two weeks later, a specialist on my team built what we needed in four minutes. Lawyers are no longer just users of software.',
+        image: '',
         linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_controversial-post-warning-these-are-my-activity-7427695419318554626-Hfis',
-        body: '<p>Three weeks ago I sat in a meeting where an AI company showed us a redaction and document search tool built for a legal team. The price was $200,000 a year.</p><p>Two weeks later, a talented business specialist on my team sat down with Anthropic’s legal tools and built what we needed in four minutes. Lawyers are no longer just users of software—they can build solutions themselves.</p>'
+        body: `<p>Three weeks ago I sat in a meeting where a nameless AI company showed us a redaction and document search tool built for a legal team. It was impressive. Powerful. The price was $200,000 a year.</p><p>That’s the former state. If you wanted capability, you bought expensive software. If you wanted something custom, you waited months and relied on IT.</p><p>Two weeks later, frustrated by the cost, we pushed our team to think outside the box. A talented business specialist on my team sat down with Anthropic’s legal tools and built what we needed in four minutes.</p><p>FOUR MINUTES. That’s current state. Lawyers are no longer just users of software. They can build solutions themselves. The lawyers who learn to build will thrive; the ones who don’t will be dinosaurs.</p>`
+      },
+      {
+        id: '7406174573475299328',
+        category: 'leadership',
+        meta: 'Dec 15, 2025 · Scale & Governance · 2 min',
+        title: 'Graduating from Northwestern Kellogg: behind every leader is a greater partner',
+        excerpt: 'The morning after Marissa finished the Chicago Marathon, I found myself standing in front of Northwestern’s Kellogg School of Management. When I told her what I was thinking, her response was immediate: “Of course you should do it.”',
+        image: 'https://media.licdn.com/dms/image/v2/D5622AQE68k7bp3-tOQ/feedshare-shrink_1280/B56ZsgD66RIcAs-/0/1765769458321?e=1795046400&v=beta&t=1sF9mi5m4YaqiX-acRmQcjo8d1FWFyBQoJAHhP4PaV4',
+        linkedinUrl: 'https://www.linkedin.com/posts/wolfevision_kelloggleader-kelloggmba-northwestern-activity-7406174573475299328-zlR2',
+        body: `<p>Behind every great leader is an even greater partner.</p><p>October 2023. The Chicago Marathon. My wife, Marissa, crossed the finish line of her first marathon achieving a lifelong goal. The next morning, I went for a walk. Without planning it, I found myself standing in front of Northwestern’s Kellogg School of Management.</p><p>The excuses came quickly: You already went to law school. You’re already an executive. You have three kids. But when I shared the idea with my wife, her response was immediate and unwavering: Of course you should do it.</p><p>Today, as I graduate from Kellogg, I’m reminded that this journey was never just mine. The best decision I ever made was marrying my wife. The second best was saying yes to this challenge, with her belief behind me every step of the way.</p>`
       }
     ];
 
@@ -949,7 +1014,7 @@
         leadership: essays.filter(e => e.category === 'leadership').length
       };
       ['all', 'ai', 'chroneme', 'leadership'].forEach(key => {
-        const el = document.getElementById('count-' + key);
+        const el = document.getElementById(`count-${key}`);
         if (el) el.textContent = counts[key];
       });
 
@@ -959,32 +1024,30 @@
 
       const visible = showAllPosts ? filtered : filtered.slice(0, INITIAL_VISIBLE_POSTS);
 
-      container.innerHTML = visible.map(item => {
-        const clickAttrs = item.externalUrl
-          ? `href="${item.externalUrl}" target="_blank" rel="noopener"`
-          : `href="#writing" onclick="openEssayModal(${item.originalIndex}); return false;"`;
-
-        return `
-          <li data-category="${item.category}" class="py-5 essay-row">
-            <a ${clickAttrs} class="flex items-start gap-4 sm:gap-6 group">
-              ${item.image ? `
-                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden flex-shrink-0 border editorial-border bg-stone-200 dark:bg-[#161615]">
-                  <img src="${item.image}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.parentElement.style.display='none'" />
-                </div>
-              ` : ''}
-              <div class="flex-1 min-w-0">
-                <div class="text-xs text-stone-500 dark:text-[#8E8D87] mb-1">${item.meta}</div>
-                <h3 class="essay-title font-serif text-lg sm:text-xl text-stone-900 dark:text-[#F5F4F0] font-normal">
-                  ${item.title}
-                </h3>
-                <p class="text-sm text-stone-600 dark:text-[#A8A7A1] mt-1.5 leading-relaxed line-clamp-2">
-                  ${item.excerpt}
-                </p>
-              </div>
-            </a>
-          </li>
-        `;
-      }).join('');
+      container.innerHTML = visible.map(item => `
+        <article data-category="${item.category}" class="py-5 essay-row">
+          <a href="#writing" onclick="openEssayModal(${item.originalIndex}); return false;" class="flex items-start gap-4 sm:gap-5 group">
+            ${item.image ? `
+              <img 
+                src="${item.image}" 
+                alt="" 
+                loading="lazy"
+                onerror="this.style.display='none'"
+                class="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover flex-shrink-0 border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-900 mt-0.5"
+              />
+            ` : ''}
+            <div class="flex-1 min-w-0">
+              <div class="text-xs text-stone-500 dark:text-stone-400 mb-1">${item.meta}</div>
+              <h3 class="essay-title font-serif text-lg sm:text-xl text-stone-900 dark:text-stone-100 font-normal leading-snug">
+                ${item.title}
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mt-1.5 leading-relaxed line-clamp-2">
+                ${item.excerpt}
+              </p>
+            </div>
+          </a>
+        </article>
+      `).join('');
 
       const moreWrapper = document.getElementById('posts-more-wrapper');
       const moreBtn = document.getElementById('posts-more-btn');
@@ -1005,25 +1068,20 @@
       renderPosts();
     }
 
-    function toggleHeroAudio() {
-      const wide = document.getElementById('hero-video-wide');
-      const tall = document.getElementById('hero-video-tall');
-      const label = document.getElementById('hero-mute-label');
-      const dot = document.getElementById('hero-mute-dot');
-      const isDesktop = window.matchMedia('(min-width: 640px)').matches;
-      const activeVideo = isDesktop ? wide : tall;
-      const inactiveVideo = isDesktop ? tall : wide;
-
-      if (!activeVideo) return;
-      if (inactiveVideo) inactiveVideo.muted = true;
-      activeVideo.muted = !activeVideo.muted;
-
-      if (label) label.textContent = activeVideo.muted ? 'Unmute audio' : 'Mute audio';
-      if (dot) {
-        dot.className = activeVideo.muted
-          ? 'w-1.5 h-1.5 rounded-full bg-stone-400'
-          : 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
-      }
+    async function loadExternalPostsJson() {
+      try {
+        const res = await fetch('posts.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const externalPosts = await res.json();
+        if (Array.isArray(externalPosts) && externalPosts.length > 0) {
+          const existingIds = new Set(essays.map(e => e.id));
+          const newItems = externalPosts.filter(p => p && p.id && !existingIds.has(p.id));
+          if (newItems.length > 0) {
+            essays = [...newItems, ...essays];
+            renderPosts();
+          }
+        }
+      } catch (_) {}
     }
 
     function toggleVideoMute(videoId, labelId) {
@@ -1050,6 +1108,7 @@
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
       syncThemeButtons();
+      updateVaultSequence();
     }
 
     function filterPosts(category) {
@@ -1059,63 +1118,22 @@
       
       buttons.forEach(btn => {
         if (btn.dataset.filter === category) {
-          btn.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#0B0B0A] font-medium transition';
+          btn.className = 'filter-btn px-3 py-1 rounded-full bg-stone-900 text-stone-100 dark:bg-stone-100 dark:text-stone-900 transition';
         } else {
-          btn.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-stone-200/70 dark:bg-[#181816] text-stone-700 dark:text-[#A8A7A1] hover:text-stone-950 dark:hover:text-white transition';
+          btn.className = 'filter-btn px-3 py-1 rounded-full bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-300/70 transition';
         }
       });
 
       renderPosts();
     }
 
-    // Story-driven Gallery Lightbox
-    let galleryItems = [];
-    let currentGalleryIndex = 0;
-
-    function buildGallery() {
-      const imgs = document.querySelectorAll('img[data-gallery="true"]');
-      galleryItems = Array.from(imgs).map(img => ({
-        src: img.getAttribute('src'),
-        alt: img.getAttribute('alt') || '',
-        caption: img.getAttribute('data-caption') || img.getAttribute('alt') || '',
-        location: img.getAttribute('data-location') || ''
-      }));
-    }
-
-    function renderLightbox() {
-      if (!galleryItems.length) buildGallery();
-      const item = galleryItems[currentGalleryIndex];
-      if (!item) return;
-      document.getElementById('lightbox-img').src = item.src;
-      document.getElementById('lightbox-img').alt = item.alt;
-      document.getElementById('lightbox-caption').textContent = item.caption;
-      document.getElementById('lightbox-location').textContent = item.location;
-      document.getElementById('lightbox-counter').textContent = (currentGalleryIndex + 1) + ' / ' + galleryItems.length;
-    }
-
-    function openLightboxByIndex(index) {
-      buildGallery();
-      currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
-      renderLightbox();
+    function openLightbox(src, alt) {
       const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      img.alt = alt || '';
       lb.classList.remove('hidden');
       lb.classList.add('flex');
-    }
-
-    function openLightboxBySrc(src) {
-      buildGallery();
-      const idx = galleryItems.findIndex(item => item.src === src || src.endsWith(item.src));
-      currentGalleryIndex = idx >= 0 ? idx : 0;
-      renderLightbox();
-      const lb = document.getElementById('lightbox');
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
-
-    function stepLightbox(delta) {
-      if (!galleryItems.length) buildGallery();
-      currentGalleryIndex = (currentGalleryIndex + delta + galleryItems.length) % galleryItems.length;
-      renderLightbox();
     }
 
     function closeLightbox() {
@@ -1165,15 +1183,12 @@
       if (e.key === 'Escape') {
         closeLightbox();
         closeEssayModal();
-      } else if (e.key === 'ArrowRight' && !document.getElementById('lightbox').classList.contains('hidden')) {
-        stepLightbox(1);
-      } else if (e.key === 'ArrowLeft' && !document.getElementById('lightbox').classList.contains('hidden')) {
-        stepLightbox(-1);
       }
     });
 
     syncThemeButtons();
     renderPosts();
+    loadExternalPostsJson();
   </script>
 </body>
 </html>
