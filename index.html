@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://adamwolfe.com/chroneme.JPG" />
 
   <!-- Minimal Monogram Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0E17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F4F0' font-family='Georgia, serif' font-size='26' font-weight='500'%3EAW%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050811'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F4F0' font-family='Georgia, serif' font-size='26' font-weight='500'%3EAW%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -33,10 +33,10 @@
           },
           colors: {
             obsidian: {
-              DEFAULT: '#07090E',
-              surface: '#101420',
-              border: '#22283A',
-              muted: '#8E95A8'
+              DEFAULT: '#04060C',
+              surface: '#0C111D',
+              border: '#1E273B',
+              muted: '#8E97AC'
             },
             alabaster: {
               DEFAULT: '#F5F4F0',
@@ -62,25 +62,25 @@
   <style>
     :root {
       --bg-primary: #F5F4F0;
-      --bg-panel: rgba(255, 255, 255, 0.74);
+      --bg-panel: rgba(255, 255, 255, 0.76);
       --text-primary: #141413;
       --text-secondary: #52514D;
       --text-muted: #7E7D78;
       --border-subtle: rgba(20, 20, 19, 0.12);
-      --specular-edge: rgba(255, 255, 255, 0.8);
+      --specular-edge: rgba(255, 255, 255, 0.85);
       --accent-highlight: rgba(20, 20, 19, 0.06);
       --panel-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(20, 20, 19, 0.06);
     }
     html.dark {
-      --bg-primary: #06080D;
-      --bg-panel: rgba(14, 18, 28, 0.68);
+      --bg-primary: #03050A;
+      --bg-panel: rgba(10, 14, 24, 0.62);
       --text-primary: #F5F4F0;
-      --text-secondary: #B4BAC8;
-      --text-muted: #767E92;
-      --border-subtle: rgba(210, 225, 255, 0.14);
+      --text-secondary: #B8C0D0;
+      --text-muted: #788298;
+      --border-subtle: rgba(185, 210, 255, 0.14);
       --specular-edge: rgba(190, 218, 255, 0.28);
-      --accent-highlight: rgba(210, 225, 255, 0.08);
-      --panel-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+      --accent-highlight: rgba(185, 210, 255, 0.08);
+      --panel-shadow: 0 30px 75px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
     }
     body {
       background-color: var(--bg-primary);
@@ -90,12 +90,12 @@
     }
 
     /* =========================================================
-       1. INTRO IGLOO-STYLE CRYSTALLINE VAULT & SERENE STARFIELD
+       1. INTRO PHOTOREALISTIC VAULT.JPEG -> DEEP SPACE -> TALKING1.MP4
     ========================================================= */
     #webgl-vault-track {
       position: relative;
       height: 460vh;
-      background-color: #050811;
+      background-color: #03050A;
       z-index: 30;
     }
     #webgl-vault-sticky {
@@ -104,7 +104,7 @@
       height: 100vh;
       width: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 48%, #0E172A 0%, #050811 100%);
+      background: radial-gradient(circle at 50% 48%, #0B1222 0%, #03050A 100%);
     }
     #webgl-canvas {
       position: absolute;
@@ -115,7 +115,7 @@
       pointer-events: none;
     }
 
-    /* Destination Hero Stage inside the Starfield */
+    /* Destination Hero Stage inside Deep Space */
     #hero-portal-stage {
       position: relative;
       z-index: 10;
@@ -129,19 +129,18 @@
     }
 
     /* =========================================================
-       2. CONTINUOUS 3D AMBIENT ARCHITECTURAL WORLD FOR MAIN SITE
+       2. CONTINUOUS DEEP-SPACE STARFIELD BACKDROP FOR MAIN WEBSITE
     ========================================================= */
-    #ambient-world-canvas {
+    #ambient-space-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.92;
     }
 
-    /* 3D Spatial Panels & Interactive Tilt Cards */
+    /* 3D Spatial Panels Floating in Space */
     .perspective-stage {
       perspective: 1600px;
       transform-style: preserve-3d;
@@ -180,10 +179,10 @@
       transform: translateZ(18px);
     }
 
-    /* 3D Scroll-Reveal Animation for Sections */
+    /* 3D Scroll-Reveal Animation for Sections Floating Out of Space */
     .reveal-3d {
       opacity: 0;
-      transform: perspective(1400px) translateY(44px) translateZ(-60px) rotateX(5deg);
+      transform: perspective(1400px) translateY(48px) translateZ(-75px) rotateX(5deg);
       transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
@@ -238,23 +237,23 @@
     @media (prefers-reduced-motion: reduce) {
       #webgl-vault-track { height: auto !important; background: transparent !important; }
       #webgl-vault-sticky { position: relative !important; height: auto !important; background: transparent !important; }
-      #webgl-canvas, #ambient-world-canvas { display: none !important; }
+      #webgl-canvas, #ambient-space-canvas { display: none !important; }
       #hero-portal-stage, .reveal-3d, .spatial-panel { transform: none !important; opacity: 1 !important; }
     }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-stone-300 dark:selection:bg-slate-800">
 
-  <!-- Continuous 3D WebGL Architectural & Starlight Backdrop Behind the Main Site -->
-  <canvas id="ambient-world-canvas" aria-hidden="true"></canvas>
+  <!-- Continuous Deep-Space Starfield & Cosmic Nebula Behind the Entire Main Website -->
+  <canvas id="ambient-space-canvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================
-       INTRO: IGLOO-STYLE CRYSTALLINE VAULT ("ADAM WOLFE" ONLY) -> STARFIELD -> TALKING1.MP4
+       INTRO: PHOTOREALISTIC VAULT.JPEG ("ADAM WOLFE" ONLY) -> SPACE -> TALKING1.MP4
   ========================================================= -->
   <div id="webgl-vault-track">
     <div id="webgl-vault-sticky">
 
-      <!-- High-Precision WebGL 3D Stage -->
+      <!-- 3D WebGL Vault.jpeg Door + Deep-Space Starfield Stage -->
       <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
       <!-- Destination Stage: Top Nav + Identity + talking1.mp4 -->
@@ -295,7 +294,7 @@
                 Light mode
               </button>
 
-              <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#07090E] font-medium hover:opacity-90 transition">
+              <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#04060C] font-medium hover:opacity-90 transition">
                 Contact
               </a>
             </div>
@@ -317,7 +316,7 @@
             ></video>
 
             <!-- Subtle bottom gradient for editorial legibility -->
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06080D]/95 via-[#06080D]/25 to-transparent"></div>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04060C]/95 via-[#04060C]/25 to-transparent"></div>
 
             <!-- Overlaid 3D-Lifted Identity & Tagline -->
             <div class="depth-layer-1 absolute bottom-0 left-0 right-0 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -353,14 +352,14 @@
   </div>
 
   <!-- =========================================================
-       3D SPATIAL MAIN WEBSITE
+       3D SPATIAL MAIN WEBSITE FLOATING IN DEEP SPACE
   ========================================================= -->
   <main id="main" class="relative z-10 max-w-5xl mx-auto px-6 pb-28 space-y-16 perspective-stage">
 
-    <!-- About (3D Spatial Monolith Panels + Interactive Tilt Photo Grids) -->
+    <!-- About -->
     <section id="about" class="reveal-3d spatial-panel rounded-3xl p-6 sm:p-12">
       <div class="flex items-center justify-between mb-6">
-        <h2 class="text-xs uppercase tracking-[0.25em] text-stone-400 dark:text-[#8E95A8]">About</h2>
+        <h2 class="text-xs uppercase tracking-[0.25em] text-stone-400 dark:text-[#8E97AC]">About</h2>
         <span class="text-[11px] uppercase tracking-widest text-stone-400/70 dark:text-[#E2C892]/70">01 / Architecture &amp; Scale</span>
       </div>
 
@@ -382,7 +381,7 @@
         </div>
 
         <figure id="photo-chroneme" class="lg:col-span-6 perspective-stage">
-          <div data-tilt="true" class="spatial-panel overflow-hidden rounded-2xl p-2 bg-stone-100/60 dark:bg-[#101420]/80">
+          <div data-tilt="true" class="spatial-panel overflow-hidden rounded-2xl p-2 bg-stone-100/60 dark:bg-[#0C111D]/80">
             <img 
               src="chroneme.JPG" 
               alt="Adam Wolfe and Zohaib Akhtar at Chroneme" 
@@ -394,7 +393,7 @@
               onerror="document.getElementById('photo-chroneme').style.display='none'"
             />
           </div>
-          <figcaption class="text-xs text-stone-500 dark:text-[#8E95A8] mt-3 flex items-center justify-between px-1">
+          <figcaption class="text-xs text-stone-500 dark:text-[#8E97AC] mt-3 flex items-center justify-between px-1">
             <span class="font-medium text-stone-700 dark:text-[#C8CEDA]">Chroneme</span>
             <span>With Zohaib Akhtar, my co-founder</span>
           </figcaption>
@@ -413,7 +412,7 @@
         </div>
 
         <figure id="photo-family" class="lg:col-span-6 perspective-stage">
-          <div data-tilt="true" class="spatial-panel overflow-hidden rounded-2xl p-2 bg-stone-100/60 dark:bg-[#101420]/80">
+          <div data-tilt="true" class="spatial-panel overflow-hidden rounded-2xl p-2 bg-stone-100/60 dark:bg-[#0C111D]/80">
             <img 
               src="family.jpeg" 
               alt="Adam Wolfe with his wife Marissa" 
@@ -426,7 +425,7 @@
               onerror="document.getElementById('photo-family').style.display='none'"
             />
           </div>
-          <figcaption class="text-xs text-stone-500 dark:text-[#8E95A8] mt-3 flex items-center justify-between px-1">
+          <figcaption class="text-xs text-stone-500 dark:text-[#8E97AC] mt-3 flex items-center justify-between px-1">
             <span class="font-medium text-stone-700 dark:text-[#C8CEDA]">Michigan</span>
             <span>With my wife, Marissa</span>
           </figcaption>
@@ -500,7 +499,7 @@
             </div>
           </div>
 
-          <figcaption class="text-xs text-stone-500 dark:text-[#8E95A8] mt-3 flex items-center justify-between px-1">
+          <figcaption class="text-xs text-stone-500 dark:text-[#8E97AC] mt-3 flex items-center justify-between px-1">
             <span class="font-medium text-stone-700 dark:text-[#C8CEDA]">United Wholesale Mortgage</span>
             <span>With 2000 MSU teammates Mat Ishbia, Mateen Cleaves, and Charlie Bell</span>
           </figcaption>
@@ -587,7 +586,7 @@
             </div>
           </div>
 
-          <figcaption class="text-xs text-stone-500 dark:text-[#8E95A8] mt-3 flex items-center justify-between px-1">
+          <figcaption class="text-xs text-stone-500 dark:text-[#8E97AC] mt-3 flex items-center justify-between px-1">
             <span class="font-medium text-stone-700 dark:text-[#C8CEDA]">Michigan State University</span>
             <span>2000 NCAA National Champions under Coach Tom Izzo</span>
           </figcaption>
@@ -595,10 +594,10 @@
       </div>
     </section>
 
-    <!-- Writing (3D Spatial Panel with All 21 LinkedIn & Site Essays) -->
+    <!-- Writing -->
     <section id="writing" class="reveal-3d spatial-panel rounded-3xl p-6 sm:p-12">
       <div class="flex items-baseline justify-between mb-6">
-        <h2 class="text-xs uppercase tracking-[0.25em] text-stone-400 dark:text-[#8E95A8]">Writing &amp; Notes</h2>
+        <h2 class="text-xs uppercase tracking-[0.25em] text-stone-400 dark:text-[#8E97AC]">Writing &amp; Notes</h2>
         <a href="https://www.linkedin.com/in/wolfevision" target="_blank" rel="noopener" class="text-xs text-stone-500 dark:text-[#E2C892] hover:opacity-80 transition">
           Follow on LinkedIn &nearr;
         </a>
@@ -606,7 +605,7 @@
 
       <!-- Topic Pills -->
       <div class="flex flex-wrap gap-2 mb-8 text-xs">
-        <button onclick="filterPosts('all')" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#07090E] font-medium transition">
+        <button onclick="filterPosts('all')" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#04060C] font-medium transition">
           Everything <span id="count-all" class="opacity-60 ml-1">21</span>
         </button>
         <button onclick="filterPosts('ai')" data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-full bg-stone-200/70 dark:bg-white/5 text-stone-700 dark:text-[#A8B0C2] hover:text-stone-950 dark:hover:text-white transition">
@@ -636,30 +635,30 @@
 
       <!-- From Chroneme Sub-list -->
       <div class="mt-10 pt-8 border-t editorial-border">
-        <h3 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#767E92] mb-4">From Chroneme</h3>
+        <h3 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#788298] mb-4">From Chroneme</h3>
         <div class="space-y-3 text-sm max-w-xl">
           <a href="https://chroneme.com/platform" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
             <span class="text-stone-800 dark:text-[#E6E5E0] group-hover:underline underline-offset-4">Why Medicine Needs Neuro-symbolic AI &nearr;</span>
-            <span class="text-xs text-stone-400 dark:text-[#767E92]">Oct 2026</span>
+            <span class="text-xs text-stone-400 dark:text-[#788298]">Oct 2026</span>
           </a>
           <a href="https://chroneme.com/evidence" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
             <span class="text-stone-800 dark:text-[#E6E5E0] group-hover:underline underline-offset-4">The Evidence: Validated Against the Hardest Data in Medicine &nearr;</span>
-            <span class="text-xs text-stone-400 dark:text-[#767E92]">Apr 2026</span>
+            <span class="text-xs text-stone-400 dark:text-[#788298]">Apr 2026</span>
           </a>
           <a href="https://www.zohaibakhtar.com/post/adam-wolfe-chroneme" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
             <span class="text-stone-800 dark:text-[#E6E5E0] group-hover:underline underline-offset-4">Adam Wolfe @ Chroneme &nearr;</span>
-            <span class="text-xs text-stone-400 dark:text-[#767E92]">Aug 2026</span>
+            <span class="text-xs text-stone-400 dark:text-[#788298]">Aug 2026</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Photographs Section (3D Tilt Cards) -->
+    <!-- Photographs -->
     <section id="photographs" class="reveal-3d spatial-panel rounded-3xl p-6 sm:p-12">
       <div class="flex items-center justify-between mb-6">
         <div>
-          <h2 class="text-xs uppercase tracking-[0.25em] text-stone-400 dark:text-[#8E95A8]">Photographs</h2>
-          <p class="text-sm text-stone-500 dark:text-[#8E95A8] mt-1">Moments from Chroneme, United Wholesale Mortgage, Michigan State, and home. Click any photograph for the story.</p>
+          <h2 class="text-xs uppercase tracking-[0.25em] text-stone-400 dark:text-[#8E97AC]">Photographs</h2>
+          <p class="text-sm text-stone-500 dark:text-[#8E97AC] mt-1">Moments from Chroneme, United Wholesale Mortgage, Michigan State, and home. Click any photograph for the story.</p>
         </div>
         <button onclick="openLightboxByIndex(0)" class="text-xs px-3.5 py-1.5 rounded-full border editorial-border text-stone-600 dark:text-[#A8B0C2] hover:text-stone-950 dark:hover:text-white transition hidden sm:inline-block">
           Open gallery &rarr;
@@ -671,7 +670,7 @@
           <img src="chroneme.JPG" alt="With Zohaib Akhtar at Chroneme" loading="lazy" class="w-full h-44 object-cover rounded-xl group-hover:scale-105 transition duration-300" />
           <div class="p-2.5">
             <p class="text-xs font-medium text-stone-900 dark:text-[#F5F4F0] truncate">Building Chroneme</p>
-            <p class="text-[11px] text-stone-500 dark:text-[#8E95A8] truncate mt-0.5">With Zohaib Akhtar</p>
+            <p class="text-[11px] text-stone-500 dark:text-[#8E97AC] truncate mt-0.5">With Zohaib Akhtar</p>
           </div>
         </button>
 
@@ -679,7 +678,7 @@
           <img src="family.jpeg" alt="With my wife Marissa" loading="lazy" class="w-full h-44 object-cover rounded-xl group-hover:scale-105 transition duration-300" />
           <div class="p-2.5">
             <p class="text-xs font-medium text-stone-900 dark:text-[#F5F4F0] truncate">With Marissa</p>
-            <p class="text-[11px] text-stone-500 dark:text-[#8E95A8] truncate mt-0.5">Birmingham, Michigan</p>
+            <p class="text-[11px] text-stone-500 dark:text-[#8E97AC] truncate mt-0.5">Birmingham, Michigan</p>
           </div>
         </button>
 
@@ -687,7 +686,7 @@
           <img src="UWM1.webp" alt="Spartans at UWM" loading="lazy" class="w-full h-44 object-cover rounded-xl group-hover:scale-105 transition duration-300" />
           <div class="p-2.5">
             <p class="text-xs font-medium text-stone-900 dark:text-[#F5F4F0] truncate">Spartans at UWM</p>
-            <p class="text-[11px] text-stone-500 dark:text-[#8E95A8] truncate mt-0.5">Ishbia, Cleaves &amp; Bell</p>
+            <p class="text-[11px] text-stone-500 dark:text-[#8E97AC] truncate mt-0.5">Ishbia, Cleaves &amp; Bell</p>
           </div>
         </button>
 
@@ -695,16 +694,16 @@
           <img src="Champs5.JPG" alt="2000 NCAA National Champions" loading="lazy" class="w-full h-44 object-cover object-top rounded-xl group-hover:scale-105 transition duration-300" />
           <div class="p-2.5">
             <p class="text-xs font-medium text-stone-900 dark:text-[#F5F4F0] truncate">2000 National Title</p>
-            <p class="text-[11px] text-stone-500 dark:text-[#8E95A8] truncate mt-0.5">Coach Tom Izzo &amp; MSU</p>
+            <p class="text-[11px] text-stone-500 dark:text-[#8E97AC] truncate mt-0.5">Coach Tom Izzo &amp; MSU</p>
           </div>
         </button>
       </div>
     </section>
 
-    <!-- Work · 01 of 04 + 3D Vertical Feature Video (talking2.mp4) -->
+    <!-- Work · 01 of 04 + Vertical Feature Video (talking2.mp4) -->
     <section id="work" class="reveal-3d spatial-panel rounded-3xl p-6 sm:p-12">
       <div class="flex items-center justify-between mb-8">
-        <h2 class="text-xs uppercase tracking-[0.25em] text-stone-400 dark:text-[#8E95A8]">Work</h2>
+        <h2 class="text-xs uppercase tracking-[0.25em] text-stone-400 dark:text-[#8E97AC]">Work</h2>
         <span class="text-[11px] uppercase tracking-widest text-stone-400/70 dark:text-[#E2C892]/70">04 / Track Record</span>
       </div>
 
@@ -751,7 +750,7 @@
           </div>
         </div>
 
-        <!-- Secondary Vertical Video: talking2.mp4 (3D Tilt Monolith) -->
+        <!-- Secondary Vertical Video: talking2.mp4 -->
         <figure id="video-work" class="md:col-span-5 perspective-stage">
           <div data-tilt="true" class="spatial-panel relative overflow-hidden rounded-2xl p-1.5 bg-[#0B0F1A] max-w-xs mx-auto md:max-w-none shadow-2xl">
             <video 
@@ -773,7 +772,7 @@
               <span id="work-mute-label">Unmute</span>
             </button>
           </div>
-          <figcaption class="text-xs text-stone-500 dark:text-[#8E95A8] mt-3 flex items-center justify-between max-w-xs mx-auto md:max-w-none px-1">
+          <figcaption class="text-xs text-stone-500 dark:text-[#8E97AC] mt-3 flex items-center justify-between max-w-xs mx-auto md:max-w-none px-1">
             <span class="font-medium text-stone-700 dark:text-[#C8CEDA]">In the Classroom</span>
             <span>On leadership &amp; execution</span>
           </figcaption>
@@ -781,20 +780,20 @@
       </div>
     </section>
 
-    <!-- Contact & Footer (3D Spatial Panel + Media Kit Trigger) -->
+    <!-- Contact & Footer -->
     <footer id="contact" class="reveal-3d spatial-panel rounded-3xl p-6 sm:p-12 text-sm text-stone-600 dark:text-[#A8B0C2]">
       <div class="grid sm:grid-cols-3 gap-8 pb-10 border-b editorial-border">
         <div>
-          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#767E92] mb-3">Contact &amp; Press</p>
+          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#788298] mb-3">Contact &amp; Press</p>
           <a href="mailto:adam@chroneme.com" class="text-stone-900 dark:text-[#F5F4F0] font-medium hover:underline underline-offset-4 block mb-1.5">Get in touch &rarr;</a>
           <button type="button" onclick="openMediaDrawer()" class="text-stone-700 dark:text-[#E2C892] hover:underline underline-offset-4 block mb-1.5 text-left">
             Speaking &amp; Media Kit &rarr;
           </button>
-          <p class="text-xs text-stone-500 dark:text-[#8E95A8]">Birmingham, Michigan</p>
+          <p class="text-xs text-stone-500 dark:text-[#8E97AC]">Birmingham, Michigan</p>
         </div>
 
         <div>
-          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#767E92] mb-3">This Site</p>
+          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#788298] mb-3">This Site</p>
           <ul class="space-y-1.5">
             <li><a href="#about" class="hover:text-stone-900 dark:hover:text-white">About</a></li>
             <li><a href="#writing" class="hover:text-stone-900 dark:hover:text-white">Writing</a></li>
@@ -804,7 +803,7 @@
         </div>
 
         <div>
-          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#767E92] mb-3">Follow &amp; Links</p>
+          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#788298] mb-3">Follow &amp; Links</p>
           <ul class="space-y-1.5">
             <li><a href="https://chroneme.com" target="_blank" rel="noopener" class="hover:text-stone-900 dark:hover:text-white">Chroneme</a></li>
             <li><a href="https://www.zohaibakhtar.com" target="_blank" rel="noopener" class="hover:text-stone-900 dark:hover:text-white">Zohaib Akhtar</a></li>
@@ -813,7 +812,7 @@
         </div>
       </div>
 
-      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400 dark:text-[#767E92]">
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400 dark:text-[#788298]">
         <div class="flex items-center gap-4">
           <span>English</span>
           <button onclick="toggleTheme()" id="theme-toggle" class="hover:text-stone-800 dark:hover:text-stone-200 underline underline-offset-4">
@@ -832,12 +831,12 @@
        FOUNDER DOSSIER / SPEAKING & MEDIA KIT SLIDE-OVER DRAWER
   ========================================================= -->
   <div id="media-drawer" class="fixed inset-0 z-50 hidden">
-    <div id="media-drawer-backdrop" onclick="closeMediaDrawer()" class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm opacity-0"></div>
+    <div id="media-drawer-backdrop" onclick="closeMediaDrawer()" class="absolute inset-0 bg-[#03050A]/80 backdrop-blur-sm opacity-0"></div>
 
     <aside
       id="media-drawer-panel"
       aria-label="Founder Dossier and Media Kit"
-      class="absolute top-0 right-0 bottom-0 w-full max-w-xl bg-[#F5F4F0] dark:bg-[#0D121E] text-stone-800 dark:text-[#E6E5E0] border-l editorial-border shadow-2xl overflow-y-auto translate-x-full"
+      class="absolute top-0 right-0 bottom-0 w-full max-w-xl bg-[#F5F4F0] dark:bg-[#0B101B] text-stone-800 dark:text-[#E6E5E0] border-l editorial-border shadow-2xl overflow-y-auto translate-x-full"
     >
       <div class="p-6 sm:p-10 space-y-8">
         <div class="flex items-center justify-between pb-5 border-b editorial-border">
@@ -852,11 +851,11 @@
 
         <div class="spatial-panel rounded-2xl p-5">
           <div class="flex items-center justify-between mb-2.5">
-            <span class="text-xs font-medium uppercase tracking-wider text-stone-500 dark:text-[#8E95A8]">Keynote Intro Bio (Short)</span>
+            <span class="text-xs font-medium uppercase tracking-wider text-stone-500 dark:text-[#8E97AC]">Keynote Intro Bio (Short)</span>
             <button
               type="button"
               onclick="copyDossierBio('bio-short-text', this)"
-              class="px-3 py-1 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#07090E] text-[11px] font-medium hover:opacity-90 transition"
+              class="px-3 py-1 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#04060C] text-[11px] font-medium hover:opacity-90 transition"
             >
               Copy bio
             </button>
@@ -868,11 +867,11 @@
 
         <div class="spatial-panel rounded-2xl p-5">
           <div class="flex items-center justify-between mb-2.5">
-            <span class="text-xs font-medium uppercase tracking-wider text-stone-500 dark:text-[#8E95A8]">Executive Bio (Standard)</span>
+            <span class="text-xs font-medium uppercase tracking-wider text-stone-500 dark:text-[#8E97AC]">Executive Bio (Standard)</span>
             <button
               type="button"
               onclick="copyDossierBio('bio-long-text', this)"
-              class="px-3 py-1 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#07090E] text-[11px] font-medium hover:opacity-90 transition"
+              class="px-3 py-1 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#04060C] text-[11px] font-medium hover:opacity-90 transition"
             >
               Copy bio
             </button>
@@ -883,25 +882,25 @@
         </div>
 
         <div>
-          <h4 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#8E95A8] mb-3.5">Keynote &amp; Panel Topics</h4>
+          <h4 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#8E97AC] mb-3.5">Keynote &amp; Panel Topics</h4>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border editorial-border bg-white/40 dark:bg-white/[0.02]">
               <p class="font-serif text-base text-stone-900 dark:text-[#F5F4F0]">Sounding Right vs. Being Right: Neuro-Symbolic AI in Medicine</p>
-              <p class="text-xs text-stone-500 dark:text-[#8E95A8] mt-1">Why high-stakes clinical decisions require calibrated uncertainty, transparent reasoning chains, and physiological validation.</p>
+              <p class="text-xs text-stone-500 dark:text-[#8E97AC] mt-1">Why high-stakes clinical decisions require calibrated uncertainty, transparent reasoning chains, and physiological validation.</p>
             </div>
             <div class="p-4 rounded-xl border editorial-border bg-white/40 dark:bg-white/[0.02]">
               <p class="font-serif text-base text-stone-900 dark:text-[#F5F4F0]">Enterprise AI Governance &amp; Practical Guardrails</p>
-              <p class="text-xs text-stone-500 dark:text-[#8E95A8] mt-1">Lessons for boards, general counsels, and C-suites deploying autonomous systems in regulated industries.</p>
+              <p class="text-xs text-stone-500 dark:text-[#8E97AC] mt-1">Lessons for boards, general counsels, and C-suites deploying autonomous systems in regulated industries.</p>
             </div>
             <div class="p-4 rounded-xl border editorial-border bg-white/40 dark:bg-white/[0.02]">
               <p class="font-serif text-base text-stone-900 dark:text-[#F5F4F0]">Championship Habits at Public-Company Scale</p>
-              <p class="text-xs text-stone-500 dark:text-[#8E95A8] mt-1">Translating Tom Izzo’s locker-room standards into hyper-growth execution from private scale to NYSE listing.</p>
+              <p class="text-xs text-stone-500 dark:text-[#8E97AC] mt-1">Translating Tom Izzo’s locker-room standards into hyper-growth execution from private scale to NYSE listing.</p>
             </div>
           </div>
         </div>
 
         <div>
-          <h4 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#8E95A8] mb-3.5">Approved Press Photographs</h4>
+          <h4 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#8E97AC] mb-3.5">Approved Press Photographs</h4>
           <div class="grid grid-cols-3 gap-3">
             <a href="chroneme.JPG" download="Adam-Wolfe-Chroneme.jpg" class="group block rounded-xl overflow-hidden border editorial-border">
               <img src="chroneme.JPG" alt="Adam Wolfe Chroneme" class="w-full h-24 object-cover group-hover:scale-105 transition" />
@@ -919,12 +918,12 @@
         </div>
 
         <div class="pt-4 border-t editorial-border flex items-center justify-between gap-4">
-          <div class="text-xs text-stone-500 dark:text-[#8E95A8]">
+          <div class="text-xs text-stone-500 dark:text-[#8E97AC]">
             For keynote inquiries, podcasts, and press:
           </div>
           <a
             href="mailto:adam@chroneme.com?subject=Speaking%20%2F%20Media%20Inquiry%20for%20Adam%20Wolfe"
-            class="px-4 py-2 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#07090E] text-xs font-medium hover:opacity-90 transition"
+            class="px-4 py-2 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#04060C] text-xs font-medium hover:opacity-90 transition"
           >
             Inquire via Email &rarr;
           </a>
@@ -934,12 +933,12 @@
   </div>
 
   <!-- Story-Driven Gallery Lightbox Modal -->
-  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-[#050811]/95 p-4 sm:p-8 backdrop-blur-md">
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-[#03050A]/95 p-4 sm:p-8 backdrop-blur-md">
     <div class="max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
       <div class="w-full flex items-center justify-between text-xs text-[#A8B0C2] mb-3 px-1">
-        <span id="lightbox-location" class="uppercase tracking-widest text-[#8E95A8]"></span>
+        <span id="lightbox-location" class="uppercase tracking-widest text-[#8E97AC]"></span>
         <div class="flex items-center gap-4">
-          <span id="lightbox-counter" class="text-[#767E92]"></span>
+          <span id="lightbox-counter" class="text-[#788298]"></span>
           <button onclick="closeLightbox()" class="text-[#F5F4F0] hover:opacity-75 text-sm">Close &times;</button>
         </div>
       </div>
@@ -955,9 +954,9 @@
   </div>
 
   <!-- Minimalist Essay Reader Modal -->
-  <div id="essay-modal" onclick="closeEssayModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050811]/85 p-4 sm:p-6 backdrop-blur-md">
-    <div class="spatial-panel bg-[#F5F4F0] dark:bg-[#0D121E] text-stone-800 dark:text-[#E6E5E0] max-w-2xl w-full rounded-2xl p-6 sm:p-10 shadow-2xl max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between text-xs text-stone-400 dark:text-[#8E95A8] mb-4">
+  <div id="essay-modal" onclick="closeEssayModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#03050A]/85 p-4 sm:p-6 backdrop-blur-md">
+    <div class="spatial-panel bg-[#F5F4F0] dark:bg-[#0B101B] text-stone-800 dark:text-[#E6E5E0] max-w-2xl w-full rounded-2xl p-6 sm:p-10 shadow-2xl max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between text-xs text-stone-400 dark:text-[#8E97AC] mb-4">
         <span id="essay-modal-meta"></span>
         <button onclick="closeEssayModal()" class="text-stone-500 hover:text-stone-900 dark:hover:text-white">Close &times;</button>
       </div>
@@ -1068,10 +1067,10 @@
         const now = ctx.currentTime;
 
         if (progress > 0.01 && progress < 0.25) {
-          const step = Math.floor(progress * 48);
+          const step = Math.floor(progress * 44);
           if (step !== lastBoltStep) {
             lastBoltStep = step;
-            triggerTick(540 + step * 24, 0.04, 0.045);
+            triggerTick(520 + step * 26, 0.04, 0.045);
           }
         }
 
@@ -1170,9 +1169,12 @@
     };
 
     /* =========================================================================
-       PART 1: IGLOO-INSPIRED LUMINOUS CRYSTALLINE VAULT ("ADAM WOLFE" ONLY)
-               + SERENE, NON-STROBE 3D STARFIELD JOURNEY -> TALKING1.MP4
-    ========================================================================= */
+       PART 1: PHOTOREALISTIC VAULT.JPEG ("ADAM WOLFE" ONLY)
+               - Riveted steel vault wall surrounds a circular portal opening
+               - Circular turbine door from Vault.jpeg rotates to unlock, then
+                 swings physically open on its 3D hinges into deep space
+               - Flies smoothly through starfield onto talking1.mp4
+    ========================================================= */
     (function() {
       const track = document.getElementById('webgl-vault-track');
       const canvas = document.getElementById('webgl-canvas');
@@ -1180,12 +1182,11 @@
 
       if (!track || !canvas || !heroStage || typeof THREE === 'undefined') return;
 
-      // 1. Renderer, Deep Cosmic Sapphire Scene & Soft Atmospheric Fog
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x060913, 0.011);
+      scene.fog = new THREE.FogExp2(0x04070F, 0.009);
 
-      const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 260);
-      camera.position.set(0, 0, 12.2);
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 260);
+      camera.position.set(0, 0, 12.0);
 
       const renderer = new THREE.WebGLRenderer({
         canvas: canvas,
@@ -1196,200 +1197,62 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.42;
+      renderer.toneMappingExposure = 1.25;
 
-      // 2. Iridescent Arctic-Sapphire & Champagne Studio HDR Environment Map
-      function generateIglooStudioEnvMap() {
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        pmrem.compileEquirectangularShader();
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+      scene.add(ambientLight);
 
-        const envScene = new THREE.Scene();
-        envScene.background = new THREE.Color(0x091022);
+      const keyLight = new THREE.PointLight(0xFFF3DC, 1.8, 45);
+      keyLight.position.set(5, 6, 15);
+      scene.add(keyLight);
 
-        // Overhead luminous arctic-white light canopy
-        const topCanopy = new THREE.Mesh(
-          new THREE.PlaneGeometry(34, 18),
-          new THREE.MeshBasicMaterial({ color: 0xEEF5FF, side: THREE.DoubleSide })
-        );
-        topCanopy.position.set(0, 16, 5);
-        topCanopy.rotation.x = Math.PI / 2.2;
-        envScene.add(topCanopy);
+      const rimLight = new THREE.PointLight(0x88BCFF, 1.4, 45);
+      rimLight.position.set(-7, -4, 14);
+      scene.add(rimLight);
 
-        // Left glacial cyan-blue softbox
-        const leftGlacier = new THREE.Mesh(
-          new THREE.PlaneGeometry(12, 32),
-          new THREE.MeshBasicMaterial({ color: 0x7AB8FF, side: THREE.DoubleSide })
-        );
-        leftGlacier.position.set(-16, 2, 4);
-        leftGlacier.rotation.y = Math.PI / 2;
-        envScene.add(leftGlacier);
-
-        // Right warm rose-champagne softbox
-        const rightChampagne = new THREE.Mesh(
-          new THREE.PlaneGeometry(12, 32),
-          new THREE.MeshBasicMaterial({ color: 0xF5D293, side: THREE.DoubleSide })
-        );
-        rightChampagne.position.set(16, -2, 4);
-        rightChampagne.rotation.y = -Math.PI / 2;
-        envScene.add(rightChampagne);
-
-        // Lower sapphire bounce light
-        const bottomBounce = new THREE.Mesh(
-          new THREE.PlaneGeometry(30, 18),
-          new THREE.MeshBasicMaterial({ color: 0x264478, side: THREE.DoubleSide })
-        );
-        bottomBounce.position.set(0, -15, 2);
-        bottomBounce.rotation.x = -Math.PI / 2;
-        envScene.add(bottomBounce);
-
-        const envRT = pmrem.fromScene(envScene, 0.035);
-        pmrem.dispose();
-        return envRT.texture;
-      }
-
-      scene.environment = generateIglooStudioEnvMap();
-
-      // 3. Intricate Architectural & Crystalline Surface Textures
-      function createCrystallineFacetTexture() {
+      // Nameplate Texture ("ADAM WOLFE" ONLY — centered over the turbine hub)
+      function createAdamWolfeBadgeTexture() {
         const c = document.createElement('canvas');
         c.width = 1024;
-        c.height = 1024;
+        c.height = 256;
         const g = c.getContext('2d');
 
-        // Rich slate-sapphire metallic base
-        const grad = g.createLinearGradient(0, 0, 1024, 1024);
-        grad.addColorStop(0, '#6B7A99');
-        grad.addColorStop(0.5, '#8E9BB5');
-        grad.addColorStop(1, '#5D6C8A');
-        g.fillStyle = grad;
-        g.fillRect(0, 0, 1024, 1024);
+        // Dark brushed-steel escutcheon pill
+        const r = 36;
+        g.fillStyle = 'rgba(11, 16, 26, 0.92)';
+        g.beginPath();
+        g.moveTo(r, 12);
+        g.lineTo(1024 - r, 12);
+        g.quadraticCurveTo(1012, 12, 1012, 12 + r);
+        g.lineTo(1012, 244 - r);
+        g.quadraticCurveTo(1012, 244, 1024 - r, 244);
+        g.lineTo(r, 244);
+        g.quadraticCurveTo(12, 244, 12, 244 - r);
+        g.lineTo(12, 12 + r);
+        g.quadraticCurveTo(12, 12, r, 12);
+        g.closePath();
+        g.fill();
 
-        // Fine precision brushed grain
-        for (let y = 0; y < 1024; y += 2) {
-          const alpha = 0.04 + Math.random() * 0.06;
-          g.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-          g.fillRect(0, y, 1024, 1);
-        }
-
-        // Intricate geometric triangulation & circuit/astrolabe lines (Igloo detail)
-        g.strokeStyle = 'rgba(235, 245, 255, 0.16)';
-        g.lineWidth = 1.5;
-        for (let i = 0; i < 1024; i += 64) {
-          g.beginPath();
-          g.moveTo(i, 0);
-          g.lineTo(1024 - i, 1024);
-          g.stroke();
-
-          g.beginPath();
-          g.moveTo(0, i);
-          g.lineTo(1024, 1024 - i);
-          g.stroke();
-        }
-
-        // Precision micro-grid nodes
-        g.fillStyle = 'rgba(255, 244, 214, 0.25)';
-        for (let x = 64; x < 1024; x += 128) {
-          for (let y = 64; y < 1024; y += 128) {
-            g.beginPath();
-            g.arc(x, y, 2.5, 0, Math.PI * 2);
-            g.fill();
-          }
-        }
-
-        const tex = new THREE.CanvasTexture(c);
-        tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(2, 2);
-        return tex;
-      }
-
-      // 4. Ultra-Detailed Horology & Astrolabe Faceplate ("ADAM WOLFE" ONLY)
-      function createNameplateTexture() {
-        const c = document.createElement('canvas');
-        c.width = 1024;
-        c.height = 1024;
-        const g = c.getContext('2d');
-
-        // Deep Midnight-Sapphire to Iridescent Slate radial gradient
-        const rad = g.createRadialGradient(390, 340, 20, 512, 512, 512);
-        rad.addColorStop(0, '#1D2B4A');
-        rad.addColorStop(0.48, '#0F172A');
-        rad.addColorStop(0.85, '#090E1A');
-        rad.addColorStop(1, '#050811');
-        g.fillStyle = rad;
-        g.fillRect(0, 0, 1024, 1024);
-
-        // Intricate Guilloche & Celestial Astrolabe Rings (Visual detail without any extra words)
-        for (let r = 120; r <= 490; r += 10) {
-          g.strokeStyle = r % 30 === 0
-            ? 'rgba(165, 205, 255, 0.14)'
-            : 'rgba(255, 255, 255, 0.045)';
-          g.lineWidth = r % 30 === 0 ? 1.6 : 0.9;
-          g.beginPath();
-          g.arc(512, 512, r, 0, Math.PI * 2);
-          g.stroke();
-        }
-
-        // Radial degree & compass hash marks around the inner dial
-        for (let d = 0; d < 120; d++) {
-          const theta = (d / 120) * Math.PI * 2;
-          const isMajor = d % 10 === 0;
-          const r1 = isMajor ? 415 : 432;
-          const r2 = 452;
-          g.strokeStyle = isMajor
-            ? 'rgba(232, 204, 148, 0.65)'
-            : 'rgba(175, 208, 255, 0.25)';
-          g.lineWidth = isMajor ? 2.2 : 1.0;
-          g.beginPath();
-          g.moveTo(512 + Math.cos(theta) * r1, 512 + Math.sin(theta) * r1);
-          g.lineTo(512 + Math.cos(theta) * r2, 512 + Math.sin(theta) * r2);
-          g.stroke();
-        }
-
-        // Subtle geometric sacred-geometry / diamond inlays framing the center
-        g.strokeStyle = 'rgba(226, 200, 146, 0.22)';
-        g.lineWidth = 1.4;
-        for (let k = 0; k < 3; k++) {
-          g.save();
-          g.translate(512, 512);
-          g.rotate((k * Math.PI) / 6);
-          g.strokeRect(-255, -255, 510, 510);
-          g.restore();
-        }
-
-        // Outer Champagne-Gold & Arctic-Silver Double Bezel
-        g.strokeStyle = 'rgba(232, 204, 148, 0.72)';
+        // Champagne-gold & steel hairline border
+        g.strokeStyle = 'rgba(228, 204, 154, 0.82)';
         g.lineWidth = 4;
-        g.beginPath();
-        g.arc(512, 512, 466, 0, Math.PI * 2);
         g.stroke();
 
-        g.strokeStyle = 'rgba(175, 212, 255, 0.45)';
-        g.lineWidth = 2;
-        g.beginPath();
-        g.arc(512, 512, 476, 0, Math.PI * 2);
-        g.stroke();
-
-        // ONLY "ADAM WOLFE" engraved in luminous platinum-gold serif typography
+        // ONLY "ADAM WOLFE"
         g.save();
         g.textAlign = 'center';
         g.textBaseline = 'middle';
+        g.fillStyle = 'rgba(0, 0, 0, 0.85)';
+        g.font = '500 88px Georgia, "Times New Roman", serif';
+        g.fillText('ADAM WOLFE', 512, 132);
 
-        // Soft glowing aura behind text
-        g.shadowColor = 'rgba(165, 208, 255, 0.45)';
-        g.shadowBlur = 18;
-
-        g.fillStyle = 'rgba(4, 7, 15, 0.9)';
-        g.font = '500 92px Georgia, "Times New Roman", serif';
-        g.fillText('ADAM WOLFE', 512, 516);
-
-        const textGrad = g.createLinearGradient(190, 460, 834, 560);
+        const textGrad = g.createLinearGradient(140, 60, 884, 196);
         textGrad.addColorStop(0, '#E8EEF8');
         textGrad.addColorStop(0.5, '#FFFFFF');
-        textGrad.addColorStop(1, '#EAD09C');
+        textGrad.addColorStop(1, '#E6CA94');
         g.fillStyle = textGrad;
-        g.font = '500 92px Georgia, "Times New Roman", serif';
-        g.fillText('ADAM WOLFE', 512, 512);
+        g.font = '500 88px Georgia, "Times New Roman", serif';
+        g.fillText('ADAM WOLFE', 512, 128);
         g.restore();
 
         const tex = new THREE.CanvasTexture(c);
@@ -1397,250 +1260,144 @@
         return tex;
       }
 
-      const facetTex = createCrystallineFacetTexture();
-      const nameplateTex = createNameplateTexture();
+      const badgeTex = createAdamWolfeBadgeTexture();
 
-      // 5. Rich Iridescent, Crystalline & Precious-Metal PBR Materials
-      const sapphireMonolithMat = new THREE.MeshPhysicalMaterial({
-        color: 0x131D33,
-        metalness: 0.78,
-        roughness: 0.22,
-        roughnessMap: facetTex,
-        bumpMap: facetTex,
-        bumpScale: 0.028,
-        clearcoat: 0.85,
-        clearcoatRoughness: 0.14,
-        reflectivity: 0.95
-      });
+      // Vault Assembly Group
+      const vaultAssembly = new THREE.Group();
+      vaultAssembly.position.set(0, 0, 2.2);
+      scene.add(vaultAssembly);
 
-      const glacierCrystalMat = new THREE.MeshPhysicalMaterial({
-        color: 0xB8D8FF,
-        metalness: 0.15,
-        roughness: 0.08,
-        transparent: true,
-        opacity: 0.52,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.05,
-        reflectivity: 1.0
-      });
+      // Dimensions matching the 16:9 aspect ratio of Vault.jpeg
+      const wallW = 19.2;
+      const wallH = 10.8;
+      // Circular vault door radius calibrated to the turbine ring in Vault.jpeg
+      const doorRadius = 4.32;
 
-      const platinumMat = new THREE.MeshStandardMaterial({
-        color: 0xE2E8F4,
-        metalness: 0.94,
-        roughness: 0.16,
-        roughnessMap: facetTex,
-        bumpMap: facetTex,
-        bumpScale: 0.015
-      });
+      // Create the Surrounding Steel Vault Wall with a Circular Hole Cut Out in the Center
+      // so when the circular door swings open, you see deep space directly through the vault!
+      const wallShape = new THREE.Shape();
+      wallShape.moveTo(-wallW / 2, -wallH / 2);
+      wallShape.lineTo(wallW / 2, -wallH / 2);
+      wallShape.lineTo(wallW / 2, wallH / 2);
+      wallShape.lineTo(-wallW / 2, wallH / 2);
+      wallShape.closePath();
 
-      const champagneGoldMat = new THREE.MeshStandardMaterial({
-        color: 0xE8CA8E,
-        metalness: 0.96,
-        roughness: 0.14
-      });
+      const holePath = new THREE.Path();
+      holePath.absarc(0, 0, doorRadius, 0, Math.PI * 2, true);
+      wallShape.holes.push(holePath);
 
-      const deepCobaltMat = new THREE.MeshStandardMaterial({
-        color: 0x1C2B4B,
+      const wallGeo = new THREE.ShapeGeometry(wallShape, 96);
+      // Map UVs cleanly from [-wallW/2..wallW/2, -wallH/2..wallH/2] -> [0..1, 0..1]
+      const wallPosAttr = wallGeo.attributes.position;
+      const wallUvAttr = wallGeo.attributes.uv;
+      for (let i = 0; i < wallPosAttr.count; i++) {
+        const vx = wallPosAttr.getX(i);
+        const vy = wallPosAttr.getY(i);
+        wallUvAttr.setXY(i, (vx + wallW / 2) / wallW, (vy + wallH / 2) / wallH);
+      }
+
+      // Create the Circular Vault Door Disc with Exact Matching UVs from Vault.jpeg
+      const doorFrontGeo = new THREE.CircleGeometry(doorRadius, 96);
+      const doorPosAttr = doorFrontGeo.attributes.position;
+      const doorUvAttr = doorFrontGeo.attributes.uv;
+      for (let i = 0; i < doorPosAttr.count; i++) {
+        const vx = doorPosAttr.getX(i);
+        const vy = doorPosAttr.getY(i);
+        doorUvAttr.setXY(i, (vx + wallW / 2) / wallW, (vy + wallH / 2) / wallH);
+      }
+
+      // Materials (Populated immediately when Vault.jpeg loads)
+      const steelSideMat = new THREE.MeshStandardMaterial({
+        color: 0x1E2633,
         metalness: 0.88,
-        roughness: 0.24
+        roughness: 0.28
       });
 
-      const nameplateMat = new THREE.MeshStandardMaterial({
-        map: nameplateTex,
+      const wallMat = new THREE.MeshStandardMaterial({
+        color: 0x26303E,
+        metalness: 0.55,
+        roughness: 0.35
+      });
+
+      const doorFaceMat = new THREE.MeshStandardMaterial({
+        color: 0x2E3848,
         metalness: 0.62,
-        roughness: 0.20
+        roughness: 0.30
       });
 
-      // 6. Multi-Color Studio & Celestial Lighting Rig (Rich color & depth, zero harsh strobing)
-      const ambientLight = new THREE.AmbientLight(0x88A8D8, 0.55);
-      scene.add(ambientLight);
+      // Load user's Vault.jpeg texture
+      const texLoader = new THREE.TextureLoader();
+      texLoader.load('Vault.jpeg', (vaultTex) => {
+        vaultTex.anisotropy = 8;
+        wallMat.map = vaultTex;
+        wallMat.color.setHex(0xffffff);
+        wallMat.needsUpdate = true;
 
-      const warmKeyLight = new THREE.PointLight(0xFFE8BE, 3.8, 42);
-      warmKeyLight.position.set(7, 7, 14);
-      scene.add(warmKeyLight);
+        doorFaceMat.map = vaultTex;
+        doorFaceMat.color.setHex(0xffffff);
+        doorFaceMat.needsUpdate = true;
+      });
 
-      const arcticRimLight = new THREE.PointLight(0x78B8FF, 3.4, 42);
-      arcticRimLight.position.set(-9, -6, 13);
-      scene.add(arcticRimLight);
+      // Add Riveted Steel Wall Mesh
+      const vaultWallMesh = new THREE.Mesh(wallGeo, wallMat);
+      vaultAssembly.add(vaultWallMesh);
 
-      const topCrownLight = new THREE.PointLight(0xD8E8FF, 2.6, 36);
-      topCrownLight.position.set(0, 10, 11);
-      scene.add(topCrownLight);
-
-      // 7. Full-Viewport Igloo-Style 12-Petal Sculptural Crystalline Vault
-      const vaultGroup = new THREE.Group();
-      scene.add(vaultGroup);
-
-      const NUM_PETALS = 12;
-      const vaultPetals = [];
-
-      for (let w = 0; w < NUM_PETALS; w++) {
-        const angle = (w / NUM_PETALS) * Math.PI * 2;
-        const petalPivot = new THREE.Group();
-        petalPivot.position.set(Math.cos(angle) * 12.2, Math.sin(angle) * 12.2, 2.0);
-        petalPivot.rotation.z = angle;
-        vaultGroup.add(petalPivot);
-
-        // Primary sculpted midnight-sapphire architectural slab
-        const mainSlab = new THREE.Mesh(
-          new THREE.BoxGeometry(12.6, 6.8, 1.5),
-          sapphireMonolithMat
-        );
-        mainSlab.position.set(-6.2, 0, 0);
-        petalPivot.add(mainSlab);
-
-        // Overlaid translucent Igloo crystal prism facet on each petal
-        const crystalOverlay = new THREE.Mesh(
-          new THREE.BoxGeometry(9.4, 3.4, 0.45),
-          glacierCrystalMat
-        );
-        crystalOverlay.position.set(-5.4, 0, 0.92);
-        petalPivot.add(crystalOverlay);
-
-        // Precision champagne-gold & platinum inlay ribs along every seam
-        const seamBar = new THREE.Mesh(
-          new THREE.BoxGeometry(11.2, 0.11, 1.75),
-          w % 2 === 0 ? champagneGoldMat : platinumMat
-        );
-        seamBar.position.set(-5.8, 3.35, 0.05);
-        petalPivot.add(seamBar);
-
-        // Raised architectural chevron fin near the outer perimeter
-        const finMesh = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.95, 0),
-          w % 3 === 0 ? champagneGoldMat : glacierCrystalMat
-        );
-        finMesh.scale.set(2.4, 0.55, 0.75);
-        finMesh.position.set(-7.6, 0, 1.15);
-        petalPivot.add(finMesh);
-
-        vaultPetals.push({ pivot: petalPivot, angle });
-      }
-
-      // 8. Intricate Multi-Layer Horology Lock Assembly ("ADAM WOLFE" ONLY)
-      const lockAssembly = new THREE.Group();
-      lockAssembly.position.set(0, 0, 3.35);
-      vaultGroup.add(lockAssembly);
-
-      // Outer Deep-Cobalt Sculpted Housing Ring
-      const outerHousing = new THREE.Mesh(
-        new THREE.TorusGeometry(5.15, 0.42, 32, 120),
-        deepCobaltMat
-      );
-      lockAssembly.add(outerHousing);
-
-      // Translucent Crystal Halo Ring around the Lock
-      const crystalHaloRing = new THREE.Mesh(
-        new THREE.TorusGeometry(5.55, 0.16, 24, 120),
-        glacierCrystalMat
-      );
-      crystalHaloRing.position.z = 0.12;
-      lockAssembly.add(crystalHaloRing);
-
-      // Dual Champagne-Gold & Platinum Concentric Bezels
-      const outerGoldBezel = new THREE.Mesh(
-        new THREE.TorusGeometry(4.72, 0.085, 24, 120),
-        champagneGoldMat
-      );
-      outerGoldBezel.position.z = 0.28;
-      lockAssembly.add(outerGoldBezel);
-
-      // 144-Tooth High-Precision Platinum & Gold Gear Ring
-      const outerGearGroup = new THREE.Group();
-      outerGearGroup.position.z = 0.22;
-      lockAssembly.add(outerGearGroup);
-
-      const gearRingBody = new THREE.Mesh(
-        new THREE.TorusGeometry(4.36, 0.21, 24, 120),
-        platinumMat
-      );
-      outerGearGroup.add(gearRingBody);
-
-      const toothGeo = new THREE.BoxGeometry(0.075, 0.28, 0.30);
-      for (let i = 0; i < 144; i++) {
-        const angle = (i / 144) * Math.PI * 2;
-        const tooth = new THREE.Mesh(toothGeo, i % 12 === 0 ? champagneGoldMat : platinumMat);
-        tooth.position.set(Math.cos(angle) * 4.54, Math.sin(angle) * 4.54, 0);
-        tooth.rotation.z = angle + Math.PI / 2;
-        outerGearGroup.add(tooth);
-      }
-
-      // Counter-Rotating Planetary Escapement & 16-Spoke Tourbillon Bridge
-      const innerGearGroup = new THREE.Group();
-      innerGearGroup.position.z = 0.32;
-      lockAssembly.add(innerGearGroup);
-
+      // Inner Dark Steel Tunnel Collar inside the Vault Opening (gives thick bank-vault depth)
       const innerCollar = new THREE.Mesh(
-        new THREE.TorusGeometry(3.68, 0.14, 20, 100),
-        champagneGoldMat
+        new THREE.CylinderGeometry(doorRadius, doorRadius, 1.8, 96, 1, true),
+        new THREE.MeshStandardMaterial({
+          color: 0x121722,
+          metalness: 0.9,
+          roughness: 0.3,
+          side: THREE.BackSide
+        })
       );
-      innerGearGroup.add(innerCollar);
+      innerCollar.rotation.x = Math.PI / 2;
+      innerCollar.position.z = -0.9;
+      vaultAssembly.add(innerCollar);
 
-      const spokeGeo = new THREE.BoxGeometry(0.12, 1.55, 0.18);
-      for (let s = 0; s < 16; s++) {
-        const angle = (s / 16) * Math.PI * 2;
-        const spoke = new THREE.Mesh(spokeGeo, s % 2 === 0 ? platinumMat : champagneGoldMat);
-        spoke.position.set(Math.cos(angle) * 3.68, Math.sin(angle) * 3.68, -0.04);
-        spoke.rotation.z = angle + Math.PI / 2;
-        innerGearGroup.add(spoke);
-      }
+      // Hinged Circular Vault Door Pivot (Hinged on the Right Edge of the Turbine)
+      const doorHingePivot = new THREE.Group();
+      doorHingePivot.position.set(doorRadius, 0, 0.12);
+      vaultAssembly.add(doorHingePivot);
 
-      // 24 Heavy Radial Titanium & Gold Locking Bolts
-      const bolts = [];
-      const boltGeo = new THREE.CylinderGeometry(0.16, 0.16, 1.65, 24);
-      for (let b = 0; b < 24; b++) {
-        const angle = (b / 24) * Math.PI * 2;
-        const boltPivot = new THREE.Group();
-        boltPivot.rotation.z = angle;
-        boltPivot.position.z = -0.14;
+      // Door Sub-Group offset so its center sits at (-doorRadius, 0, 0) relative to the right hinge
+      const doorBodyGroup = new THREE.Group();
+      doorBodyGroup.position.set(-doorRadius, 0, 0);
+      doorHingePivot.add(doorBodyGroup);
 
-        const boltMesh = new THREE.Mesh(boltGeo, platinumMat);
-        boltMesh.position.set(0, 4.98, 0);
-        boltPivot.add(boltMesh);
-
-        const boltRing = new THREE.Mesh(
-          new THREE.TorusGeometry(0.185, 0.03, 12, 24),
-          champagneGoldMat
-        );
-        boltRing.rotation.x = Math.PI / 2;
-        boltRing.position.set(0, 4.52, 0);
-        boltPivot.add(boltRing);
-
-        lockAssembly.add(boltPivot);
-        bolts.push(boltMesh);
-      }
-
-      // Center Medallion ("ADAM WOLFE" ONLY)
-      const medallionGroup = new THREE.Group();
-      medallionGroup.position.z = 0.42;
-      lockAssembly.add(medallionGroup);
-
-      const medallionCyl = new THREE.Mesh(
-        new THREE.CylinderGeometry(3.06, 3.18, 0.36, 96),
-        deepCobaltMat
+      // Thick 3D Steel Vault Door Cylinder
+      const doorThickness = 0.65;
+      const doorCylinder = new THREE.Mesh(
+        new THREE.CylinderGeometry(doorRadius - 0.02, doorRadius - 0.02, doorThickness, 96),
+        steelSideMat
       );
-      medallionCyl.rotation.x = Math.PI / 2;
-      medallionGroup.add(medallionCyl);
+      doorCylinder.rotation.x = Math.PI / 2;
+      doorCylinder.position.z = -doorThickness / 2;
+      doorBodyGroup.add(doorCylinder);
 
-      const medallionFace = new THREE.Mesh(
-        new THREE.CircleGeometry(3.03, 96),
-        nameplateMat
+      // Rotating Circular Turbine Front Face (Rotates when unlocking!)
+      const turbineDisc = new THREE.Mesh(doorFrontGeo, doorFaceMat);
+      turbineDisc.position.z = 0.02;
+      doorBodyGroup.add(turbineDisc);
+
+      // Engraved "ADAM WOLFE" Only Nameplate Mounted Across the Center Hub
+      const nameplateMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.4, 0.85),
+        new THREE.MeshBasicMaterial({
+          map: badgeTex,
+          transparent: true
+        })
       );
-      medallionFace.position.z = 0.19;
-      medallionGroup.add(medallionFace);
+      nameplateMesh.position.set(0, 0, 0.08);
+      doorBodyGroup.add(nameplateMesh);
 
-      const medallionRim = new THREE.Mesh(
-        new THREE.TorusGeometry(3.05, 0.072, 20, 96),
-        champagneGoldMat
-      );
-      medallionRim.position.z = 0.19;
-      medallionGroup.add(medallionRim);
-
-      // 9. SERENE, NON-STROBE 3D DEEP-SPACE STARFIELD (Replaces the Tunnel)
+      // -----------------------------------------------------------------
+      // SERENE DEEP-SPACE STARFIELD (Visible Through Open Vault & Space Flight)
+      // -----------------------------------------------------------------
       const starfieldGroup = new THREE.Group();
       scene.add(starfieldGroup);
 
-      // Create soft circular star sprite texture so stars look like real luminous points of light
       function createStarSpriteTexture() {
         const c = document.createElement('canvas');
         c.width = 64;
@@ -1658,37 +1415,23 @@
 
       const starSprite = createStarSpriteTexture();
 
-      // Layer A: 2,400 Crisp Deep-Space Stars drifting smoothly toward the viewer
-      const STAR_COUNT = 2400;
+      const STAR_COUNT = 2600;
       const starGeo = new THREE.BufferGeometry();
       const starPositions = new Float32Array(STAR_COUNT * 3);
       const starColors = new Float32Array(STAR_COUNT * 3);
 
       for (let i = 0; i < STAR_COUNT; i++) {
-        // Keep a clean central viewing corridor so stars frame the center gracefully
-        const angle = Math.random() * Math.PI * 2;
-        const radius = 1.6 + Math.pow(Math.random(), 0.75) * 28.0;
-        starPositions[i * 3] = Math.cos(angle) * radius;
-        starPositions[i * 3 + 1] = Math.sin(angle) * radius;
+        starPositions[i * 3] = (Math.random() - 0.5) * 68;
+        starPositions[i * 3 + 1] = (Math.random() - 0.5) * 52;
         starPositions[i * 3 + 2] = 6 - Math.random() * 145;
 
-        // Subtle realistic star temperatures: arctic blue-white, pure white, and warm champagne gold
         const temp = i % 7;
         if (temp === 0 || temp === 1) {
-          // Warm champagne star
-          starColors[i * 3] = 0.98;
-          starColors[i * 3 + 1] = 0.89;
-          starColors[i * 3 + 2] = 0.72;
+          starColors[i * 3] = 0.98; starColors[i * 3 + 1] = 0.89; starColors[i * 3 + 2] = 0.72;
         } else if (temp === 2 || temp === 3) {
-          // Arctic blue-white star
-          starColors[i * 3] = 0.78;
-          starColors[i * 3 + 1] = 0.89;
-          starColors[i * 3 + 2] = 1.00;
+          starColors[i * 3] = 0.78; starColors[i * 3 + 1] = 0.89; starColors[i * 3 + 2] = 1.00;
         } else {
-          // Pure luminous white
-          starColors[i * 3] = 0.96;
-          starColors[i * 3 + 1] = 0.97;
-          starColors[i * 3 + 2] = 1.00;
+          starColors[i * 3] = 0.96; starColors[i * 3 + 1] = 0.97; starColors[i * 3 + 2] = 1.00;
         }
       }
 
@@ -1696,7 +1439,7 @@
       starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
 
       const starMat = new THREE.PointsMaterial({
-        size: 0.28,
+        size: 0.26,
         map: starSprite,
         vertexColors: true,
         transparent: true,
@@ -1708,17 +1451,15 @@
       const starPoints = new THREE.Points(starGeo, starMat);
       starfieldGroup.add(starPoints);
 
-      // Layer B: 450 Larger Soft Bokeh Foreground Stars for 3D Depth Parallax
-      const BOKEH_COUNT = 450;
+      // Soft Bokeh Depth Stars
+      const BOKEH_COUNT = 480;
       const bokehGeo = new THREE.BufferGeometry();
       const bokehPositions = new Float32Array(BOKEH_COUNT * 3);
       const bokehColors = new Float32Array(BOKEH_COUNT * 3);
 
       for (let i = 0; i < BOKEH_COUNT; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const radius = 3.2 + Math.random() * 24.0;
-        bokehPositions[i * 3] = Math.cos(angle) * radius;
-        bokehPositions[i * 3 + 1] = Math.sin(angle) * radius;
+        bokehPositions[i * 3] = (Math.random() - 0.5) * 56;
+        bokehPositions[i * 3 + 1] = (Math.random() - 0.5) * 44;
         bokehPositions[i * 3 + 2] = 4 - Math.random() * 140;
 
         const isGold = i % 3 === 0;
@@ -1731,11 +1472,11 @@
       bokehGeo.setAttribute('color', new THREE.BufferAttribute(bokehColors, 3));
 
       const bokehMat = new THREE.PointsMaterial({
-        size: 0.68,
+        size: 0.64,
         map: starSprite,
         vertexColors: true,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.52,
         depthWrite: false,
         blending: THREE.AdditiveBlending
       });
@@ -1743,7 +1484,9 @@
       const bokehPoints = new THREE.Points(bokehGeo, bokehMat);
       starfieldGroup.add(bokehPoints);
 
-      // 10. Ultra-Smooth Damped Spring Animation Loop
+      // -----------------------------------------------------------------
+      // ANIMATION LOOP: ROTATE TURBINE -> SWING VAULT DOOR OPEN -> FLY THROUGH SPACE
+      // -----------------------------------------------------------------
       const clock = new THREE.Clock();
       let targetProgress = 0;
       let currentProgress = 0;
@@ -1772,6 +1515,20 @@
         targetProgress = clamp(window.scrollY / maxScroll, 0, 1);
       }
 
+      function fitVaultToViewport() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // Scale the vault wall slightly on ultra-wide or mobile screens so the circular door is always perfectly framed
+        const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * (12.0 - 2.2);
+        const visibleWidth = visibleHeight * camera.aspect;
+        const scaleX = visibleWidth / wallW;
+        const scaleY = visibleHeight / wallH;
+        const fitScale = Math.max(scaleX, scaleY, 0.72);
+        vaultAssembly.scale.set(fitScale, fitScale, 1);
+      }
+
       window.addEventListener('mousemove', (e) => {
         mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
         mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -1779,19 +1536,18 @@
 
       window.addEventListener('scroll', updateScrollTarget, { passive: true });
       window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        fitVaultToViewport();
         updateScrollTarget();
       });
+
+      fitVaultToViewport();
 
       function animate() {
         requestAnimationFrame(animate);
 
         const elapsed = clock.getElapsedTime();
 
-        // Extra-silky spring interpolation (no jerky jumps)
-        currentProgress += (targetProgress - currentProgress) * 0.055;
+        currentProgress += (targetProgress - currentProgress) * 0.058;
         if (Math.abs(targetProgress - currentProgress) < 0.00004) {
           currentProgress = targetProgress;
         }
@@ -1805,53 +1561,32 @@
 
         const p = currentProgress;
 
-        // Gentle orbiting studio lights shimmering across the crystalline vault
-        warmKeyLight.position.x = Math.cos(elapsed * 0.45) * 8.5;
-        warmKeyLight.position.y = Math.sin(elapsed * 0.35) * 6.5;
-        arcticRimLight.position.x = -Math.cos(elapsed * 0.38) * 9.0;
-        arcticRimLight.position.y = -Math.sin(elapsed * 0.42) * 6.5;
+        // Subtle studio light shimmer across the steel vault
+        keyLight.position.x = 4 + Math.cos(elapsed * 0.45) * 3.0;
+        keyLight.position.y = 5 + Math.sin(elapsed * 0.35) * 2.5;
 
-        // Phase 1 (0.00 -> 0.26): Precision Gears rotate & 24 bolts retract smoothly
-        const unlockP = easeInOutCubic(clamp(p / 0.26, 0, 1));
-        outerGearGroup.rotation.z = unlockP * Math.PI * 1.25 + elapsed * 0.05;
-        innerGearGroup.rotation.z = -unlockP * Math.PI * 1.75 - elapsed * 0.09;
-        crystalHaloRing.rotation.z = elapsed * 0.12;
+        // Phase 1 (0.00 -> 0.24): Circular Vault Turbine Disc Rotates to Unlock
+        const unlockP = easeInOutCubic(clamp(p / 0.24, 0, 1));
+        turbineDisc.rotation.z = unlockP * Math.PI * 0.75;
 
-        const boltY = 4.98 - unlockP * 1.38;
-        for (let i = 0; i < bolts.length; i++) {
-          bolts[i].position.y = boltY;
-        }
+        // Phase 2 (0.20 -> 0.52): Heavy Circular Vault Door Swings Open on its Right Hinge!
+        const swingP = easeInOutCubic(clamp((p - 0.20) / 0.32, 0, 1));
+        doorHingePivot.rotation.y = swingP * (Math.PI * 0.65);
 
-        // Lock medallion recedes gracefully as the 12 crystalline petals open
-        const lockExit = easeInOutCubic(clamp((p - 0.20) / 0.16, 0, 1));
-        lockAssembly.visible = lockExit < 0.995;
-        lockAssembly.position.z = 3.35 - lockExit * 2.5;
-        const lockScale = Math.max(0.001, 1 - lockExit * 0.88);
-        lockAssembly.scale.set(lockScale, lockScale, lockScale);
-
-        // Phase 2 (0.22 -> 0.48): Igloo-Style 12-Petal Crystalline Monolith Opening
-        const openP = easeInOutCubic(clamp((p - 0.22) / 0.26, 0, 1));
-        for (let w = 0; w < vaultPetals.length; w++) {
-          const petal = vaultPetals[w];
-          const radialExpand = 12.2 + openP * 7.8;
-          petal.pivot.position.x = Math.cos(petal.angle) * radialExpand;
-          petal.pivot.position.y = Math.sin(petal.angle) * radialExpand;
-          petal.pivot.rotation.y = openP * 0.78;
-          petal.pivot.rotation.x = Math.sin(petal.angle) * openP * 0.28;
-        }
-        vaultGroup.visible = openP < 0.995;
-
-        // Phase 3 (0.24 -> 0.96): Smooth, Serene Starfield Drift (No Strobe / No Tunnel Walls)
-        const driftP = easeInOutCubic(clamp((p - 0.24) / 0.72, 0, 1));
-        const camZ = 12.2 - driftP * 96.0;
+        // Phase 3 (0.34 -> 0.96): Camera glides straight through the circular vault opening into deep space
+        const flyP = easeInOutCubic(clamp((p - 0.34) / 0.62, 0, 1));
+        const camZ = 12.0 - flyP * 92.0;
         camera.position.z = camZ;
 
-        // Gentle interactive parallax look
-        camera.position.x = smoothMouseX * 0.65 * (1 - driftP * 0.5);
-        camera.position.y = -smoothMouseY * 0.45 * (1 - driftP * 0.5);
+        // Subtle mouse parallax
+        camera.position.x = smoothMouseX * 0.55 * (1 - flyP * 0.5);
+        camera.position.y = -smoothMouseY * 0.40 * (1 - flyP * 0.5);
         camera.lookAt(0, 0, camZ - 30);
 
-        // Continuous slow forward star drift so stars gently come at you even at rest
+        // Hide vault assembly once camera passes cleanly through the circular opening
+        vaultAssembly.visible = camZ > 0.2;
+
+        // Continuous serene forward star drift
         const posAttr = starGeo.attributes.position;
         for (let i = 0; i < STAR_COUNT; i++) {
           let z = posAttr.array[i * 3 + 2] + 0.045;
@@ -1872,7 +1607,7 @@
         }
         bokehAttr.needsUpdate = true;
 
-        // Phase 4 (0.78 -> 1.00): Seamless Reveal Directly Onto talking1.mp4
+        // Phase 4 (0.78 -> 1.00): Seamless Lock-On Directly Onto talking1.mp4
         const revealP = easeOutQuart(clamp((p - 0.78) / 0.22, 0, 1));
         const heroScale = 0.84 + revealP * 0.16;
         const heroOpacity = clamp((p - 0.62) / 0.30, 0, 1);
@@ -1893,15 +1628,15 @@
     })();
 
     /* =========================================================================
-       PART 2: CONTINUOUS 3D AMBIENT ARCHITECTURAL & STARLIGHT WORLD FOR MAIN SITE
+       PART 2: CONTINUOUS DEEP-SPACE STARFIELD & COSMIC NEBULA FOR MAIN WEBSITE
     ========================================================================= */
     (function() {
-      const canvas = document.getElementById('ambient-world-canvas');
+      const canvas = document.getElementById('ambient-space-canvas');
       if (!canvas || typeof THREE === 'undefined') return;
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 140);
-      camera.position.set(0, 0, 16);
+      const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 200);
+      camera.position.set(0, 0, 18);
 
       const renderer = new THREE.WebGLRenderer({
         canvas: canvas,
@@ -1912,76 +1647,90 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
 
-      const ringGroup = new THREE.Group();
-      scene.add(ringGroup);
-
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: 0xD8BE88,
-        transparent: true,
-        opacity: 0.12
-      });
-
-      const subRingMat = new THREE.MeshBasicMaterial({
-        color: 0x8EB8F0,
-        transparent: true,
-        opacity: 0.08
-      });
-
-      const ambientRings = [];
-      for (let i = 0; i < 14; i++) {
-        const ring = new THREE.Mesh(
-          new THREE.RingGeometry(7.6 + (i % 3) * 0.6, 7.64 + (i % 3) * 0.6, 12),
-          i % 2 === 0 ? ringMat : subRingMat
-        );
-        ring.position.z = 6 - i * 6.2;
-        ring.rotation.z = (i * Math.PI) / 12;
-        ringGroup.add(ring);
-        ambientRings.push(ring);
+      function createStarSprite() {
+        const c = document.createElement('canvas');
+        c.width = 64;
+        c.height = 64;
+        const g = c.getContext('2d');
+        const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+        grad.addColorStop(0.28, 'rgba(225, 238, 255, 0.85)');
+        grad.addColorStop(0.65, 'rgba(170, 205, 255, 0.22)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 64, 64);
+        return new THREE.CanvasTexture(c);
       }
 
-      const shardGeo = new THREE.OctahedronGeometry(0.85, 0);
-      const shardMat = new THREE.MeshBasicMaterial({
-        color: 0x9CC2F8,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.14
-      });
+      const sprite = createStarSprite();
 
-      const shards = [];
-      for (let s = 0; s < 22; s++) {
-        const shard = new THREE.Mesh(shardGeo, shardMat);
-        const side = s % 2 === 0 ? 1 : -1;
-        shard.position.set(
-          side * (7.2 + ((s * 37) % 100) / 100 * 5.5),
-          (((s * 53) % 100) / 100 - 0.5) * 14,
-          4 - s * 3.8
-        );
-        shard.scale.set(0.7, 2.2 + (s % 3) * 0.6, 0.7);
-        ringGroup.add(shard);
-        shards.push({
-          mesh: shard,
-          rotSpeed: (s % 2 === 0 ? 1 : -1) * (0.12 + (s % 5) * 0.03),
-          baseY: shard.position.y
-        });
+      const STAR_COUNT = 2200;
+      const starGeo = new THREE.BufferGeometry();
+      const starPos = new Float32Array(STAR_COUNT * 3);
+      const starCol = new Float32Array(STAR_COUNT * 3);
+
+      for (let i = 0; i < STAR_COUNT; i++) {
+        starPos[i * 3] = (Math.random() - 0.5) * 64;
+        starPos[i * 3 + 1] = (Math.random() - 0.5) * 48;
+        starPos[i * 3 + 2] = 16 - Math.random() * 140;
+
+        const temp = i % 7;
+        if (temp === 0 || temp === 1) {
+          starCol[i * 3] = 0.98; starCol[i * 3 + 1] = 0.89; starCol[i * 3 + 2] = 0.72;
+        } else if (temp === 2 || temp === 3) {
+          starCol[i * 3] = 0.78; starCol[i * 3 + 1] = 0.89; starCol[i * 3 + 2] = 1.00;
+        } else {
+          starCol[i * 3] = 0.96; starCol[i * 3 + 1] = 0.97; starCol[i * 3 + 2] = 1.00;
+        }
       }
 
-      const pCount = 320;
-      const pGeo = new THREE.BufferGeometry();
-      const pPos = new Float32Array(pCount * 3);
-      for (let i = 0; i < pCount; i++) {
-        pPos[i * 3] = (Math.random() - 0.5) * 28;
-        pPos[i * 3 + 1] = (Math.random() - 0.5) * 22;
-        pPos[i * 3 + 2] = 8 - Math.random() * 95;
-      }
-      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-      const pMat = new THREE.PointsMaterial({
-        color: 0xD8E6FF,
-        size: 0.09,
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+
+      const starMat = new THREE.PointsMaterial({
+        size: 0.24,
+        map: sprite,
+        vertexColors: true,
         transparent: true,
-        opacity: 0.45
+        opacity: 0.88,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
       });
-      const pPoints = new THREE.Points(pGeo, pMat);
-      scene.add(pPoints);
+
+      const stars = new THREE.Points(starGeo, starMat);
+      scene.add(stars);
+
+      const BOKEH_COUNT = 360;
+      const bokehGeo = new THREE.BufferGeometry();
+      const bokehPos = new Float32Array(BOKEH_COUNT * 3);
+      const bokehCol = new Float32Array(BOKEH_COUNT * 3);
+
+      for (let i = 0; i < BOKEH_COUNT; i++) {
+        bokehPos[i * 3] = (Math.random() - 0.5) * 52;
+        bokehPos[i * 3 + 1] = (Math.random() - 0.5) * 40;
+        bokehPos[i * 3 + 2] = 14 - Math.random() * 135;
+
+        const isGold = i % 3 === 0;
+        bokehCol[i * 3] = isGold ? 0.95 : 0.75;
+        bokehCol[i * 3 + 1] = isGold ? 0.84 : 0.88;
+        bokehCol[i * 3 + 2] = isGold ? 0.65 : 1.00;
+      }
+
+      bokehGeo.setAttribute('position', new THREE.BufferAttribute(bokehPos, 3));
+      bokehGeo.setAttribute('color', new THREE.BufferAttribute(bokehCol, 3));
+
+      const bokehMat = new THREE.PointsMaterial({
+        size: 0.58,
+        map: sprite,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.45,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+
+      const bokeh = new THREE.Points(bokehGeo, bokehMat);
+      scene.add(bokeh);
 
       let mouseX = 0;
       let mouseY = 0;
@@ -1999,47 +1748,46 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      const clock = new THREE.Clock();
+      function renderSpace() {
+        requestAnimationFrame(renderSpace);
 
-      function renderAmbientWorld() {
-        requestAnimationFrame(renderAmbientWorld);
-        const t = clock.getElapsedTime();
+        smoothX += (mouseX - smoothX) * 0.04;
+        smoothY += (mouseY - smoothY) * 0.04;
 
-        smoothX += (mouseX - smoothX) * 0.05;
-        smoothY += (mouseY - smoothY) * 0.05;
+        const isDark = document.documentElement.classList.contains('dark');
+        starMat.opacity = isDark ? 0.88 : 0.22;
+        bokehMat.opacity = isDark ? 0.45 : 0.14;
 
         const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const scrollRatio = Math.min(Math.max(window.scrollY / docMax, 0), 1);
 
-        const isDark = document.documentElement.classList.contains('dark');
-        ringMat.color.setHex(isDark ? 0xD8BE88 : 0x57534E);
-        ringMat.opacity = isDark ? 0.12 : 0.08;
-        subRingMat.color.setHex(isDark ? 0x8EB8F0 : 0x78716C);
-        subRingMat.opacity = isDark ? 0.08 : 0.05;
-        shardMat.color.setHex(isDark ? 0x9CC2F8 : 0x44403C);
-        shardMat.opacity = isDark ? 0.14 : 0.09;
-        pMat.color.setHex(isDark ? 0xD8E6FF : 0x57534E);
+        camera.position.z = 18 - scrollRatio * 42;
+        camera.position.x = smoothX * 1.1;
+        camera.position.y = -smoothY * 0.8;
+        camera.lookAt(0, 0, camera.position.z - 35);
 
-        camera.position.z = 16 - scrollRatio * 44;
-        camera.position.x = smoothX * 1.0;
-        camera.position.y = -smoothY * 0.7;
-        camera.lookAt(0, 0, camera.position.z - 25);
+        const camZ = camera.position.z;
 
-        for (let i = 0; i < ambientRings.length; i++) {
-          ambientRings[i].rotation.z = (i * Math.PI) / 12 + t * 0.025 * (i % 2 === 0 ? 1 : -1);
+        const sArr = starGeo.attributes.position.array;
+        for (let i = 0; i < STAR_COUNT; i++) {
+          let z = sArr[i * 3 + 2] + 0.032;
+          if (z > camZ + 5) z = camZ - 135;
+          sArr[i * 3 + 2] = z;
         }
+        starGeo.attributes.position.needsUpdate = true;
 
-        for (let s = 0; s < shards.length; s++) {
-          const item = shards[s];
-          item.mesh.rotation.y = t * item.rotSpeed;
-          item.mesh.rotation.x = Math.sin(t * 0.35 + s) * 0.12;
-          item.mesh.position.y = item.baseY + Math.sin(t * 0.5 + s) * 0.3;
+        const bArr = bokehGeo.attributes.position.array;
+        for (let i = 0; i < BOKEH_COUNT; i++) {
+          let z = bArr[i * 3 + 2] + 0.06;
+          if (z > camZ + 5) z = camZ - 135;
+          bArr[i * 3 + 2] = z;
         }
+        bokehGeo.attributes.position.needsUpdate = true;
 
         renderer.render(scene, camera);
       }
 
-      renderAmbientWorld();
+      renderSpace();
     })();
 
     /* =========================================================================
@@ -2328,12 +2076,12 @@
           <li data-category="${item.category}" class="py-5 essay-row">
             <a ${clickAttrs} class="flex items-start gap-4 sm:gap-6 group">
               ${item.image ? `
-                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden flex-shrink-0 border editorial-border bg-stone-200 dark:bg-[#101420] shadow-md">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden flex-shrink-0 border editorial-border bg-stone-200 dark:bg-[#0C111D] shadow-md">
                   <img src="${item.image}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.parentElement.style.display='none'" />
                 </div>
               ` : ''}
               <div class="flex-1 min-w-0">
-                <div class="text-xs text-stone-500 dark:text-[#8E95A8] mb-1">${item.meta}</div>
+                <div class="text-xs text-stone-500 dark:text-[#8E97AC] mb-1">${item.meta}</div>
                 <h3 class="essay-title font-serif text-lg sm:text-xl text-stone-900 dark:text-[#F5F4F0] font-normal">
                   ${item.title}
                 </h3>
@@ -2413,7 +2161,7 @@
       
       buttons.forEach(btn => {
         if (btn.dataset.filter === category) {
-          btn.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#07090E] font-medium transition';
+          btn.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#04060C] font-medium transition';
         } else {
           btn.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-stone-200/70 dark:bg-white/5 text-stone-700 dark:text-[#A8B0C2] hover:text-stone-950 dark:hover:text-white transition';
         }
