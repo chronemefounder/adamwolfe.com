@@ -33,8 +33,8 @@
           },
           colors: {
             obsidian: {
-              DEFAULT: '#04060C',
-              surface: '#0C111D',
+              DEFAULT: '#03050A',
+              surface: '#0A0F1C',
               border: '#1E273B',
               muted: '#8E97AC'
             },
@@ -62,7 +62,7 @@
   <style>
     :root {
       --bg-primary: #F5F4F0;
-      --bg-panel: rgba(255, 255, 255, 0.76);
+      --bg-panel: rgba(255, 255, 255, 0.78);
       --text-primary: #141413;
       --text-secondary: #52514D;
       --text-muted: #7E7D78;
@@ -73,30 +73,38 @@
     }
     html.dark {
       --bg-primary: #03050A;
-      --bg-panel: rgba(10, 14, 24, 0.62);
+      --bg-panel: rgba(8, 12, 22, 0.46);
       --text-primary: #F5F4F0;
-      --text-secondary: #B8C0D0;
-      --text-muted: #788298;
-      --border-subtle: rgba(185, 210, 255, 0.14);
-      --specular-edge: rgba(190, 218, 255, 0.28);
-      --accent-highlight: rgba(185, 210, 255, 0.08);
-      --panel-shadow: 0 30px 75px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+      --text-secondary: #BCC4D4;
+      --text-muted: #7D879E;
+      --border-subtle: rgba(185, 212, 255, 0.15);
+      --specular-edge: rgba(195, 222, 255, 0.30);
+      --accent-highlight: rgba(185, 212, 255, 0.09);
+      --panel-shadow: 0 32px 80px -15px rgba(0, 0, 0, 0.92), inset 0 1px 0 0 rgba(255, 255, 255, 0.11);
     }
     body {
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
     }
 
     /* =========================================================
-       1. INTRO PHOTOREALISTIC VAULT.JPEG -> DEEP SPACE -> TALKING1.MP4
+       1. SINGLE UNIFIED 3D SPACE & VAULT WORLD
     ========================================================= */
+    #unified-space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 15;
+      pointer-events: none;
+    }
+
     #webgl-vault-track {
       position: relative;
-      height: 460vh;
-      background-color: #03050A;
-      z-index: 30;
+      height: 440vh;
+      z-index: 20;
     }
     #webgl-vault-sticky {
       position: sticky;
@@ -104,43 +112,29 @@
       height: 100vh;
       width: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 48%, #0B1222 0%, #03050A 100%);
-    }
-    #webgl-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 20;
-      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     /* Destination Hero Stage inside Deep Space */
     #hero-portal-stage {
       position: relative;
-      z-index: 10;
+      z-index: 25;
       height: 100%;
       width: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       will-change: transform, opacity;
-      transform-origin: center 54%;
-    }
-
-    /* =========================================================
-       2. CONTINUOUS DEEP-SPACE STARFIELD BACKDROP FOR MAIN WEBSITE
-    ========================================================= */
-    #ambient-space-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
+      transform-origin: center 52%;
+      opacity: 0;
       pointer-events: none;
     }
 
-    /* 3D Spatial Panels Floating in Space */
+    /* =========================================================
+       2. 3D COSMIC GLASS PANELS & INTERACTIVE TILT
+    ========================================================= */
     .perspective-stage {
       perspective: 1600px;
       transform-style: preserve-3d;
@@ -149,12 +143,12 @@
     .spatial-panel {
       position: relative;
       background: var(--bg-panel);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--panel-shadow);
       transform-style: preserve-3d;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
       will-change: transform;
     }
 
@@ -164,7 +158,7 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(135deg, var(--specular-edge), transparent 45%, transparent 65%, rgba(226, 200, 146, 0.22));
+      background: linear-gradient(135deg, var(--specular-edge), transparent 45%, transparent 65%, rgba(226, 200, 146, 0.24));
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -172,7 +166,7 @@
     }
 
     .spatial-panel:hover {
-      border-color: rgba(186, 214, 255, 0.38);
+      border-color: rgba(186, 214, 255, 0.42);
     }
 
     .depth-layer-1 {
@@ -182,14 +176,18 @@
     /* 3D Scroll-Reveal Animation for Sections Floating Out of Space */
     .reveal-3d {
       opacity: 0;
-      transform: perspective(1400px) translateY(48px) translateZ(-75px) rotateX(5deg);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: perspective(1400px) translateY(44px) translateZ(-65px) rotateX(4.5deg);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1.0s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
     .reveal-3d.is-visible {
       opacity: 1;
       transform: perspective(1400px) translateY(0px) translateZ(0px) rotateX(0deg);
     }
+
+    /* Spatial Deck Horizontal Scrollbar Polish */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* Audio Waveform Animation */
     @keyframes eqPulse {
@@ -235,37 +233,66 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #webgl-vault-track { height: auto !important; background: transparent !important; }
-      #webgl-vault-sticky { position: relative !important; height: auto !important; background: transparent !important; }
-      #webgl-canvas, #ambient-space-canvas { display: none !important; }
-      #hero-portal-stage, .reveal-3d, .spatial-panel { transform: none !important; opacity: 1 !important; }
+      #webgl-vault-track { height: auto !important; }
+      #webgl-vault-sticky { position: relative !important; height: auto !important; }
+      #unified-space-canvas, #starlight-rail { display: none !important; }
+      #hero-portal-stage, .reveal-3d, .spatial-panel { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
     }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-stone-300 dark:selection:bg-slate-800">
 
-  <!-- Continuous Deep-Space Starfield & Cosmic Nebula Behind the Entire Main Website -->
-  <canvas id="ambient-space-canvas" aria-hidden="true"></canvas>
+  <!-- Single Unified 3D WebGL Canvas (Vault + Deep Space Starfield + Velocity Star-Streaks) -->
+  <canvas id="unified-space-canvas" aria-hidden="true"></canvas>
+
+  <!-- Vertical Starlight Progress Rail (Appears once inside space / main website) -->
+  <aside
+    id="starlight-rail"
+    aria-label="Section navigation"
+    class="fixed right-4 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col items-end gap-3.5 opacity-0 pointer-events-none transition-opacity duration-500"
+  >
+    <a href="#site-top" data-rail="hero-section" class="rail-dot group flex items-center gap-2.5 text-[10px] uppercase tracking-widest text-stone-400 dark:text-[#8E97AC] hover:text-stone-900 dark:hover:text-white transition">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity">Stage</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-current transition-transform group-hover:scale-150"></span>
+    </a>
+    <a href="#constellation" data-rail="constellation" class="rail-dot group flex items-center gap-2.5 text-[10px] uppercase tracking-widest text-stone-400 dark:text-[#8E97AC] hover:text-stone-900 dark:hover:text-white transition">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity">Scale</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-current transition-transform group-hover:scale-150"></span>
+    </a>
+    <a href="#about" data-rail="about" class="rail-dot group flex items-center gap-2.5 text-[10px] uppercase tracking-widest text-stone-400 dark:text-[#8E97AC] hover:text-stone-900 dark:hover:text-white transition">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity">About</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-current transition-transform group-hover:scale-150"></span>
+    </a>
+    <a href="#writing" data-rail="writing" class="rail-dot group flex items-center gap-2.5 text-[10px] uppercase tracking-widest text-stone-400 dark:text-[#8E97AC] hover:text-stone-900 dark:hover:text-white transition">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity">Writing</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-current transition-transform group-hover:scale-150"></span>
+    </a>
+    <a href="#photographs" data-rail="photographs" class="rail-dot group flex items-center gap-2.5 text-[10px] uppercase tracking-widest text-stone-400 dark:text-[#8E97AC] hover:text-stone-900 dark:hover:text-white transition">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity">Photos</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-current transition-transform group-hover:scale-150"></span>
+    </a>
+    <a href="#work" data-rail="work" class="rail-dot group flex items-center gap-2.5 text-[10px] uppercase tracking-widest text-stone-400 dark:text-[#8E97AC] hover:text-stone-900 dark:hover:text-white transition">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity">Work</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-current transition-transform group-hover:scale-150"></span>
+    </a>
+  </aside>
 
   <!-- =========================================================
-       INTRO: PHOTOREALISTIC VAULT.JPEG ("ADAM WOLFE" ONLY) -> SPACE -> TALKING1.MP4
+       INTRO: ETCHED STEEL VAULT ("ADAM WOLFE" IN WALL) -> SPACE -> TALKING1.MP4
   ========================================================= -->
   <div id="webgl-vault-track">
     <div id="webgl-vault-sticky">
 
-      <!-- 3D WebGL Vault.jpeg Door + Deep-Space Starfield Stage -->
-      <canvas id="webgl-canvas" aria-hidden="true"></canvas>
-
-      <!-- Destination Stage: Top Nav + Identity + talking1.mp4 -->
-      <div id="hero-portal-stage" class="bg-transparent">
+      <!-- Destination Stage: Top Nav + Identity + Full-Framing talking1.mp4 -->
+      <div id="hero-portal-stage">
         <!-- Floating 3D Glass Header -->
-        <header id="site-top" class="w-full max-w-5xl mx-auto px-6 pt-6 pb-3">
-          <div class="spatial-panel rounded-2xl px-5 py-3.5 flex items-center justify-between text-sm">
+        <header id="site-top" class="w-full max-w-5xl mx-auto px-6 pt-5 pb-2">
+          <div class="spatial-panel rounded-2xl px-5 py-3 flex items-center justify-between text-sm">
             <a href="#site-top" aria-label="Adam Wolfe, home" class="tracking-tight text-stone-900 dark:text-[#F5F4F0] text-base">
               <span class="font-normal text-stone-600 dark:text-[#A8B0C2]">Adam</span><b class="font-semibold">Wolfe</b>
             </a>
 
-            <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-stone-600 dark:text-[#A8B0C2]">
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-5 text-stone-600 dark:text-[#A8B0C2]">
               <a href="#about" class="hover:text-stone-950 dark:hover:text-white transition">About</a>
               <a href="#writing" class="hover:text-stone-950 dark:hover:text-white transition">Writing</a>
               <a href="#photographs" class="hover:text-stone-950 dark:hover:text-white transition">Photographs</a>
@@ -273,7 +300,18 @@
               <button type="button" onclick="openMediaDrawer()" class="hover:text-stone-950 dark:hover:text-[#E2C892] transition">Media Kit</button>
             </nav>
 
-            <div class="flex items-center gap-2.5 text-xs">
+            <div class="flex items-center gap-2 text-xs">
+              <!-- Cmd+K Archive Search Trigger -->
+              <button
+                type="button"
+                onclick="openCommandPalette()"
+                aria-label="Search archive"
+                class="px-2.5 py-1.5 rounded-full border editorial-border text-stone-600 dark:text-[#A8B0C2] hover:text-stone-950 dark:hover:text-white transition flex items-center gap-1.5"
+              >
+                <span>Search</span>
+                <kbd class="hidden sm:inline-block text-[10px] px-1.5 py-0.2 rounded bg-black/5 dark:bg-white/10 font-sans">&#8984;K</kbd>
+              </button>
+
               <!-- Spatial Soundscape Toggle -->
               <button
                 type="button"
@@ -287,61 +325,63 @@
                   <span class="eq-bar eq-bar-2 w-0.5 h-3 bg-current rounded-full"></span>
                   <span class="eq-bar eq-bar-3 w-0.5 h-2 bg-current rounded-full"></span>
                 </span>
-                <span id="spatial-sound-label">Sound off</span>
+                <span id="spatial-sound-label" class="hidden sm:inline">Sound off</span>
               </button>
 
               <button onclick="toggleTheme()" id="header-theme-toggle" aria-label="Toggle theme" class="px-3 py-1.5 rounded-full border editorial-border text-stone-600 dark:text-[#A8B0C2] hover:text-stone-950 dark:hover:text-white transition hidden sm:inline-block">
                 Light mode
               </button>
 
-              <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#04060C] font-medium hover:opacity-90 transition">
+              <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#03050A] font-medium hover:opacity-90 transition">
                 Contact
               </a>
             </div>
           </div>
         </header>
 
-        <!-- Centered 3D Spatial Video Monolith (talking1.mp4) -->
-        <section id="hero-section" class="w-full max-w-5xl mx-auto px-6 my-auto pb-8 perspective-stage">
-          <div data-tilt="true" class="spatial-panel relative overflow-hidden rounded-2xl bg-[#0B0F1A] shadow-2xl">
-            <video 
-              id="hero-video-wide"
-              src="talking1.mp4" 
-              autoplay 
-              loop 
-              muted 
-              playsinline 
-              preload="auto"
-              class="w-full aspect-[16/9] max-h-[64vh] object-cover opacity-95"
-            ></video>
+        <!-- Centered 3D Spatial Video Monolith (Full 16:9 Aspect Ratio — Head Never Cut Off) -->
+        <section id="hero-section" class="w-full max-w-4xl mx-auto px-6 my-auto py-4 perspective-stage">
+          <div data-tilt="true" class="spatial-panel relative overflow-hidden rounded-2xl bg-[#070B14] shadow-2xl">
+            <div class="relative w-full aspect-video bg-black">
+              <video 
+                id="hero-video-wide"
+                src="talking1.mp4" 
+                autoplay 
+                loop 
+                muted 
+                playsinline 
+                preload="auto"
+                class="w-full h-full object-contain object-top"
+              ></video>
 
-            <!-- Subtle bottom gradient for editorial legibility -->
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04060C]/95 via-[#04060C]/25 to-transparent"></div>
+              <!-- Subtle bottom gradient for editorial legibility -->
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#03050A]/95 via-[#03050A]/35 to-transparent"></div>
 
-            <!-- Overlaid 3D-Lifted Identity & Tagline -->
-            <div class="depth-layer-1 absolute bottom-0 left-0 right-0 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <div class="flex items-baseline gap-2.5">
-                  <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-[#F5F4F0]">
-                    <span class="font-normal text-[#D6DCE8]">Adam</span>Wolfe
-                  </h1>
-                  <span class="text-xs sm:text-sm uppercase tracking-widest text-[#E2C892] font-medium">JD MBA</span>
+              <!-- Overlaid 3D-Lifted Identity & Tagline -->
+              <div class="depth-layer-1 absolute bottom-0 left-0 right-0 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <div class="flex items-baseline gap-2.5">
+                    <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight text-[#F5F4F0]">
+                      <span class="font-normal text-[#D6DCE8]">Adam</span>Wolfe
+                    </h1>
+                    <span class="text-xs sm:text-sm uppercase tracking-widest text-[#E2C892] font-medium">JD MBA</span>
+                  </div>
+                  <p class="font-serif text-lg sm:text-2xl text-[#F5F4F0] mt-1.5">
+                    Building the neuro-symbolic AI for medicine.
+                  </p>
                 </div>
-                <p class="font-serif text-xl sm:text-3xl text-[#F5F4F0] mt-2">
-                  Building the neuro-symbolic AI for medicine.
-                </p>
-              </div>
 
-              <!-- Audio Unmute Toggle -->
-              <div class="flex items-center gap-2 self-start sm:self-end">
-                <button 
-                  onclick="toggleHeroAudio()" 
-                  aria-label="Toggle hero video audio"
-                  class="px-3.5 py-1.5 rounded-full bg-black/75 hover:bg-black/95 text-[#F5F4F0] border border-white/20 text-xs backdrop-blur-md transition flex items-center gap-1.5"
-                >
-                  <span id="hero-mute-dot" class="w-1.5 h-1.5 rounded-full bg-stone-400"></span>
-                  <span id="hero-mute-label">Unmute audio</span>
-                </button>
+                <!-- Audio Unmute Toggle -->
+                <div class="flex items-center gap-2 self-start sm:self-end">
+                  <button 
+                    onclick="toggleHeroAudio()" 
+                    aria-label="Toggle hero video audio"
+                    class="px-3.5 py-1.5 rounded-full bg-black/75 hover:bg-black/95 text-[#F5F4F0] border border-white/20 text-xs backdrop-blur-md transition flex items-center gap-1.5"
+                  >
+                    <span id="hero-mute-dot" class="w-1.5 h-1.5 rounded-full bg-stone-400"></span>
+                    <span id="hero-mute-label">Unmute audio</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -354,7 +394,73 @@
   <!-- =========================================================
        3D SPATIAL MAIN WEBSITE FLOATING IN DEEP SPACE
   ========================================================= -->
-  <main id="main" class="relative z-10 max-w-5xl mx-auto px-6 pb-28 space-y-16 perspective-stage">
+  <main id="main" class="relative z-25 max-w-5xl mx-auto px-6 pb-28 space-y-16 perspective-stage" style="position: relative; z-index: 25;">
+
+    <!-- Interactive Proof Constellation (Floating Celestial Nodes in Deep Space) -->
+    <section id="constellation" class="reveal-3d spatial-panel rounded-3xl p-6 sm:p-10">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xs uppercase tracking-[0.25em] text-stone-400 dark:text-[#8E97AC]">Proof Constellation</h2>
+        <span class="text-[11px] uppercase tracking-widest text-stone-400/70 dark:text-[#E2C892]/70">Click any node</span>
+      </div>
+
+      <!-- 3 Interactive Constellation Nodes -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 perspective-stage">
+        <button
+          type="button"
+          onclick="selectConstellationNode(0)"
+          id="c-node-0"
+          data-tilt="true"
+          class="spatial-panel text-left rounded-2xl p-5 border border-[#E2C892]/50 bg-white/5 transition"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] uppercase tracking-widest text-[#E2C892]">01 · Clinical AI</span>
+            <span class="w-2 h-2 rounded-full bg-[#E2C892] shadow-[0_0_12px_#E2C892]"></span>
+          </div>
+          <div class="font-serif text-2xl sm:text-3xl text-stone-900 dark:text-[#F5F4F0]">124,000+</div>
+          <div class="text-xs text-stone-500 dark:text-[#8E97AC] mt-1">Validated patient encounters &amp; oncology trials</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectConstellationNode(1)"
+          id="c-node-1"
+          data-tilt="true"
+          class="spatial-panel text-left rounded-2xl p-5 transition"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] uppercase tracking-widest text-stone-400 dark:text-[#8E97AC]">02 · Institutional Scale</span>
+            <span class="w-2 h-2 rounded-full bg-sky-300/70"></span>
+          </div>
+          <div class="font-serif text-2xl sm:text-3xl text-stone-900 dark:text-[#F5F4F0]">#1 Lender &amp; NYSE</div>
+          <div class="text-xs text-stone-500 dark:text-[#8E97AC] mt-1">EVP &amp; Chief Legal Officer at United Wholesale Mortgage</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectConstellationNode(2)"
+          id="c-node-2"
+          data-tilt="true"
+          class="spatial-panel text-left rounded-2xl p-5 transition"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] uppercase tracking-widest text-stone-400 dark:text-[#8E97AC]">03 · Championship Standard</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-300/70"></span>
+          </div>
+          <div class="font-serif text-2xl sm:text-3xl text-stone-900 dark:text-[#F5F4F0]">2000 NCAA Title</div>
+          <div class="text-xs text-stone-500 dark:text-[#8E97AC] mt-1">Michigan State Basketball under Coach Tom Izzo</div>
+        </button>
+      </div>
+
+      <!-- Dynamic Telemetry Readout -->
+      <div id="constellation-detail" class="mt-5 pt-5 border-t editorial-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-stone-700 dark:text-[#C8CEDA]">
+        <p id="constellation-copy" class="leading-relaxed">
+          At <strong class="text-stone-950 dark:text-white font-medium">Chroneme</strong>, pairing deep pattern recognition with explicit physiological rules allows clinical AI to generalize across health systems while showing its exact reasoning at every step.
+        </p>
+        <a id="constellation-link" href="https://chroneme.com/evidence" target="_blank" rel="noopener" class="text-xs font-medium text-stone-900 dark:text-[#E2C892] whitespace-nowrap hover:underline underline-offset-4">
+          Inspect clinical evidence &nearr;
+        </a>
+      </div>
+    </section>
 
     <!-- About -->
     <section id="about" class="reveal-3d spatial-panel rounded-3xl p-6 sm:p-12">
@@ -381,7 +487,7 @@
         </div>
 
         <figure id="photo-chroneme" class="lg:col-span-6 perspective-stage">
-          <div data-tilt="true" class="spatial-panel overflow-hidden rounded-2xl p-2 bg-stone-100/60 dark:bg-[#0C111D]/80">
+          <div data-tilt="true" class="spatial-panel overflow-hidden rounded-2xl p-2 bg-stone-100/60 dark:bg-[#0A0F1C]/65">
             <img 
               src="chroneme.JPG" 
               alt="Adam Wolfe and Zohaib Akhtar at Chroneme" 
@@ -412,7 +518,7 @@
         </div>
 
         <figure id="photo-family" class="lg:col-span-6 perspective-stage">
-          <div data-tilt="true" class="spatial-panel overflow-hidden rounded-2xl p-2 bg-stone-100/60 dark:bg-[#0C111D]/80">
+          <div data-tilt="true" class="spatial-panel overflow-hidden rounded-2xl p-2 bg-stone-100/60 dark:bg-[#0A0F1C]/65">
             <img 
               src="family.jpeg" 
               alt="Adam Wolfe with his wife Marissa" 
@@ -594,18 +700,39 @@
       </div>
     </section>
 
-    <!-- Writing -->
+    <!-- Writing (Supports Both Editorial List & 3D Spatial Deck View) -->
     <section id="writing" class="reveal-3d spatial-panel rounded-3xl p-6 sm:p-12">
-      <div class="flex items-baseline justify-between mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <h2 class="text-xs uppercase tracking-[0.25em] text-stone-400 dark:text-[#8E97AC]">Writing &amp; Notes</h2>
-        <a href="https://www.linkedin.com/in/wolfevision" target="_blank" rel="noopener" class="text-xs text-stone-500 dark:text-[#E2C892] hover:opacity-80 transition">
-          Follow on LinkedIn &nearr;
-        </a>
+        <div class="flex items-center gap-3 text-xs">
+          <!-- View Switcher: List vs 3D Spatial Deck -->
+          <div class="inline-flex rounded-full border editorial-border p-0.5 bg-black/5 dark:bg-white/5">
+            <button
+              type="button"
+              id="view-list-btn"
+              onclick="setWritingView('list')"
+              class="px-2.5 py-1 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#03050A] font-medium transition"
+            >
+              List
+            </button>
+            <button
+              type="button"
+              id="view-deck-btn"
+              onclick="setWritingView('deck')"
+              class="px-2.5 py-1 rounded-full text-stone-600 dark:text-[#A8B0C2] hover:text-stone-950 dark:hover:text-white transition"
+            >
+              3D Deck
+            </button>
+          </div>
+          <a href="https://www.linkedin.com/in/wolfevision" target="_blank" rel="noopener" class="text-stone-500 dark:text-[#E2C892] hover:opacity-80 transition">
+            LinkedIn &nearr;
+          </a>
+        </div>
       </div>
 
       <!-- Topic Pills -->
       <div class="flex flex-wrap gap-2 mb-8 text-xs">
-        <button onclick="filterPosts('all')" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#04060C] font-medium transition">
+        <button onclick="filterPosts('all')" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#03050A] font-medium transition">
           Everything <span id="count-all" class="opacity-60 ml-1">21</span>
         </button>
         <button onclick="filterPosts('ai')" data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-full bg-stone-200/70 dark:bg-white/5 text-stone-700 dark:text-[#A8B0C2] hover:text-stone-950 dark:hover:text-white transition">
@@ -622,6 +749,9 @@
       <!-- Dynamic Posts List -->
       <ol id="posts-list" class="divide-y editorial-border"></ol>
 
+      <!-- Dynamic 3D Spatial Card Deck (Hidden until toggled) -->
+      <div id="posts-deck" class="hidden flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory no-scrollbar perspective-stage"></div>
+
       <!-- Show All / Show Less Toggle -->
       <div id="posts-more-wrapper" class="mt-6 pt-2">
         <button 
@@ -635,19 +765,19 @@
 
       <!-- From Chroneme Sub-list -->
       <div class="mt-10 pt-8 border-t editorial-border">
-        <h3 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#788298] mb-4">From Chroneme</h3>
+        <h3 class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#7D879E] mb-4">From Chroneme</h3>
         <div class="space-y-3 text-sm max-w-xl">
           <a href="https://chroneme.com/platform" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
             <span class="text-stone-800 dark:text-[#E6E5E0] group-hover:underline underline-offset-4">Why Medicine Needs Neuro-symbolic AI &nearr;</span>
-            <span class="text-xs text-stone-400 dark:text-[#788298]">Oct 2026</span>
+            <span class="text-xs text-stone-400 dark:text-[#7D879E]">Oct 2026</span>
           </a>
           <a href="https://chroneme.com/evidence" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
             <span class="text-stone-800 dark:text-[#E6E5E0] group-hover:underline underline-offset-4">The Evidence: Validated Against the Hardest Data in Medicine &nearr;</span>
-            <span class="text-xs text-stone-400 dark:text-[#788298]">Apr 2026</span>
+            <span class="text-xs text-stone-400 dark:text-[#7D879E]">Apr 2026</span>
           </a>
           <a href="https://www.zohaibakhtar.com/post/adam-wolfe-chroneme" target="_blank" rel="noopener" class="flex items-baseline justify-between group">
             <span class="text-stone-800 dark:text-[#E6E5E0] group-hover:underline underline-offset-4">Adam Wolfe @ Chroneme &nearr;</span>
-            <span class="text-xs text-stone-400 dark:text-[#788298]">Aug 2026</span>
+            <span class="text-xs text-stone-400 dark:text-[#7D879E]">Aug 2026</span>
           </a>
         </div>
       </div>
@@ -752,7 +882,7 @@
 
         <!-- Secondary Vertical Video: talking2.mp4 -->
         <figure id="video-work" class="md:col-span-5 perspective-stage">
-          <div data-tilt="true" class="spatial-panel relative overflow-hidden rounded-2xl p-1.5 bg-[#0B0F1A] max-w-xs mx-auto md:max-w-none shadow-2xl">
+          <div data-tilt="true" class="spatial-panel relative overflow-hidden rounded-2xl p-1.5 bg-[#0A0F1C] max-w-xs mx-auto md:max-w-none shadow-2xl">
             <video 
               id="work-video-player"
               src="talking2.mp4" 
@@ -784,7 +914,7 @@
     <footer id="contact" class="reveal-3d spatial-panel rounded-3xl p-6 sm:p-12 text-sm text-stone-600 dark:text-[#A8B0C2]">
       <div class="grid sm:grid-cols-3 gap-8 pb-10 border-b editorial-border">
         <div>
-          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#788298] mb-3">Contact &amp; Press</p>
+          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#7D879E] mb-3">Contact &amp; Press</p>
           <a href="mailto:adam@chroneme.com" class="text-stone-900 dark:text-[#F5F4F0] font-medium hover:underline underline-offset-4 block mb-1.5">Get in touch &rarr;</a>
           <button type="button" onclick="openMediaDrawer()" class="text-stone-700 dark:text-[#E2C892] hover:underline underline-offset-4 block mb-1.5 text-left">
             Speaking &amp; Media Kit &rarr;
@@ -793,7 +923,7 @@
         </div>
 
         <div>
-          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#788298] mb-3">This Site</p>
+          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#7D879E] mb-3">This Site</p>
           <ul class="space-y-1.5">
             <li><a href="#about" class="hover:text-stone-900 dark:hover:text-white">About</a></li>
             <li><a href="#writing" class="hover:text-stone-900 dark:hover:text-white">Writing</a></li>
@@ -803,7 +933,7 @@
         </div>
 
         <div>
-          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#788298] mb-3">Follow &amp; Links</p>
+          <p class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#7D879E] mb-3">Follow &amp; Links</p>
           <ul class="space-y-1.5">
             <li><a href="https://chroneme.com" target="_blank" rel="noopener" class="hover:text-stone-900 dark:hover:text-white">Chroneme</a></li>
             <li><a href="https://www.zohaibakhtar.com" target="_blank" rel="noopener" class="hover:text-stone-900 dark:hover:text-white">Zohaib Akhtar</a></li>
@@ -812,7 +942,7 @@
         </div>
       </div>
 
-      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400 dark:text-[#788298]">
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400 dark:text-[#7D879E]">
         <div class="flex items-center gap-4">
           <span>English</span>
           <button onclick="toggleTheme()" id="theme-toggle" class="hover:text-stone-800 dark:hover:text-stone-200 underline underline-offset-4">
@@ -826,6 +956,26 @@
     </footer>
 
   </main>
+
+  <!-- =========================================================
+       CMD + K ARCHIVE COMMAND PALETTE MODAL
+  ========================================================= -->
+  <div id="cmd-modal" onclick="closeCommandPalette()" class="fixed inset-0 z-50 hidden items-start justify-center bg-[#03050A]/85 pt-20 p-4 backdrop-blur-md">
+    <div class="spatial-panel bg-[#F5F4F0] dark:bg-[#0B101B] text-stone-800 dark:text-[#E6E5E0] max-w-xl w-full rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-3 px-5 py-4 border-b editorial-border">
+        <span class="text-xs uppercase tracking-widest text-stone-400 dark:text-[#E2C892]">Archive</span>
+        <input
+          id="cmd-input"
+          type="text"
+          oninput="filterCommandPalette(this.value)"
+          placeholder="Search 21 essays on clinical AI, governance, UWM, MSU..."
+          class="flex-1 bg-transparent text-sm text-stone-900 dark:text-[#F5F4F0] placeholder-stone-400 dark:placeholder-[#7D879E] focus:outline-none"
+        />
+        <button onclick="closeCommandPalette()" class="text-xs text-stone-400 hover:text-stone-900 dark:hover:text-white">ESC</button>
+      </div>
+      <div id="cmd-results" class="max-h-80 overflow-y-auto divide-y editorial-border"></div>
+    </div>
+  </div>
 
   <!-- =========================================================
        FOUNDER DOSSIER / SPEAKING & MEDIA KIT SLIDE-OVER DRAWER
@@ -855,7 +1005,7 @@
             <button
               type="button"
               onclick="copyDossierBio('bio-short-text', this)"
-              class="px-3 py-1 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#04060C] text-[11px] font-medium hover:opacity-90 transition"
+              class="px-3 py-1 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#03050A] text-[11px] font-medium hover:opacity-90 transition"
             >
               Copy bio
             </button>
@@ -871,7 +1021,7 @@
             <button
               type="button"
               onclick="copyDossierBio('bio-long-text', this)"
-              class="px-3 py-1 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#04060C] text-[11px] font-medium hover:opacity-90 transition"
+              class="px-3 py-1 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#03050A] text-[11px] font-medium hover:opacity-90 transition"
             >
               Copy bio
             </button>
@@ -917,13 +1067,45 @@
           </div>
         </div>
 
+        <!-- Keyholder Vault Access Portal -->
+        <div class="spatial-panel rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium uppercase tracking-wider text-stone-500 dark:text-[#E2C892]">Keyholder Access</span>
+            <span id="keyholder-status" class="text-[11px] text-stone-400">Locked</span>
+          </div>
+          <div id="keyholder-lock-form" class="flex items-center gap-2 mt-2">
+            <input
+              id="keyholder-code"
+              type="password"
+              maxlength="4"
+              inputmode="numeric"
+              placeholder="4-digit code"
+              class="w-32 px-3 py-1.5 rounded-lg border editorial-border bg-transparent text-xs text-stone-900 dark:text-[#F5F4F0] tracking-widest focus:outline-none"
+            />
+            <button
+              type="button"
+              onclick="verifyKeyholderCode()"
+              class="px-3.5 py-1.5 rounded-lg bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#03050A] text-xs font-medium hover:opacity-90 transition"
+            >
+              Unlock
+            </button>
+          </div>
+          <div id="keyholder-unlocked-content" class="hidden mt-3 pt-3 border-t editorial-border space-y-2 text-xs text-stone-600 dark:text-[#C8CEDA]">
+            <p class="font-medium text-stone-900 dark:text-[#F5F4F0]">Direct Executive Briefing &amp; Investor Materials</p>
+            <p>For direct partner scheduling, Chroneme clinical validation packets, or Court Vision advisory inquiries, contact Adam directly:</p>
+            <a href="mailto:adam@chroneme.com?subject=Keyholder%20Executive%20Briefing" class="inline-block text-[#E2C892] underline underline-offset-4 font-medium">
+              adam@chroneme.com &nearr;
+            </a>
+          </div>
+        </div>
+
         <div class="pt-4 border-t editorial-border flex items-center justify-between gap-4">
           <div class="text-xs text-stone-500 dark:text-[#8E97AC]">
             For keynote inquiries, podcasts, and press:
           </div>
           <a
             href="mailto:adam@chroneme.com?subject=Speaking%20%2F%20Media%20Inquiry%20for%20Adam%20Wolfe"
-            class="px-4 py-2 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#04060C] text-xs font-medium hover:opacity-90 transition"
+            class="px-4 py-2 rounded-full bg-stone-900 text-[#F5F4F0] dark:bg-[#F5F4F0] dark:text-[#03050A] text-xs font-medium hover:opacity-90 transition"
           >
             Inquire via Email &rarr;
           </a>
@@ -938,7 +1120,7 @@
       <div class="w-full flex items-center justify-between text-xs text-[#A8B0C2] mb-3 px-1">
         <span id="lightbox-location" class="uppercase tracking-widest text-[#8E97AC]"></span>
         <div class="flex items-center gap-4">
-          <span id="lightbox-counter" class="text-[#788298]"></span>
+          <span id="lightbox-counter" class="text-[#7D879E]"></span>
           <button onclick="closeLightbox()" class="text-[#F5F4F0] hover:opacity-75 text-sm">Close &times;</button>
         </div>
       </div>
@@ -1121,7 +1303,59 @@
     };
 
     /* =========================================================================
-       FOUNDER DOSSIER / SPEAKING & MEDIA KIT DRAWER CONTROLS
+       PROOF CONSTELLATION INTERACTION
+    ========================================================================= */
+    const constellationNodes = [
+      {
+        copy: 'At <strong class="text-stone-950 dark:text-white font-medium">Chroneme</strong>, pairing deep pattern recognition with explicit physiological rules allows clinical AI to generalize across health systems while showing its exact reasoning at every step.',
+        linkText: 'Inspect clinical evidence ↗',
+        linkHref: 'https://chroneme.com/evidence'
+      },
+      {
+        copy: 'As EVP, Chief Legal &amp; Administrative Officer, and Board Secretary at <strong class="text-stone-950 dark:text-white font-medium">United Wholesale Mortgage</strong>, helped scale the business from private hyper-growth to the #1 U.S. mortgage lender and a landmark NYSE listing.',
+        linkText: 'Explore Work track record ↓',
+        linkHref: '#work'
+      },
+      {
+        copy: 'Playing for Coach Tom Izzo at <strong class="text-stone-950 dark:text-white font-medium">Michigan State University</strong> and winning the 2000 NCAA National Championship forged the daily championship habits that carry across every venture.',
+        linkText: 'View 2000 Championship gallery →',
+        linkHref: '#photographs'
+      }
+    ];
+
+    window.selectConstellationNode = function(idx) {
+      const data = constellationNodes[idx];
+      if (!data) return;
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById('c-node-' + i);
+        if (!btn) continue;
+        if (i === idx) {
+          btn.classList.add('border-[#E2C892]/50', 'bg-white/5');
+        } else {
+          btn.classList.remove('border-[#E2C892]/50', 'bg-white/5');
+        }
+      }
+
+      const copyEl = document.getElementById('constellation-copy');
+      const linkEl = document.getElementById('constellation-link');
+      if (copyEl) copyEl.innerHTML = data.copy;
+      if (linkEl) {
+        linkEl.textContent = data.linkText;
+        linkEl.href = data.linkHref;
+        if (data.linkHref.startsWith('http')) {
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener';
+        } else {
+          linkEl.removeAttribute('target');
+          linkEl.removeAttribute('rel');
+        }
+      }
+      SpatialSound.triggerTick(780, 0.035, 0.03);
+    };
+
+    /* =========================================================================
+       FOUNDER DOSSIER / SPEAKING & MEDIA KIT DRAWER + KEYHOLDER ACCESS
     ========================================================================= */
     window.openMediaDrawer = function() {
       const drawer = document.getElementById('media-drawer');
@@ -1168,25 +1402,46 @@
       });
     };
 
+    window.verifyKeyholderCode = function() {
+      const input = document.getElementById('keyholder-code');
+      const status = document.getElementById('keyholder-status');
+      const unlocked = document.getElementById('keyholder-unlocked-content');
+      const form = document.getElementById('keyholder-lock-form');
+      if (!input || !status || !unlocked || !form) return;
+
+      const val = input.value.trim();
+      if (val === '2000' || val === '2026') {
+        status.textContent = 'Unlocked ✓';
+        status.className = 'text-[11px] text-emerald-400 font-medium';
+        form.classList.add('hidden');
+        unlocked.classList.remove('hidden');
+        SpatialSound.triggerTick(1040, 0.06, 0.05);
+      } else {
+        status.textContent = 'Invalid code';
+        status.className = 'text-[11px] text-rose-400';
+        SpatialSound.triggerTick(260, 0.08, 0.04);
+      }
+    };
+
     /* =========================================================================
-       PART 1: PHOTOREALISTIC VAULT.JPEG ("ADAM WOLFE" ONLY)
-               - Riveted steel vault wall surrounds a circular portal opening
-               - Circular turbine door from Vault.jpeg rotates to unlock, then
-                 swings physically open on its 3D hinges into deep space
-               - Flies smoothly through starfield onto talking1.mp4
-    ========================================================= */
+       UNIFIED SINGLE-CANVAS 3D WORLD:
+       - Vault.jpeg steel wall with "ADAM WOLFE" laser-etched directly into the
+         riveted steel above the vault door (zero floating badge or extra text)
+       - Circular turbine door rotates, swings open on its right hinge, and
+         dissolves seamlessly into the continuous 3,200-star deep-space field
+       - Scroll-velocity star-streak acceleration + vertical starlight rail sync
+    ========================================================================= */
     (function() {
       const track = document.getElementById('webgl-vault-track');
-      const canvas = document.getElementById('webgl-canvas');
+      const canvas = document.getElementById('unified-space-canvas');
       const heroStage = document.getElementById('hero-portal-stage');
+      const starlightRail = document.getElementById('starlight-rail');
 
       if (!track || !canvas || !heroStage || typeof THREE === 'undefined') return;
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x04070F, 0.009);
-
-      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 260);
-      camera.position.set(0, 0, 12.0);
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 300);
+      camera.position.set(0, 0, 12.2);
 
       const renderer = new THREE.WebGLRenderer({
         canvas: canvas,
@@ -1199,205 +1454,20 @@
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.25;
 
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.90);
       scene.add(ambientLight);
 
-      const keyLight = new THREE.PointLight(0xFFF3DC, 1.8, 45);
+      const keyLight = new THREE.PointLight(0xFFF3DC, 1.8, 50);
       keyLight.position.set(5, 6, 15);
       scene.add(keyLight);
 
-      const rimLight = new THREE.PointLight(0x88BCFF, 1.4, 45);
+      const rimLight = new THREE.PointLight(0x88BCFF, 1.4, 50);
       rimLight.position.set(-7, -4, 14);
       scene.add(rimLight);
 
-      // Nameplate Texture ("ADAM WOLFE" ONLY — centered over the turbine hub)
-      function createAdamWolfeBadgeTexture() {
-        const c = document.createElement('canvas');
-        c.width = 1024;
-        c.height = 256;
-        const g = c.getContext('2d');
-
-        // Dark brushed-steel escutcheon pill
-        const r = 36;
-        g.fillStyle = 'rgba(11, 16, 26, 0.92)';
-        g.beginPath();
-        g.moveTo(r, 12);
-        g.lineTo(1024 - r, 12);
-        g.quadraticCurveTo(1012, 12, 1012, 12 + r);
-        g.lineTo(1012, 244 - r);
-        g.quadraticCurveTo(1012, 244, 1024 - r, 244);
-        g.lineTo(r, 244);
-        g.quadraticCurveTo(12, 244, 12, 244 - r);
-        g.lineTo(12, 12 + r);
-        g.quadraticCurveTo(12, 12, r, 12);
-        g.closePath();
-        g.fill();
-
-        // Champagne-gold & steel hairline border
-        g.strokeStyle = 'rgba(228, 204, 154, 0.82)';
-        g.lineWidth = 4;
-        g.stroke();
-
-        // ONLY "ADAM WOLFE"
-        g.save();
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        g.fillStyle = 'rgba(0, 0, 0, 0.85)';
-        g.font = '500 88px Georgia, "Times New Roman", serif';
-        g.fillText('ADAM WOLFE', 512, 132);
-
-        const textGrad = g.createLinearGradient(140, 60, 884, 196);
-        textGrad.addColorStop(0, '#E8EEF8');
-        textGrad.addColorStop(0.5, '#FFFFFF');
-        textGrad.addColorStop(1, '#E6CA94');
-        g.fillStyle = textGrad;
-        g.font = '500 88px Georgia, "Times New Roman", serif';
-        g.fillText('ADAM WOLFE', 512, 128);
-        g.restore();
-
-        const tex = new THREE.CanvasTexture(c);
-        tex.anisotropy = 8;
-        return tex;
-      }
-
-      const badgeTex = createAdamWolfeBadgeTexture();
-
-      // Vault Assembly Group
-      const vaultAssembly = new THREE.Group();
-      vaultAssembly.position.set(0, 0, 2.2);
-      scene.add(vaultAssembly);
-
-      // Dimensions matching the 16:9 aspect ratio of Vault.jpeg
-      const wallW = 19.2;
-      const wallH = 10.8;
-      // Circular vault door radius calibrated to the turbine ring in Vault.jpeg
-      const doorRadius = 4.32;
-
-      // Create the Surrounding Steel Vault Wall with a Circular Hole Cut Out in the Center
-      // so when the circular door swings open, you see deep space directly through the vault!
-      const wallShape = new THREE.Shape();
-      wallShape.moveTo(-wallW / 2, -wallH / 2);
-      wallShape.lineTo(wallW / 2, -wallH / 2);
-      wallShape.lineTo(wallW / 2, wallH / 2);
-      wallShape.lineTo(-wallW / 2, wallH / 2);
-      wallShape.closePath();
-
-      const holePath = new THREE.Path();
-      holePath.absarc(0, 0, doorRadius, 0, Math.PI * 2, true);
-      wallShape.holes.push(holePath);
-
-      const wallGeo = new THREE.ShapeGeometry(wallShape, 96);
-      // Map UVs cleanly from [-wallW/2..wallW/2, -wallH/2..wallH/2] -> [0..1, 0..1]
-      const wallPosAttr = wallGeo.attributes.position;
-      const wallUvAttr = wallGeo.attributes.uv;
-      for (let i = 0; i < wallPosAttr.count; i++) {
-        const vx = wallPosAttr.getX(i);
-        const vy = wallPosAttr.getY(i);
-        wallUvAttr.setXY(i, (vx + wallW / 2) / wallW, (vy + wallH / 2) / wallH);
-      }
-
-      // Create the Circular Vault Door Disc with Exact Matching UVs from Vault.jpeg
-      const doorFrontGeo = new THREE.CircleGeometry(doorRadius, 96);
-      const doorPosAttr = doorFrontGeo.attributes.position;
-      const doorUvAttr = doorFrontGeo.attributes.uv;
-      for (let i = 0; i < doorPosAttr.count; i++) {
-        const vx = doorPosAttr.getX(i);
-        const vy = doorPosAttr.getY(i);
-        doorUvAttr.setXY(i, (vx + wallW / 2) / wallW, (vy + wallH / 2) / wallH);
-      }
-
-      // Materials (Populated immediately when Vault.jpeg loads)
-      const steelSideMat = new THREE.MeshStandardMaterial({
-        color: 0x1E2633,
-        metalness: 0.88,
-        roughness: 0.28
-      });
-
-      const wallMat = new THREE.MeshStandardMaterial({
-        color: 0x26303E,
-        metalness: 0.55,
-        roughness: 0.35
-      });
-
-      const doorFaceMat = new THREE.MeshStandardMaterial({
-        color: 0x2E3848,
-        metalness: 0.62,
-        roughness: 0.30
-      });
-
-      // Load user's Vault.jpeg texture
-      const texLoader = new THREE.TextureLoader();
-      texLoader.load('Vault.jpeg', (vaultTex) => {
-        vaultTex.anisotropy = 8;
-        wallMat.map = vaultTex;
-        wallMat.color.setHex(0xffffff);
-        wallMat.needsUpdate = true;
-
-        doorFaceMat.map = vaultTex;
-        doorFaceMat.color.setHex(0xffffff);
-        doorFaceMat.needsUpdate = true;
-      });
-
-      // Add Riveted Steel Wall Mesh
-      const vaultWallMesh = new THREE.Mesh(wallGeo, wallMat);
-      vaultAssembly.add(vaultWallMesh);
-
-      // Inner Dark Steel Tunnel Collar inside the Vault Opening (gives thick bank-vault depth)
-      const innerCollar = new THREE.Mesh(
-        new THREE.CylinderGeometry(doorRadius, doorRadius, 1.8, 96, 1, true),
-        new THREE.MeshStandardMaterial({
-          color: 0x121722,
-          metalness: 0.9,
-          roughness: 0.3,
-          side: THREE.BackSide
-        })
-      );
-      innerCollar.rotation.x = Math.PI / 2;
-      innerCollar.position.z = -0.9;
-      vaultAssembly.add(innerCollar);
-
-      // Hinged Circular Vault Door Pivot (Hinged on the Right Edge of the Turbine)
-      const doorHingePivot = new THREE.Group();
-      doorHingePivot.position.set(doorRadius, 0, 0.12);
-      vaultAssembly.add(doorHingePivot);
-
-      // Door Sub-Group offset so its center sits at (-doorRadius, 0, 0) relative to the right hinge
-      const doorBodyGroup = new THREE.Group();
-      doorBodyGroup.position.set(-doorRadius, 0, 0);
-      doorHingePivot.add(doorBodyGroup);
-
-      // Thick 3D Steel Vault Door Cylinder
-      const doorThickness = 0.65;
-      const doorCylinder = new THREE.Mesh(
-        new THREE.CylinderGeometry(doorRadius - 0.02, doorRadius - 0.02, doorThickness, 96),
-        steelSideMat
-      );
-      doorCylinder.rotation.x = Math.PI / 2;
-      doorCylinder.position.z = -doorThickness / 2;
-      doorBodyGroup.add(doorCylinder);
-
-      // Rotating Circular Turbine Front Face (Rotates when unlocking!)
-      const turbineDisc = new THREE.Mesh(doorFrontGeo, doorFaceMat);
-      turbineDisc.position.z = 0.02;
-      doorBodyGroup.add(turbineDisc);
-
-      // Engraved "ADAM WOLFE" Only Nameplate Mounted Across the Center Hub
-      const nameplateMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(3.4, 0.85),
-        new THREE.MeshBasicMaterial({
-          map: badgeTex,
-          transparent: true
-        })
-      );
-      nameplateMesh.position.set(0, 0, 0.08);
-      doorBodyGroup.add(nameplateMesh);
-
       // -----------------------------------------------------------------
-      // SERENE DEEP-SPACE STARFIELD (Visible Through Open Vault & Space Flight)
+      // 1. CONTINUOUS DEEP-SPACE STARFIELD (Spans Intro & Entire Website)
       // -----------------------------------------------------------------
-      const starfieldGroup = new THREE.Group();
-      scene.add(starfieldGroup);
-
       function createStarSpriteTexture() {
         const c = document.createElement('canvas');
         c.width = 64;
@@ -1405,8 +1475,8 @@
         const g = c.getContext('2d');
         const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
         grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-        grad.addColorStop(0.28, 'rgba(225, 238, 255, 0.85)');
-        grad.addColorStop(0.65, 'rgba(170, 205, 255, 0.22)');
+        grad.addColorStop(0.28, 'rgba(225, 238, 255, 0.88)');
+        grad.addColorStop(0.65, 'rgba(170, 205, 255, 0.24)');
         grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
         g.fillStyle = grad;
         g.fillRect(0, 0, 64, 64);
@@ -1415,15 +1485,15 @@
 
       const starSprite = createStarSpriteTexture();
 
-      const STAR_COUNT = 2600;
+      const STAR_COUNT = 3200;
       const starGeo = new THREE.BufferGeometry();
       const starPositions = new Float32Array(STAR_COUNT * 3);
       const starColors = new Float32Array(STAR_COUNT * 3);
 
       for (let i = 0; i < STAR_COUNT; i++) {
-        starPositions[i * 3] = (Math.random() - 0.5) * 68;
-        starPositions[i * 3 + 1] = (Math.random() - 0.5) * 52;
-        starPositions[i * 3 + 2] = 6 - Math.random() * 145;
+        starPositions[i * 3] = (Math.random() - 0.5) * 76;
+        starPositions[i * 3 + 1] = (Math.random() - 0.5) * 58;
+        starPositions[i * 3 + 2] = 8 - Math.random() * 190;
 
         const temp = i % 7;
         if (temp === 0 || temp === 1) {
@@ -1439,7 +1509,7 @@
       starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
 
       const starMat = new THREE.PointsMaterial({
-        size: 0.26,
+        size: 0.25,
         map: starSprite,
         vertexColors: true,
         transparent: true,
@@ -1449,18 +1519,17 @@
       });
 
       const starPoints = new THREE.Points(starGeo, starMat);
-      starfieldGroup.add(starPoints);
+      scene.add(starPoints);
 
-      // Soft Bokeh Depth Stars
-      const BOKEH_COUNT = 480;
+      const BOKEH_COUNT = 540;
       const bokehGeo = new THREE.BufferGeometry();
       const bokehPositions = new Float32Array(BOKEH_COUNT * 3);
       const bokehColors = new Float32Array(BOKEH_COUNT * 3);
 
       for (let i = 0; i < BOKEH_COUNT; i++) {
-        bokehPositions[i * 3] = (Math.random() - 0.5) * 56;
-        bokehPositions[i * 3 + 1] = (Math.random() - 0.5) * 44;
-        bokehPositions[i * 3 + 2] = 4 - Math.random() * 140;
+        bokehPositions[i * 3] = (Math.random() - 0.5) * 64;
+        bokehPositions[i * 3 + 1] = (Math.random() - 0.5) * 50;
+        bokehPositions[i * 3 + 2] = 6 - Math.random() * 185;
 
         const isGold = i % 3 === 0;
         bokehColors[i * 3] = isGold ? 0.95 : 0.75;
@@ -1472,25 +1541,186 @@
       bokehGeo.setAttribute('color', new THREE.BufferAttribute(bokehColors, 3));
 
       const bokehMat = new THREE.PointsMaterial({
-        size: 0.64,
+        size: 0.62,
         map: starSprite,
         vertexColors: true,
         transparent: true,
-        opacity: 0.52,
+        opacity: 0.50,
         depthWrite: false,
         blending: THREE.AdditiveBlending
       });
 
       const bokehPoints = new THREE.Points(bokehGeo, bokehMat);
-      starfieldGroup.add(bokehPoints);
+      scene.add(bokehPoints);
 
       // -----------------------------------------------------------------
-      // ANIMATION LOOP: ROTATE TURBINE -> SWING VAULT DOOR OPEN -> FLY THROUGH SPACE
+      // 2. VAULT.JPEG WITH "ADAM WOLFE" LASER-ETCHED INTO THE STEEL WALL
+      // -----------------------------------------------------------------
+      const vaultAssembly = new THREE.Group();
+      vaultAssembly.position.set(0, 0, 2.2);
+      scene.add(vaultAssembly);
+
+      const wallW = 19.2;
+      const wallH = 10.8;
+      const doorRadius = 3.88;
+
+      const wallShape = new THREE.Shape();
+      wallShape.moveTo(-wallW / 2, -wallH / 2);
+      wallShape.lineTo(wallW / 2, -wallH / 2);
+      wallShape.lineTo(wallW / 2, wallH / 2);
+      wallShape.lineTo(-wallW / 2, wallH / 2);
+      wallShape.closePath();
+
+      const holePath = new THREE.Path();
+      holePath.absarc(0, -0.35, doorRadius, 0, Math.PI * 2, true);
+      wallShape.holes.push(holePath);
+
+      const wallGeo = new THREE.ShapeGeometry(wallShape, 96);
+      const wallPosAttr = wallGeo.attributes.position;
+      const wallUvAttr = wallGeo.attributes.uv;
+      for (let i = 0; i < wallPosAttr.count; i++) {
+        const vx = wallPosAttr.getX(i);
+        const vy = wallPosAttr.getY(i);
+        wallUvAttr.setXY(i, (vx + wallW / 2) / wallW, (vy + wallH / 2) / wallH);
+      }
+
+      const doorFrontGeo = new THREE.CircleGeometry(doorRadius, 96);
+      const doorPosAttr = doorFrontGeo.attributes.position;
+      const doorUvAttr = doorFrontGeo.attributes.uv;
+      for (let i = 0; i < doorPosAttr.count; i++) {
+        const vx = doorPosAttr.getX(i);
+        const vy = doorPosAttr.getY(i) - 0.35;
+        doorUvAttr.setXY(i, (vx + wallW / 2) / wallW, (vy + wallH / 2) / wallH);
+      }
+
+      const steelSideMat = new THREE.MeshStandardMaterial({
+        color: 0x1E2633,
+        metalness: 0.88,
+        roughness: 0.28,
+        transparent: true,
+        opacity: 1
+      });
+
+      const wallMat = new THREE.MeshStandardMaterial({
+        color: 0x26303E,
+        metalness: 0.55,
+        roughness: 0.35,
+        transparent: true,
+        opacity: 1
+      });
+
+      const doorFaceMat = new THREE.MeshStandardMaterial({
+        color: 0x2E3848,
+        metalness: 0.62,
+        roughness: 0.30,
+        transparent: true,
+        opacity: 1
+      });
+
+      const collarMat = new THREE.MeshStandardMaterial({
+        color: 0x121722,
+        metalness: 0.9,
+        roughness: 0.3,
+        side: THREE.BackSide,
+        transparent: true,
+        opacity: 1
+      });
+
+      function buildEtchedVaultTexture(img) {
+        const c = document.createElement('canvas');
+        c.width = 2048;
+        c.height = 1152;
+        const g = c.getContext('2d');
+
+        g.fillStyle = '#18202B';
+        g.fillRect(0, 0, 2048, 1152);
+        if (img) {
+          g.drawImage(img, 0, 36, 2048, 1152);
+        }
+
+        // Etch "ADAM WOLFE" directly into the upper riveted steel panel above the vault ring
+        const cx = 1024;
+        const cy = 92;
+
+        g.save();
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.font = '600 54px Georgia, "Times New Roman", serif';
+
+        g.fillStyle = 'rgba(215, 232, 255, 0.28)';
+        g.fillText('A D A M   W O L F E', cx, cy + 2);
+
+        g.fillStyle = 'rgba(6, 10, 16, 0.85)';
+        g.fillText('A D A M   W O L F E', cx, cy - 1.5);
+
+        g.fillStyle = 'rgba(195, 210, 228, 0.62)';
+        g.fillText('A D A M   W O L F E', cx, cy);
+        g.restore();
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.anisotropy = 8;
+        return tex;
+      }
+
+      // Immediate fallback etched steel texture so frame 0 is never blank
+      const initialTex = buildEtchedVaultTexture(null);
+      wallMat.map = initialTex;
+      doorFaceMat.map = initialTex;
+
+      const imgLoader = new THREE.ImageLoader();
+      imgLoader.load('Vault.jpeg', (loadedImg) => {
+        const etchedTex = buildEtchedVaultTexture(loadedImg);
+        wallMat.map = etchedTex;
+        wallMat.color.setHex(0xffffff);
+        wallMat.needsUpdate = true;
+
+        doorFaceMat.map = etchedTex;
+        doorFaceMat.color.setHex(0xffffff);
+        doorFaceMat.needsUpdate = true;
+      });
+
+      const vaultWallMesh = new THREE.Mesh(wallGeo, wallMat);
+      vaultAssembly.add(vaultWallMesh);
+
+      const innerCollar = new THREE.Mesh(
+        new THREE.CylinderGeometry(doorRadius, doorRadius, 1.8, 96, 1, true),
+        collarMat
+      );
+      innerCollar.rotation.x = Math.PI / 2;
+      innerCollar.position.set(0, -0.35, -0.9);
+      vaultAssembly.add(innerCollar);
+
+      // Hinged Circular Vault Door Pivot
+      const doorHingePivot = new THREE.Group();
+      doorHingePivot.position.set(doorRadius, -0.35, 0.12);
+      vaultAssembly.add(doorHingePivot);
+
+      const doorBodyGroup = new THREE.Group();
+      doorBodyGroup.position.set(-doorRadius, 0, 0);
+      doorHingePivot.add(doorBodyGroup);
+
+      const doorThickness = 0.65;
+      const doorCylinder = new THREE.Mesh(
+        new THREE.CylinderGeometry(doorRadius - 0.02, doorRadius - 0.02, doorThickness, 96),
+        steelSideMat
+      );
+      doorCylinder.rotation.x = Math.PI / 2;
+      doorCylinder.position.z = -doorThickness / 2;
+      doorBodyGroup.add(doorCylinder);
+
+      const turbineDisc = new THREE.Mesh(doorFrontGeo, doorFaceMat);
+      turbineDisc.position.z = 0.02;
+      doorBodyGroup.add(turbineDisc);
+
+      // -----------------------------------------------------------------
+      // 3. UNIFIED ANIMATION LOOP (Vault -> Space -> Hero Video -> Main Site)
       // -----------------------------------------------------------------
       const clock = new THREE.Clock();
-      let targetProgress = 0;
-      let currentProgress = 0;
-      let prevProgress = 0;
+      let targetIntroProgress = 0;
+      let currentIntroProgress = 0;
+      let prevIntroProgress = 0;
+      let prevScrollY = window.scrollY;
+      let smoothVelocity = 0;
       let mouseX = 0;
       let mouseY = 0;
       let smoothMouseX = 0;
@@ -1507,12 +1737,12 @@
       }
 
       function updateScrollTarget() {
-        const maxScroll = track.offsetHeight - window.innerHeight;
-        if (maxScroll <= 0) {
-          targetProgress = 1;
+        const maxIntroScroll = track.offsetHeight - window.innerHeight;
+        if (maxIntroScroll <= 0) {
+          targetIntroProgress = 1;
           return;
         }
-        targetProgress = clamp(window.scrollY / maxScroll, 0, 1);
+        targetIntroProgress = clamp(window.scrollY / maxIntroScroll, 0, 1);
       }
 
       function fitVaultToViewport() {
@@ -1520,12 +1750,14 @@
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
 
-        // Scale the vault wall slightly on ultra-wide or mobile screens so the circular door is always perfectly framed
-        const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * (12.0 - 2.2);
+        const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * (12.2 - 2.2);
         const visibleWidth = visibleHeight * camera.aspect;
         const scaleX = visibleWidth / wallW;
         const scaleY = visibleHeight / wallH;
-        const fitScale = Math.max(scaleX, scaleY, 0.72);
+        // Responsive framing on mobile portrait vs widescreen desktop
+        const fitScale = camera.aspect < 1
+          ? Math.max(scaleY * 0.92, 0.85)
+          : Math.max(scaleX, scaleY, 0.72);
         vaultAssembly.scale.set(fitScale, fitScale, 1);
       }
 
@@ -1547,19 +1779,25 @@
 
         const elapsed = clock.getElapsedTime();
 
-        currentProgress += (targetProgress - currentProgress) * 0.058;
-        if (Math.abs(targetProgress - currentProgress) < 0.00004) {
-          currentProgress = targetProgress;
+        // Ultra-smooth damped spring interpolation
+        currentIntroProgress += (targetIntroProgress - currentIntroProgress) * 0.052;
+        if (Math.abs(targetIntroProgress - currentIntroProgress) < 0.00003) {
+          currentIntroProgress = targetIntroProgress;
         }
-        const scrollVelocity = Math.abs(currentProgress - prevProgress) * 60;
-        prevProgress = currentProgress;
+        const scrollVelocity = Math.abs(currentIntroProgress - prevIntroProgress) * 60;
+        prevIntroProgress = currentIntroProgress;
 
-        SpatialSound.updateFromScroll(currentProgress, scrollVelocity);
+        // Track full-page scroll velocity for star-warp acceleration
+        const rawDelta = Math.abs(window.scrollY - prevScrollY);
+        prevScrollY = window.scrollY;
+        smoothVelocity += (clamp(rawDelta * 0.015, 0, 1.4) - smoothVelocity) * 0.08;
 
-        smoothMouseX += (mouseX - smoothMouseX) * 0.05;
-        smoothMouseY += (mouseY - smoothMouseY) * 0.05;
+        SpatialSound.updateFromScroll(currentIntroProgress, scrollVelocity);
 
-        const p = currentProgress;
+        smoothMouseX += (mouseX - smoothMouseX) * 0.045;
+        smoothMouseY += (mouseY - smoothMouseY) * 0.045;
+
+        const p = currentIntroProgress;
 
         // Subtle studio light shimmer across the steel vault
         keyLight.position.x = 4 + Math.cos(elapsed * 0.45) * 3.0;
@@ -1569,58 +1807,83 @@
         const unlockP = easeInOutCubic(clamp(p / 0.24, 0, 1));
         turbineDisc.rotation.z = unlockP * Math.PI * 0.75;
 
-        // Phase 2 (0.20 -> 0.52): Heavy Circular Vault Door Swings Open on its Right Hinge!
-        const swingP = easeInOutCubic(clamp((p - 0.20) / 0.32, 0, 1));
+        // Phase 2 (0.18 -> 0.50): Heavy Circular Vault Door Swings Open on its Right Hinge
+        const swingP = easeInOutCubic(clamp((p - 0.18) / 0.32, 0, 1));
         doorHingePivot.rotation.y = swingP * (Math.PI * 0.65);
 
-        // Phase 3 (0.34 -> 0.96): Camera glides straight through the circular vault opening into deep space
-        const flyP = easeInOutCubic(clamp((p - 0.34) / 0.62, 0, 1));
-        const camZ = 12.0 - flyP * 92.0;
+        // Phase 3 (0.30 -> 0.96): Camera glides smoothly through the open circular doorway into deep space
+        const flyP = easeInOutCubic(clamp((p - 0.30) / 0.66, 0, 1));
+        const extraPageScroll = Math.max(0, window.scrollY - (track.offsetHeight - window.innerHeight));
+        const pageDocRemaining = Math.max(1, document.documentElement.scrollHeight - track.offsetHeight);
+        const pageRatio = clamp(extraPageScroll / pageDocRemaining, 0, 1);
+
+        const camZ = 12.2 - flyP * 76.0 - pageRatio * 48.0;
         camera.position.z = camZ;
 
-        // Subtle mouse parallax
-        camera.position.x = smoothMouseX * 0.55 * (1 - flyP * 0.5);
-        camera.position.y = -smoothMouseY * 0.40 * (1 - flyP * 0.5);
-        camera.lookAt(0, 0, camZ - 30);
+        // Subtle FOV warp proportional to scroll speed
+        const targetFov = 45 + smoothVelocity * 6.5;
+        camera.fov += (targetFov - camera.fov) * 0.1;
+        camera.updateProjectionMatrix();
 
-        // Hide vault assembly once camera passes cleanly through the circular opening
-        vaultAssembly.visible = camZ > 0.2;
+        camera.position.x = smoothMouseX * 0.85;
+        camera.position.y = -smoothMouseY * 0.60;
+        camera.lookAt(0, 0, camZ - 35);
 
-        // Continuous serene forward star drift
+        // Smoothly dissolve the vault wall & door as the camera passes through it
+        const vaultFade = 1 - easeInOutCubic(clamp((p - 0.42) / 0.24, 0, 1));
+        wallMat.opacity = vaultFade;
+        doorFaceMat.opacity = vaultFade;
+        steelSideMat.opacity = vaultFade;
+        collarMat.opacity = vaultFade;
+        vaultAssembly.visible = vaultFade > 0.005;
+
+        // Adjust star brightness in Light Mode vs Dark Mode
+        const isDark = document.documentElement.classList.contains('dark');
+        starMat.opacity = isDark ? 0.92 : 0.24;
+        bokehMat.opacity = isDark ? 0.50 : 0.14;
+
+        // Continuous forward star drift accelerated smoothly by scroll velocity
+        const starSpeed = 0.038 + smoothVelocity * 0.32;
         const posAttr = starGeo.attributes.position;
         for (let i = 0; i < STAR_COUNT; i++) {
-          let z = posAttr.array[i * 3 + 2] + 0.045;
-          if (z > camZ + 5) {
-            z = camZ - 135;
+          let z = posAttr.array[i * 3 + 2] + starSpeed;
+          if (z > camZ + 6) {
+            z = camZ - 180;
           }
           posAttr.array[i * 3 + 2] = z;
         }
         posAttr.needsUpdate = true;
 
+        const bokehSpeed = 0.072 + smoothVelocity * 0.55;
         const bokehAttr = bokehGeo.attributes.position;
         for (let i = 0; i < BOKEH_COUNT; i++) {
-          let z = bokehAttr.array[i * 3 + 2] + 0.085;
-          if (z > camZ + 5) {
-            z = camZ - 135;
+          let z = bokehAttr.array[i * 3 + 2] + bokehSpeed;
+          if (z > camZ + 6) {
+            z = camZ - 180;
           }
           bokehAttr.array[i * 3 + 2] = z;
         }
         bokehAttr.needsUpdate = true;
 
-        // Phase 4 (0.78 -> 1.00): Seamless Lock-On Directly Onto talking1.mp4
-        const revealP = easeOutQuart(clamp((p - 0.78) / 0.22, 0, 1));
-        const heroScale = 0.84 + revealP * 0.16;
-        const heroOpacity = clamp((p - 0.62) / 0.30, 0, 1);
+        // Phase 4 (0.68 -> 1.00): Seamless Emergence of Hero Stage & talking1.mp4 out of Deep Space
+        const revealP = easeOutQuart(clamp((p - 0.68) / 0.32, 0, 1));
+        const heroScale = 0.86 + revealP * 0.14;
         heroStage.style.transform = `scale(${heroScale.toFixed(4)})`;
-        heroStage.style.opacity = heroOpacity.toFixed(3);
+        heroStage.style.opacity = revealP.toFixed(3);
+        heroStage.style.pointerEvents = revealP > 0.5 ? 'auto' : 'none';
 
-        const canvasFade = 1 - easeOutQuart(clamp((p - 0.86) / 0.14, 0, 1));
-        canvas.style.opacity = canvasFade.toFixed(3);
-        canvas.style.visibility = canvasFade <= 0.005 ? 'hidden' : 'visible';
-
-        if (canvasFade > 0.005) {
-          renderer.render(scene, camera);
+        // Reveal vertical starlight progress rail once hero stage emerges
+        if (starlightRail) {
+          if (revealP > 0.7) {
+            starlightRail.classList.remove('opacity-0', 'pointer-events-none');
+            starlightRail.classList.add('opacity-100');
+          } else {
+            starlightRail.classList.add('opacity-0', 'pointer-events-none');
+            starlightRail.classList.remove('opacity-100');
+          }
         }
+
+        renderer.render(scene, camera);
       }
 
       updateScrollTarget();
@@ -1628,170 +1891,7 @@
     })();
 
     /* =========================================================================
-       PART 2: CONTINUOUS DEEP-SPACE STARFIELD & COSMIC NEBULA FOR MAIN WEBSITE
-    ========================================================================= */
-    (function() {
-      const canvas = document.getElementById('ambient-space-canvas');
-      if (!canvas || typeof THREE === 'undefined') return;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 200);
-      camera.position.set(0, 0, 18);
-
-      const renderer = new THREE.WebGLRenderer({
-        canvas: canvas,
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance'
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-
-      function createStarSprite() {
-        const c = document.createElement('canvas');
-        c.width = 64;
-        c.height = 64;
-        const g = c.getContext('2d');
-        const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-        grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-        grad.addColorStop(0.28, 'rgba(225, 238, 255, 0.85)');
-        grad.addColorStop(0.65, 'rgba(170, 205, 255, 0.22)');
-        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        g.fillStyle = grad;
-        g.fillRect(0, 0, 64, 64);
-        return new THREE.CanvasTexture(c);
-      }
-
-      const sprite = createStarSprite();
-
-      const STAR_COUNT = 2200;
-      const starGeo = new THREE.BufferGeometry();
-      const starPos = new Float32Array(STAR_COUNT * 3);
-      const starCol = new Float32Array(STAR_COUNT * 3);
-
-      for (let i = 0; i < STAR_COUNT; i++) {
-        starPos[i * 3] = (Math.random() - 0.5) * 64;
-        starPos[i * 3 + 1] = (Math.random() - 0.5) * 48;
-        starPos[i * 3 + 2] = 16 - Math.random() * 140;
-
-        const temp = i % 7;
-        if (temp === 0 || temp === 1) {
-          starCol[i * 3] = 0.98; starCol[i * 3 + 1] = 0.89; starCol[i * 3 + 2] = 0.72;
-        } else if (temp === 2 || temp === 3) {
-          starCol[i * 3] = 0.78; starCol[i * 3 + 1] = 0.89; starCol[i * 3 + 2] = 1.00;
-        } else {
-          starCol[i * 3] = 0.96; starCol[i * 3 + 1] = 0.97; starCol[i * 3 + 2] = 1.00;
-        }
-      }
-
-      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-      starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
-
-      const starMat = new THREE.PointsMaterial({
-        size: 0.24,
-        map: sprite,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.88,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending
-      });
-
-      const stars = new THREE.Points(starGeo, starMat);
-      scene.add(stars);
-
-      const BOKEH_COUNT = 360;
-      const bokehGeo = new THREE.BufferGeometry();
-      const bokehPos = new Float32Array(BOKEH_COUNT * 3);
-      const bokehCol = new Float32Array(BOKEH_COUNT * 3);
-
-      for (let i = 0; i < BOKEH_COUNT; i++) {
-        bokehPos[i * 3] = (Math.random() - 0.5) * 52;
-        bokehPos[i * 3 + 1] = (Math.random() - 0.5) * 40;
-        bokehPos[i * 3 + 2] = 14 - Math.random() * 135;
-
-        const isGold = i % 3 === 0;
-        bokehCol[i * 3] = isGold ? 0.95 : 0.75;
-        bokehCol[i * 3 + 1] = isGold ? 0.84 : 0.88;
-        bokehCol[i * 3 + 2] = isGold ? 0.65 : 1.00;
-      }
-
-      bokehGeo.setAttribute('position', new THREE.BufferAttribute(bokehPos, 3));
-      bokehGeo.setAttribute('color', new THREE.BufferAttribute(bokehCol, 3));
-
-      const bokehMat = new THREE.PointsMaterial({
-        size: 0.58,
-        map: sprite,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.45,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending
-      });
-
-      const bokeh = new THREE.Points(bokehGeo, bokehMat);
-      scene.add(bokeh);
-
-      let mouseX = 0;
-      let mouseY = 0;
-      let smoothX = 0;
-      let smoothY = 0;
-
-      window.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-      }, { passive: true });
-
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      function renderSpace() {
-        requestAnimationFrame(renderSpace);
-
-        smoothX += (mouseX - smoothX) * 0.04;
-        smoothY += (mouseY - smoothY) * 0.04;
-
-        const isDark = document.documentElement.classList.contains('dark');
-        starMat.opacity = isDark ? 0.88 : 0.22;
-        bokehMat.opacity = isDark ? 0.45 : 0.14;
-
-        const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const scrollRatio = Math.min(Math.max(window.scrollY / docMax, 0), 1);
-
-        camera.position.z = 18 - scrollRatio * 42;
-        camera.position.x = smoothX * 1.1;
-        camera.position.y = -smoothY * 0.8;
-        camera.lookAt(0, 0, camera.position.z - 35);
-
-        const camZ = camera.position.z;
-
-        const sArr = starGeo.attributes.position.array;
-        for (let i = 0; i < STAR_COUNT; i++) {
-          let z = sArr[i * 3 + 2] + 0.032;
-          if (z > camZ + 5) z = camZ - 135;
-          sArr[i * 3 + 2] = z;
-        }
-        starGeo.attributes.position.needsUpdate = true;
-
-        const bArr = bokehGeo.attributes.position.array;
-        for (let i = 0; i < BOKEH_COUNT; i++) {
-          let z = bArr[i * 3 + 2] + 0.06;
-          if (z > camZ + 5) z = camZ - 135;
-          bArr[i * 3 + 2] = z;
-        }
-        bokehGeo.attributes.position.needsUpdate = true;
-
-        renderer.render(scene, camera);
-      }
-
-      renderSpace();
-    })();
-
-    /* =========================================================================
-       PART 3: INTERACTIVE 3D SPATIAL TILT CARDS & 3D SCROLL REVEAL OBSERVER
+       INTERACTIVE 3D SPATIAL TILT CARDS & 3D SCROLL REVEAL OBSERVER
     ========================================================================= */
     (function() {
       const tiltCards = document.querySelectorAll('[data-tilt="true"]');
@@ -1804,8 +1904,8 @@
           const rect = card.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width - 0.5;
           const y = (e.clientY - rect.top) / rect.height - 0.5;
-          const rotateY = x * 7.0;
-          const rotateX = -y * 7.0;
+          const rotateY = x * 6.5;
+          const rotateX = -y * 6.5;
           card.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(14px)`;
         });
 
@@ -1827,11 +1927,12 @@
     })();
 
     /* =========================================================================
-       PART 4: POSTS, LIGHTBOX, THEME & VIDEO CONTROLS
+       POSTS (LIST + 3D SPATIAL DECK VIEW), CMD+K SEARCH, LIGHTBOX & VIDEO
     ========================================================================= */
     const INITIAL_VISIBLE_POSTS = 8;
     let activeCategory = 'all';
     let showAllPosts = false;
+    let writingViewMode = 'list';
 
     let essays = [
       {
@@ -2046,9 +2147,28 @@
       }
     ];
 
+    window.setWritingView = function(mode) {
+      writingViewMode = mode;
+      const listBtn = document.getElementById('view-list-btn');
+      const deckBtn = document.getElementById('view-deck-btn');
+      if (listBtn && deckBtn) {
+        if (mode === 'list') {
+          listBtn.className = 'px-2.5 py-1 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#03050A] font-medium transition';
+          deckBtn.className = 'px-2.5 py-1 rounded-full text-stone-600 dark:text-[#A8B0C2] hover:text-stone-950 dark:hover:text-white transition';
+        } else {
+          deckBtn.className = 'px-2.5 py-1 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#03050A] font-medium transition';
+          listBtn.className = 'px-2.5 py-1 rounded-full text-stone-600 dark:text-[#A8B0C2] hover:text-stone-950 dark:hover:text-white transition';
+        }
+      }
+      renderPosts();
+    };
+
     function renderPosts() {
       const container = document.getElementById('posts-list');
-      if (!container) return;
+      const deckContainer = document.getElementById('posts-deck');
+      const moreWrapper = document.getElementById('posts-more-wrapper');
+      const moreBtn = document.getElementById('posts-more-btn');
+      if (!container || !deckContainer) return;
 
       const counts = {
         all: essays.length,
@@ -2065,6 +2185,44 @@
         .map((item, idx) => ({ ...item, originalIndex: idx }))
         .filter(item => activeCategory === 'all' || item.category === activeCategory);
 
+      if (writingViewMode === 'deck') {
+        container.classList.add('hidden');
+        deckContainer.classList.remove('hidden');
+        if (moreWrapper) moreWrapper.classList.add('hidden');
+
+        deckContainer.innerHTML = filtered.map(item => {
+          const clickAttrs = item.externalUrl
+            ? `href="${item.externalUrl}" target="_blank" rel="noopener"`
+            : `href="#writing" onclick="openEssayModal(${item.originalIndex}); return false;"`;
+
+          return `
+            <a ${clickAttrs} class="spatial-panel snap-start flex-shrink-0 w-72 sm:w-80 rounded-2xl p-4 flex flex-col justify-between group hover:-translate-y-1 transition duration-300">
+              <div>
+                ${item.image ? `
+                  <div class="w-full h-40 rounded-xl overflow-hidden border editorial-border bg-stone-200 dark:bg-[#0A0F1C] mb-3.5">
+                    <img src="${item.image}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.parentElement.style.display='none'" />
+                  </div>
+                ` : ''}
+                <div class="text-[11px] text-stone-500 dark:text-[#8E97AC] mb-1">${item.meta}</div>
+                <h3 class="font-serif text-lg text-stone-900 dark:text-[#F5F4F0] leading-snug group-hover:underline underline-offset-4">
+                  ${item.title}
+                </h3>
+                <p class="text-xs text-stone-600 dark:text-[#A8B0C2] mt-2 line-clamp-3 leading-relaxed">
+                  ${item.excerpt}
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t editorial-border text-[11px] font-medium text-stone-700 dark:text-[#E2C892]">
+                Read piece &rarr;
+              </div>
+            </a>
+          `;
+        }).join('');
+        return;
+      }
+
+      deckContainer.classList.add('hidden');
+      container.classList.remove('hidden');
+
       const visible = showAllPosts ? filtered : filtered.slice(0, INITIAL_VISIBLE_POSTS);
 
       container.innerHTML = visible.map(item => {
@@ -2076,7 +2234,7 @@
           <li data-category="${item.category}" class="py-5 essay-row">
             <a ${clickAttrs} class="flex items-start gap-4 sm:gap-6 group">
               ${item.image ? `
-                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden flex-shrink-0 border editorial-border bg-stone-200 dark:bg-[#0C111D] shadow-md">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden flex-shrink-0 border editorial-border bg-stone-200 dark:bg-[#0A0F1C] shadow-md">
                   <img src="${item.image}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.parentElement.style.display='none'" />
                 </div>
               ` : ''}
@@ -2094,8 +2252,6 @@
         `;
       }).join('');
 
-      const moreWrapper = document.getElementById('posts-more-wrapper');
-      const moreBtn = document.getElementById('posts-more-btn');
       if (moreWrapper && moreBtn) {
         if (filtered.length <= INITIAL_VISIBLE_POSTS) {
           moreWrapper.classList.add('hidden');
@@ -2112,6 +2268,52 @@
       showAllPosts = !showAllPosts;
       renderPosts();
     }
+
+    /* =========================================================================
+       CMD + K ARCHIVE COMMAND PALETTE
+    ========================================================================= */
+    window.openCommandPalette = function() {
+      const modal = document.getElementById('cmd-modal');
+      const input = document.getElementById('cmd-input');
+      if (!modal || !input) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      input.value = '';
+      filterCommandPalette('');
+      setTimeout(() => input.focus(), 50);
+    };
+
+    window.closeCommandPalette = function() {
+      const modal = document.getElementById('cmd-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.filterCommandPalette = function(query) {
+      const resultsEl = document.getElementById('cmd-results');
+      if (!resultsEl) return;
+      const q = query.trim().toLowerCase();
+      const matches = essays
+        .map((item, idx) => ({ ...item, originalIndex: idx }))
+        .filter(item => !q || item.title.toLowerCase().includes(q) || item.excerpt.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q));
+
+      if (!matches.length) {
+        resultsEl.innerHTML = '<div class="p-6 text-xs text-stone-500 dark:text-[#8E97AC] text-center">No matching essays found.</div>';
+        return;
+      }
+
+      resultsEl.innerHTML = matches.map(item => `
+        <button
+          type="button"
+          onclick="closeCommandPalette(); ${item.externalUrl ? `window.open('${item.externalUrl}', '_blank')` : `openEssayModal(${item.originalIndex})`}"
+          class="w-full text-left px-5 py-3.5 hover:bg-black/5 dark:hover:bg-white/5 transition block"
+        >
+          <div class="text-[11px] text-stone-400 dark:text-[#8E97AC]">${item.meta}</div>
+          <div class="font-serif text-base text-stone-900 dark:text-[#F5F4F0] mt-0.5">${item.title}</div>
+        </button>
+      `).join('');
+    };
 
     function toggleHeroAudio() {
       const wide = document.getElementById('hero-video-wide');
@@ -2161,7 +2363,7 @@
       
       buttons.forEach(btn => {
         if (btn.dataset.filter === category) {
-          btn.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#04060C] font-medium transition';
+          btn.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-stone-900 text-[#F7F6F2] dark:bg-[#F5F4F0] dark:text-[#03050A] font-medium transition';
         } else {
           btn.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-stone-200/70 dark:bg-white/5 text-stone-700 dark:text-[#A8B0C2] hover:text-stone-950 dark:hover:text-white transition';
         }
@@ -2263,10 +2465,19 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const modal = document.getElementById('cmd-modal');
+        if (modal && modal.classList.contains('hidden')) {
+          openCommandPalette();
+        } else {
+          closeCommandPalette();
+        }
+      } else if (e.key === 'Escape') {
         closeLightbox();
         closeEssayModal();
         closeMediaDrawer();
+        closeCommandPalette();
       } else if (e.key === 'ArrowRight' && !document.getElementById('lightbox').classList.contains('hidden')) {
         stepLightbox(1);
       } else if (e.key === 'ArrowLeft' && !document.getElementById('lightbox').classList.contains('hidden')) {
